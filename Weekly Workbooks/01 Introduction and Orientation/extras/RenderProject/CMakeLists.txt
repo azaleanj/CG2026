@@ -15,6 +15,7 @@ cmake_minimum_required(VERSION 3.12)
 project(RenderProject)
 
 set(CMAKE_CXX_STANDARD 11)
+set(SDL2_DIR C:\\Users\\azale\\Documents\\SDL2-2.32.10\\x86_64-w64-mingw32\\lib\\cmake\\SDL2\\)
 
 # Note, we do this for glm because it's a header-only library and because we shipped it with the project
 # normally you would use find_package(<package_name>) for libraries with actual objects
@@ -29,7 +30,10 @@ file(GLOB sdwFiles libs/sdw/*.cpp)
 file(GLOB studentFiles src/*.cpp)
 add_executable(RenderProject
         ${sdwFiles}
-        ${studentFiles})
+        ${studentFiles}
+        src/BlueNoiseRenderer.cpp
+        src/BlueNoiseRenderer.h
+)
 
 if (MSVC)
     target_compile_options(RenderProject
@@ -57,7 +61,7 @@ else ()
     set(DEBUG_OPTIONS -O2 -fno-omit-frame-pointer -g)
     set(RELEASE_OPTIONS -O3 -march=native -mtune=native)
     # If the Address Sanitizer library is not available on your platform, you may need to remove ",-lasan" from the below 
-    target_link_libraries(RenderProject PUBLIC $<$<CONFIG:Debug>:-Wl,-lasan>)
+    target_link_libraries(RenderProject PUBLIC $<$<CONFIG:Debug>:>)
 
 endif()
 
@@ -67,3 +71,4 @@ target_compile_options(RenderProject PUBLIC "$<$<CONFIG:Release>:${RELEASE_OPTIO
 target_compile_options(RenderProject PUBLIC "$<$<CONFIG:Debug>:${DEBUG_OPTIONS}>")
  
 target_link_libraries(RenderProject PRIVATE ${SDL2_LIBRARIES})
+
