@@ -39,10 +39,6 @@ void handleEvent(SDL_Event event, DrawingWindow &window) {
 }
 
 int main(int argc, char *argv[]) {
-std::vector<float> result;
-result = colourSpectrum.interpolateSingleFloats(2.2, 8.5, 7);
-for(size_t i=0; i<result.size(); i++) std::cout << result[i] << " ";
-std::cout << std::endl;
 
 	SDL_Event event;
 	while (true) {
