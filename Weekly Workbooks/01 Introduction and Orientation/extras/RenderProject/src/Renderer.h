@@ -12,5 +12,5 @@ extern const int HEIGHT;
 
 class Renderer {
    public:
-      virtual void draw(DrawingWindow &window);
+      virtual void draw(DrawingWindow& window);
 };

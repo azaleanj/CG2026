@@ -33,6 +33,8 @@ add_executable(RenderProject
         ${studentFiles}
         src/BlueNoiseRenderer.cpp
         src/BlueNoiseRenderer.h
+        src/RasterisedRenderer.cpp
+        src/RasterisedRenderer.h
 )
 
 if (MSVC)

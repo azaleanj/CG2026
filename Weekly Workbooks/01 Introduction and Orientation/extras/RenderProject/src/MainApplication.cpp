@@ -1,6 +1,7 @@
 #include "Renderer.h"
 #include "RedNoiseRenderer.h"
 #include "ColourSpectrumRenderer.h"
+#include "RasterisedRenderer.h"
 #include <fstream>
 #include <vector>
 
@@ -14,7 +15,9 @@ DrawingWindow window = DrawingWindow(WIDTH, HEIGHT);
 RedNoiseRenderer redNoise = RedNoiseRenderer();
 BlueNoiseRenderer blueNoise = BlueNoiseRenderer();
 ColourSpectrumRenderer colourSpectrum = ColourSpectrumRenderer();
-Renderer* currentRenderer = &colourSpectrum;
+RasterisedRenderer rasterised = RasterisedRenderer();
+
+Renderer* currentRenderer = &rasterised;
 bool savingFrames = false;
 int frameCounter = 0;
 
@@ -31,8 +34,25 @@ void handleEvent(SDL_Event event, DrawingWindow &window) {
 		else if (event.key.keysym.sym == SDLK_RIGHT) std::cout << "RIGHT" << std::endl;
 		else if (event.key.keysym.sym == SDLK_UP) std::cout << "UP" << std::endl;
 		else if (event.key.keysym.sym == SDLK_DOWN) std::cout << "DOWN" << std::endl;
-		else if (event.key.keysym.sym == SDLK_u) std::cout << "U" << std::endl;
-		else if (event.key.keysym.sym == SDLK_f) std::cout << "F" << std::endl;
+		else if (event.key.keysym.sym == SDLK_u)
+		{
+			CanvasPoint p1(rand()%window.width, rand()%window.height);
+			CanvasPoint p2(rand()%window.width, rand()%window.height);
+			CanvasPoint p3(rand()%window.width, rand()%window.height);
+
+			CanvasTriangle randomTriangle(p1, p2, p3);
+			Colour randomColour("randomColour", rand()%256, rand()%256, rand()%256);
+			rasterised.drawTriangle(window, randomTriangle,randomColour);
+
+		}
+		else if (event.key.keysym.sym == SDLK_f){
+			CanvasPoint p1(rand()%window.width, rand()%window.height);
+			CanvasPoint p2(rand()%window.width, rand()%window.height);
+			CanvasPoint p3(rand()%window.width, rand()%window.height);
+			CanvasTriangle randomTriangle(p1, p2, p3);
+			Colour randomColour("randomColour", rand()%256, rand()%256, rand()%256);
+			rasterised.drawFilledTriangle(window, randomTriangle,randomColour);
+		}
 		else if (event.key.keysym.sym == SDLK_TAB) savingFrames = !savingFrames;
 		else if (event.key.keysym.sym == SDLK_RETURN) window.toggleFullscreen();
 	}

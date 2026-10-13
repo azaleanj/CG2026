@@ -8,5 +8,5 @@
 
 class BlueNoiseRenderer: public Renderer {
 public:
-    void draw(DrawingWindow &window) override;
+    void draw(DrawingWindow& window)override;
 };

@@ -5,7 +5,7 @@
 #include "BlueNoiseRenderer.h"
 
 
-void BlueNoiseRenderer::draw(DrawingWindow &window) {
+void BlueNoiseRenderer::draw(DrawingWindow& window) {
     window.clearPixels();
     for (size_t y = 0; y < window.height; y++) {
         for (size_t x = 0; x < window.width; x++) {

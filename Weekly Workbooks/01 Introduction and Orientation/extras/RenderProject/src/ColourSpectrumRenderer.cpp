@@ -4,7 +4,7 @@
 #include <vector>
 #include <glm/glm.hpp>
 
-void ColourSpectrumRenderer::draw(DrawingWindow &window){
+void ColourSpectrumRenderer::draw(DrawingWindow& window){
    window.clearPixels();
    // std::vector<float> gradient = interpolateSingleFloats(255, 0, window.width);
    // for (size_t y = 0; y < window.height; y++){
