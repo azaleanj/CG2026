@@ -3,6 +3,7 @@
 #include "Renderer.h"
 #include "CanvasPoint.h"
 #include "CanvasTriangle.h"
+#include "TextureMap.h"
 
 class RasterisedRenderer: public Renderer
 {
@@ -13,4 +14,18 @@ public:
     void drawTriangle(DrawingWindow &window, CanvasTriangle canvasTriangle, Colour triangleColour);
     std::vector<CanvasPoint> interpolateCanvasPoints(CanvasPoint from, CanvasPoint to, int numberOfValues);
     void drawFilledTriangle(DrawingWindow &window, CanvasTriangle canvasTriangle, Colour triangleColour);
+    struct SplitTriangle{
+        std::vector<CanvasPoint> leftUpperEdge;
+        std::vector<CanvasPoint> rightUpperEdge;
+        std::vector<CanvasPoint> leftLowerEdge;
+        std::vector<CanvasPoint> rightLowerEdge;
+        int rowsAB;
+        int rowsBC;
+        CanvasPoint a;
+        CanvasPoint b;
+        CanvasPoint c;
+        CanvasPoint d;
+    };
+    SplitTriangle makeSplitTriangle(CanvasTriangle canvasTriangle);
+    void drawTextureMapTriangle (DrawingWindow &window, TextureMap texture, CanvasTriangle canvasTriangle);
 };

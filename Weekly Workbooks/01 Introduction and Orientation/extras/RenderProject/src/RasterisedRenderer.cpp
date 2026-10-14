@@ -6,6 +6,7 @@
 #include <Colour.h>
 
 #include "CanvasTriangle.h"
+#include "TextureMap.h"
 
 std::vector<CanvasPoint> RasterisedRenderer::line(float fromX, float fromY, float toX, float toY){
     std::vector<CanvasPoint> lineValues;
@@ -53,38 +54,31 @@ void RasterisedRenderer::drawTriangle(DrawingWindow &window, CanvasTriangle canv
     drawLine(window, p3, p1, triangleColour);
 }
 
-void RasterisedRenderer::draw(DrawingWindow &window){
-  // window.clearPixels();
-    Colour white("white", 255, 255, 255);
-    // CanvasPoint a (2, 200);
-    // CanvasPoint b (100, 150);
-    // CanvasPoint c (150, 225);
-    // CanvasTriangle demoTriangle (a, b, c);
-    // drawFilledTriangle(window, demoTriangle, white );
-    // drawLine(window, 0, 0, window.width/2, window.height/2, white);
-    // drawLine(window, window.width-1, 0, window.width/2, window.height/2, white);
-    // drawLine(window, window.width/2, 0, window.width/2, window.height-1, white);
-    // drawLine(window, window.width/3, window.height/2, (window.width/3)*2, window.height/2, white);
-}
 
 std::vector<CanvasPoint> RasterisedRenderer::interpolateCanvasPoints(CanvasPoint from, CanvasPoint to, int numberOfValues){
     std::vector<CanvasPoint> triangleEdge;
     for (int i = 0; i < numberOfValues; i++){
+
         float spacingX = (to.x - from.x)/ static_cast<float>(numberOfValues - 1) ;
         float spacingY = (to.y - from.y)/ static_cast<float>(numberOfValues - 1) ;
-        float numX = float(i) * spacingX;
-        float numY = float(i) * spacingY;
-        float pointsX = from.x + numX;
-        float pointsY = from.y + numY;
+        float spacingTextureX = (to.texturePoint.x - from.texturePoint.x) / static_cast<float>(numberOfValues -1);
+        float spacingTextureY = (to.texturePoint.y - from.texturePoint.y) / static_cast<float>(numberOfValues-1);
+        float pointsX = from.x + (float(i) * spacingX);
+        float pointsY = from.y + (float(i) * spacingY);
+        float texturePointsX = from.texturePoint.x + (float(i) * spacingTextureX);
+        float texturePointsY = from.texturePoint.y + (float(i) * spacingTextureY);
+
         CanvasPoint points (pointsX, pointsY);
+        points.texturePoint.x = texturePointsX;
+        points.texturePoint.y = texturePointsY;
+
         triangleEdge.push_back(points);
     }
     return triangleEdge;
 }
 
-void RasterisedRenderer::drawFilledTriangle(DrawingWindow &window, CanvasTriangle canvasTriangle, Colour triangleColour)
-{
-    CanvasPoint a = canvasTriangle.vertices[0];
+RasterisedRenderer::SplitTriangle RasterisedRenderer::makeSplitTriangle(CanvasTriangle canvasTriangle){
+    CanvasPoint a = canvasTriangle.vertices[0]; //this will come with everyth inc texturepoint!
     CanvasPoint b = canvasTriangle.vertices[1];
     CanvasPoint c = canvasTriangle.vertices[2];
     if (a.y>b.y) std::swap(a,b);
@@ -96,24 +90,88 @@ void RasterisedRenderer::drawFilledTriangle(DrawingWindow &window, CanvasTriangl
     CanvasPoint d;
     float proportion = (b.y - a.y) / (c.y - a.y);
     d.x = a.x + (proportion * (c.x-a.x));
+    d.texturePoint.x = a.texturePoint.x + (proportion * (c.texturePoint.x - a.texturePoint.x));
+    d.texturePoint.y = a.texturePoint.y + (proportion * (c.texturePoint.y - a.texturePoint.y));
     d.y = b.y;
 
-    int rowsAB = std::round(d.y) - std::round(a.y);
-    int rowsBC = std::round(c.y) - std::round(b.y);
+    SplitTriangle split;
 
-    std::vector<CanvasPoint> leftUpperEdge = interpolateCanvasPoints(d, a, rowsAB+1);
-    std::vector<CanvasPoint> rightUpperEdge = interpolateCanvasPoints(b, a, rowsAB+1);
-    std::vector<CanvasPoint> leftLowerEdge = interpolateCanvasPoints(c, d, rowsBC+1);
-    std::vector<CanvasPoint> rightLowerEdge = interpolateCanvasPoints(c, b, rowsBC+1);
+    split.rowsAB = std::round(d.y) - std::round(a.y);
+    split.rowsBC = std::round(c.y) - std::round(b.y);
 
-    for (int i=0; i<rowsAB; i++){
-        drawLine(window, leftUpperEdge[i], rightUpperEdge[i], triangleColour);
+    split.leftUpperEdge = interpolateCanvasPoints(d, a, split.rowsAB+1);
+    split.rightUpperEdge = interpolateCanvasPoints(b, a, split.rowsAB+1);
+    split.leftLowerEdge = interpolateCanvasPoints(c, d, split.rowsBC+1);
+    split.rightLowerEdge = interpolateCanvasPoints(c, b, split.rowsBC+1);
+
+    split.a = a;
+    split.b = b;
+    split.c = c;
+    split.d = d;
+
+    return split;
+}
+
+void RasterisedRenderer::drawFilledTriangle(DrawingWindow &window, CanvasTriangle canvasTriangle, Colour triangleColour){
+
+    SplitTriangle split = makeSplitTriangle(canvasTriangle);
+
+    for (int i=0; i<split.rowsAB; i++){
+        drawLine(window, split.leftUpperEdge[i],split.rightUpperEdge[i], triangleColour);
     }
-    for (int i=0; i<rowsBC; i++){
-        drawLine(window, leftLowerEdge[i], rightLowerEdge[i], triangleColour);
+    for (int i=0; i<split.rowsBC; i++){
+        drawLine(window, split.leftLowerEdge[i], split.rightLowerEdge[i], triangleColour);
     }
     Colour white("white", 255, 255, 255);
     drawTriangle(window, canvasTriangle, white);
 }
 //interpolate top bottom, top right then rake start and end to find texture point
 
+void drawTextureLine(DrawingWindow &window, TextureMap &texture, CanvasPoint left, CanvasPoint right){
+
+    if (left.x > right.x){
+        std::swap(left, right);
+    }
+    int y = static_cast<int>(std::round(left.y));
+
+    for (int column = static_cast<int>(std::ceil(left.x)); column <= std::floor(right.x); column++){
+
+        float proportion = 0.0;
+
+        if (right.x != left.x){
+            proportion = (column - left.x) / (right.x - left.x);}
+
+        // if proportion is 0 just use left texture point
+        float textureX = left.texturePoint.x + (proportion * (right.texturePoint.x - left.texturePoint.x));
+        float textureY = left.texturePoint.y + (proportion * (right.texturePoint.y - left.texturePoint.y));
+
+        //finding index of the pixel in the continuous row of pixels using width of texture map
+        int PixelIndex = std::round(textureX) + (std::round(textureY) * texture.width);
+
+        //draw one line
+        window.setPixelColour(column, y, texture.pixels[PixelIndex]);
+    }
+}
+
+void RasterisedRenderer::drawTextureMapTriangle (DrawingWindow &window, TextureMap texture, CanvasTriangle canvasTriangle){
+    SplitTriangle split = makeSplitTriangle(canvasTriangle);
+
+    for (int i = 0; i<= split.rowsAB; i++){
+        drawTextureLine(window, texture, split.leftUpperEdge[i], split.rightUpperEdge[i]);
+    }
+    for (int i = 0; i<= split.rowsBC; i++){
+        drawTextureLine(window, texture, split.leftLowerEdge[i], split.rightLowerEdge[i]);
+    }
+}
+
+void RasterisedRenderer::draw(DrawingWindow &window){
+    CanvasPoint p1(160,10);
+    p1.texturePoint = TexturePoint(195,5);
+    CanvasPoint p2(300,230);
+    p2.texturePoint = TexturePoint(395,380);
+    CanvasPoint p3(10,150);
+    p3.texturePoint = TexturePoint(65,330);
+    CanvasTriangle triangle (p1,p2,p3);
+    static TextureMap texture(R"(C:\Users\azale\Documents\CG2026\Weekly Workbooks\03 Triangles and Textures\texture.ppm)");
+    drawTextureMapTriangle(window, texture, triangle);
+}
