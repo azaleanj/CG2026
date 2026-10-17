@@ -166,33 +166,74 @@ void RasterisedRenderer::drawTextureMapTriangle (DrawingWindow &window, TextureM
     }
 }
 
-std::vector<ModelTriangle> loadObjFile (std::string filename, float scale, const Colour& colour){
+std::vector<Colour> loadMtlFile (std::string filename){
+    std::ifstream file(filename);
+    std::string lines;
+    std::string name;
+    std::vector<Colour> palette;
+
+    while (std::getline(file,lines)){
+        std::vector<std::string> tokens = split(lines,' ');
+        std::string prefix = tokens[0];
+        if (prefix == "newmtl"){
+            name = tokens[1];
+        } else if (prefix == "Kd")
+        {
+            float r = std::stof(tokens[1]);
+            float g = std::stof(tokens[2]);
+            float b = std::stof(tokens[3]);
+
+            palette.push_back(Colour(name, static_cast<int>(r*255), static_cast<int>(g*255), static_cast<int>(b*255)));
+        }
+    }
+    return palette;
+}
+
+std::vector<ModelTriangle> loadObjFile (std::string filename, float scale, const std::vector<Colour>& palette){
     std::ifstream file(filename);
     std::string lines;
     std::vector<ModelTriangle> triangles;
     std::vector<glm::vec3> vertices;
+    Colour currentColour;
+
+    if (!file)
+    {
+        std::cerr << "Error loading file " << filename << std::endl;
+        return triangles;
+    }
+
     while (std::getline(file,lines)){
         std::vector<std::string> tokens = split(lines,' ');
-        std::string prefix = tokens[0];
         tokens.erase(std::remove(tokens.begin(), tokens.end(), ""), tokens.end());
+        std::string prefix = tokens[0];
         if (prefix == "v"){
             float x = std::stof(tokens[1]) * scale;
             float y = std::stof(tokens[2]) * scale;
             float z = std::stof(tokens[3]) * scale;
             vertices.push_back(glm::vec3(x,y,z)); //3d point
         }
+        if (prefix == "usemtl"){
+            for (std::size_t i = 0; i < palette.size(); i++){
+                if (palette[i].name == tokens[1]){
+                    currentColour = palette[i];
+                    break;
+                }
+            }
+        }
         if (prefix == "f"){
             //rmbr obj index starts with 1 and vector starts with 0
             int i0 = std::stoi(tokens[1])-1;
             int i1 = std::stoi(tokens[2])-1;
             int i2 = std::stoi(tokens[3])-1;
-            triangles.push_back(ModelTriangle(vertices[i0], vertices[i1], vertices[i2], colour));
+            triangles.push_back(ModelTriangle(vertices[i0], vertices[i1], vertices[i2], currentColour));
         }
     }
     return triangles;
 }
 
-void RasterisedRenderer::draw(DrawingWindow &window){
+
+void RasterisedRenderer::draw(DrawingWindow &window)
+{
     // CanvasPoint p1(160,10);
     // p1.texturePoint = TexturePoint(195,5);
     // CanvasPoint p2(300,230);
@@ -202,11 +243,22 @@ void RasterisedRenderer::draw(DrawingWindow &window){
     // CanvasTriangle triangle (p1,p2,p3);
     // static TextureMap texture(R"(C:\Users\azale\Documents\CG2026\Weekly Workbooks\03 Triangles and Textures\texture.ppm)");
     // drawTextureMapTriangle(window, texture, triangle);
-    std::vector<ModelTriangle> triangles;
-    Colour white("white", 255, 255, 255);
-    loadObjFile("cornell-box.obj", 1.0f , white);
-    for (std::size_t i=0; i<triangles.size(); i++)
-    {
-        std::cout << triangles[i] << '\n';
+    std::vector<Colour> palette = loadMtlFile(R"(C:\Users\azale\Documents\CG2026\Weekly Workbooks\04 Wireframes and Rasterising\models\cornell-box.mtl)");
+    static bool loaded = false;
+    if (!loaded){
+        std::vector<ModelTriangle> triangles;
+        triangles = loadObjFile((R"(C:\Users\azale\Documents\CG2026\Weekly Workbooks\04 Wireframes and Rasterising\models\cornell-box.obj)"), 0.35, palette);
+        for (std::size_t i=0; i<triangles.size(); i++){
+            std::cout << triangles[i] << std::endl;
+        }
+        std::cout << std::flush;
+        loaded = true;
+        for (const ModelTriangle& triangle : triangles) {
+            std::cout << triangle << '\n';
+            std::cout << "Material: " << triangle.colour.name
+                      << " RGB: (" << triangle.colour.red << ", "
+                      << triangle.colour.green << ", "
+                      << triangle.colour.blue << ")\n\n";
+        }
     }
 }
