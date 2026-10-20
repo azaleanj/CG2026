@@ -44,9 +44,18 @@ void RasterisedRenderer::drawLine(DrawingWindow &window, CanvasPoint from, Canva
     for (std::size_t i = 0; i < lineValues.size(); i++) {
         int x = static_cast<int>(std::lround(lineValues[i].x));
         int y = static_cast<int>(std::lround(lineValues[i].y));
-
+        float depthProportion = 0.0f;
         if (x >= 0 && x < WIDTH && y >= 0 && y < HEIGHT) {
-            window.setPixelColour(x, y, pixelColour);
+            if (lineValues.size()>1){
+                depthProportion = static_cast<float>(i)/ static_cast<float>(lineValues.size() - 1);
+            }
+
+            float depth = from.depth + (depthProportion * (to.depth - from.depth));
+
+            if (depth > depthBuffer[y][x]){
+                depthBuffer[y][x] = depth;
+                window.setPixelColour(x,y,pixelColour);
+            }
         }
     }
 }
@@ -126,10 +135,10 @@ void RasterisedRenderer::drawFilledTriangle(DrawingWindow &window, CanvasTriangl
 
     SplitTriangle split = makeSplitTriangle(canvasTriangle);
 
-    for (int i=0; i<split.rowsAB; i++){
+    for (int i=0; i<=split.rowsAB; i++){
         drawLine(window, split.leftUpperEdge[i],split.rightUpperEdge[i], triangleColour);
     }
-    for (int i=0; i<split.rowsBC; i++){
+    for (int i=0; i<=split.rowsBC; i++){
         drawLine(window, split.leftLowerEdge[i], split.rightLowerEdge[i], triangleColour);
     }
     Colour white("white", 255, 255, 255);
@@ -251,10 +260,13 @@ CanvasPoint projectVertexOntoCanvasPoint (glm::vec3 cameraPosition, float focalL
 
 
 void RasterisedRenderer::draw(DrawingWindow &window){
+    //makes each row (height) and keeps the depth of each pixel for that row as 0 for now
+    depthBuffer.assign(HEIGHT, std::vector<float>(WIDTH, 0.0));
+
     std::vector<Colour> palette = loadMtlFile(R"(C:\Users\azale\Documents\CG2026\Weekly Workbooks\04 Wireframes and Rasterising\models\cornell-box.mtl)");
     std::vector<ModelTriangle> triangles = loadObjFile((R"(C:\Users\azale\Documents\CG2026\Weekly Workbooks\04 Wireframes and Rasterising\models\cornell-box.obj)"), 0.35, palette);
 
-    glm::vec3 cameraPosition (0.0, 0.0, 6.0);
+    glm::vec3 cameraPosition (0, 0, 4);
     float focalLength = 2.0;
     // Colour white("white", 255, 255, 255);
 
