@@ -14,6 +14,7 @@ public:
     void drawTriangle(DrawingWindow &window, CanvasTriangle canvasTriangle, Colour triangleColour);
     std::vector<CanvasPoint> interpolateCanvasPoints(CanvasPoint from, CanvasPoint to, int numberOfValues);
     void drawFilledTriangle(DrawingWindow &window, CanvasTriangle canvasTriangle, Colour triangleColour);
+    std::vector<std::vector<float>> depthBuffer;
     struct SplitTriangle{
         std::vector<CanvasPoint> leftUpperEdge;
         std::vector<CanvasPoint> rightUpperEdge;

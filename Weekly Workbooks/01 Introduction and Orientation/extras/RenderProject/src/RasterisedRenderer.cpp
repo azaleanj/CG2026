@@ -41,8 +41,13 @@ void RasterisedRenderer::drawLine(DrawingWindow &window, CanvasPoint from, Canva
     float x2 = to.x;
     float y2 = to.y;
     std::vector<CanvasPoint> lineValues = line(x1, y1, x2, y2);
-    for (int i=0; i<lineValues.size(); i++){
-        window.setPixelColour(lineValues[i].x, lineValues[i].y, pixelColour);
+    for (std::size_t i = 0; i < lineValues.size(); i++) {
+        int x = static_cast<int>(std::lround(lineValues[i].x));
+        int y = static_cast<int>(std::lround(lineValues[i].y));
+
+        if (x >= 0 && x < WIDTH && y >= 0 && y < HEIGHT) {
+            window.setPixelColour(x, y, pixelColour);
+        }
     }
 }
 
@@ -70,9 +75,12 @@ std::vector<CanvasPoint> RasterisedRenderer::interpolateCanvasPoints(CanvasPoint
         float texturePointsX = from.texturePoint.x + (float(i) * spacingTextureX);
         float texturePointsY = from.texturePoint.y + (float(i) * spacingTextureY);
 
+        float spacingDepth = (to.depth - from.depth)/ static_cast<float>(numberOfValues - 1);
+
         CanvasPoint points (pointsX, pointsY);
         points.texturePoint.x = texturePointsX;
         points.texturePoint.y = texturePointsY;
+        points.depth = from.depth + (i * spacingDepth);
 
         triangleEdge.push_back(points);
     }
@@ -95,7 +103,7 @@ RasterisedRenderer::SplitTriangle RasterisedRenderer::makeSplitTriangle(CanvasTr
     d.texturePoint.x = a.texturePoint.x + (proportion * (c.texturePoint.x - a.texturePoint.x));
     d.texturePoint.y = a.texturePoint.y + (proportion * (c.texturePoint.y - a.texturePoint.y));
     d.y = b.y;
-
+    d.depth = a.depth + (proportion * (c.depth - a.depth));
     SplitTriangle split;
 
     split.rowsAB = std::round(d.y) - std::round(a.y);
@@ -125,7 +133,7 @@ void RasterisedRenderer::drawFilledTriangle(DrawingWindow &window, CanvasTriangl
         drawLine(window, split.leftLowerEdge[i], split.rightLowerEdge[i], triangleColour);
     }
     Colour white("white", 255, 255, 255);
-    drawTriangle(window, canvasTriangle, white);
+    // drawTriangle(window, canvasTriangle, white);
 }
 //interpolate top bottom, top right then rake start and end to find texture point
 
@@ -196,8 +204,7 @@ std::vector<ModelTriangle> loadObjFile (std::string filename, float scale, const
     std::vector<glm::vec3> vertices;
     Colour currentColour;
 
-    if (!file)
-    {
+    if (!file){
         std::cerr << "Error loading file " << filename << std::endl;
         return triangles;
     }
@@ -231,34 +238,69 @@ std::vector<ModelTriangle> loadObjFile (std::string filename, float scale, const
     return triangles;
 }
 
+CanvasPoint projectVertexOntoCanvasPoint (glm::vec3 cameraPosition, float focalLength, glm::vec3 vertexPosition){
+    glm::vec3 relativePosition = vertexPosition - cameraPosition;
+    float depth = 1/(-relativePosition.z);
+    //front of the camera has negative v value (into the screen, away from us)
+    float x = ((focalLength * relativePosition.x)/ -relativePosition.z)+ WIDTH/2;
+    float y = (-(focalLength * relativePosition.y)/ -relativePosition.z)+ HEIGHT/2;
 
-void RasterisedRenderer::draw(DrawingWindow &window)
-{
-    // CanvasPoint p1(160,10);
-    // p1.texturePoint = TexturePoint(195,5);
-    // CanvasPoint p2(300,230);
-    // p2.texturePoint = TexturePoint(395,380);
-    // CanvasPoint p3(10,150);
-    // p3.texturePoint = TexturePoint(65,330);
-    // CanvasTriangle triangle (p1,p2,p3);
-    // static TextureMap texture(R"(C:\Users\azale\Documents\CG2026\Weekly Workbooks\03 Triangles and Textures\texture.ppm)");
-    // drawTextureMapTriangle(window, texture, triangle);
+    CanvasPoint canvasPoint(x, y, depth);
+    return canvasPoint;
+}
+
+
+void RasterisedRenderer::draw(DrawingWindow &window){
     std::vector<Colour> palette = loadMtlFile(R"(C:\Users\azale\Documents\CG2026\Weekly Workbooks\04 Wireframes and Rasterising\models\cornell-box.mtl)");
-    static bool loaded = false;
-    if (!loaded){
-        std::vector<ModelTriangle> triangles;
-        triangles = loadObjFile((R"(C:\Users\azale\Documents\CG2026\Weekly Workbooks\04 Wireframes and Rasterising\models\cornell-box.obj)"), 0.35, palette);
-        for (std::size_t i=0; i<triangles.size(); i++){
-            std::cout << triangles[i] << std::endl;
-        }
-        std::cout << std::flush;
-        loaded = true;
-        for (const ModelTriangle& triangle : triangles) {
-            std::cout << triangle << '\n';
-            std::cout << "Material: " << triangle.colour.name
-                      << " RGB: (" << triangle.colour.red << ", "
-                      << triangle.colour.green << ", "
-                      << triangle.colour.blue << ")\n\n";
-        }
+    std::vector<ModelTriangle> triangles = loadObjFile((R"(C:\Users\azale\Documents\CG2026\Weekly Workbooks\04 Wireframes and Rasterising\models\cornell-box.obj)"), 0.35, palette);
+
+    glm::vec3 cameraPosition (0.0, 0.0, 6.0);
+    float focalLength = 2.0;
+    // Colour white("white", 255, 255, 255);
+
+    for (std::size_t i = 0; i < triangles.size(); i++){
+        CanvasPoint p0 = projectVertexOntoCanvasPoint(cameraPosition, focalLength, triangles[i].vertices[0]);
+        CanvasPoint p1 = projectVertexOntoCanvasPoint(cameraPosition, focalLength, triangles[i].vertices[1]);
+        CanvasPoint p2 = projectVertexOntoCanvasPoint(cameraPosition, focalLength, triangles[i].vertices[2]);
+        int multiplier = 160;
+
+        p0.x = ((p0.x - WIDTH/2)*multiplier) + WIDTH/2;
+        p0.y = ((p0.y - HEIGHT/2)*multiplier) + HEIGHT/2;
+        p1.x = ((p1.x - WIDTH/2)*multiplier) + WIDTH/2;
+        p1.y = ((p1.y - HEIGHT/2)*multiplier) + HEIGHT/2;
+        p2.x = ((p2.x - WIDTH/2)*multiplier) + WIDTH/2;
+        p2.y = ((p2.y - HEIGHT/2)*multiplier) + HEIGHT/2;
+
+        CanvasTriangle triangle(p0, p1, p2);
+        drawFilledTriangle(window, triangle, triangles[i].colour);
+
     }
 }
+
+// CanvasPoint p1(160,10);
+// p1.texturePoint = TexturePoint(195,5);
+// CanvasPoint p2(300,230);
+// p2.texturePoint = TexturePoint(395,380);
+// CanvasPoint p3(10,150);
+// p3.texturePoint = TexturePoint(65,330);
+// CanvasTriangle triangle (p1,p2,p3);
+// static TextureMap texture(R"(C:\Users\azale\Documents\CG2026\Weekly Workbooks\03 Triangles and Textures\texture.ppm)");
+// drawTextureMapTriangle(window, texture, triangle);
+//     std::vector<Colour> palette = loadMtlFile(R"(C:\Users\azale\Documents\CG2026\Weekly Workbooks\04 Wireframes and Rasterising\models\cornell-box.mtl)");
+//     static bool loaded = false;
+//     if (!loaded){
+//         std::vector<ModelTriangle> triangles;
+//         triangles = loadObjFile((R"(C:\Users\azale\Documents\CG2026\Weekly Workbooks\04 Wireframes and Rasterising\models\cornell-box.obj)"), 0.35, palette);
+//         for (std::size_t i=0; i<triangles.size(); i++){
+//             std::cout << triangles[i] << std::endl;
+//         }
+//         std::cout << std::flush;
+//         loaded = true;
+//         for (const ModelTriangle& triangle : triangles) {
+//             std::cout << triangle << '\n';
+//             std::cout << "Material: " << triangle.colour.name
+//                       << " RGB: (" << triangle.colour.red << ", "
+//                       << triangle.colour.green << ", "
+//                       << triangle.colour.blue << ")\n\n";
+//         }
+//     }
