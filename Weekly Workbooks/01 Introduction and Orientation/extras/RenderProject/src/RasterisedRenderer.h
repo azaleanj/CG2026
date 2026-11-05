@@ -16,6 +16,12 @@ public:
     std::vector<CanvasPoint> interpolateCanvasPoints(CanvasPoint from, CanvasPoint to, int numberOfValues);
     void drawFilledTriangle(DrawingWindow &window, CanvasTriangle canvasTriangle, Colour triangleColour);
     std::vector<std::vector<float>> depthBuffer;
+    glm::vec3 cameraPosition{0.0,0.0,4.0};
+    glm::mat3 cameraOrientation{1, 0, 0, 0, 1, 0, 0, 0, 1};
+    CanvasPoint projectVertexOntoCanvasPoint(float focalLength, glm::vec3 vertexPosition);
+    void lookAt(glm::vec3 target);
+    bool orbiting = false;
+    void drawTextureLine(DrawingWindow& window,const TextureMap& texture,CanvasPoint left, CanvasPoint right);
 
     struct SplitTriangle{
         std::vector<CanvasPoint> leftUpperEdge;

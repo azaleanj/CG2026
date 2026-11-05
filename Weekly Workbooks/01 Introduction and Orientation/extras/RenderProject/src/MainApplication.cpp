@@ -24,16 +24,46 @@ int frameCounter = 0;
 // Core 3D rendering data structures (for when we eventually get around to working in 3D ;o)
 std::vector<ModelTriangle> triangles;
 std::vector<Colour> palette;
-glm::vec3 cameraPosition(0.0, 0.0, 4.0);
-glm::mat3 cameraOrientation;
 glm::vec3 lightPosition(0.0, 0.8, 0.0);
+
+//orientation rotation helpers
+void rotateOrientationY(float angle){
+	float c = std::cos(angle);
+	float s = std::sin(angle);
+	glm::mat3 rotation(c, 0, -s, 0, 1, 0, s, 0, c);
+	rasterised.cameraOrientation = rotation * rasterised.cameraOrientation ;
+}
+void rotateOrientationX(float angle){
+	float c = std::cos(angle);
+	float s = std::sin(angle);
+	glm::mat3 rotation(1, 0, 0, 0, c, s, 0, -s, c);
+	rasterised.cameraOrientation  = rotation * rasterised.cameraOrientation ;
+}
+
+//rotation helpers
+const float turn = 0.1;
+
+void rotateCameraX(float angle){
+	float c = std::cos(angle);
+	float s = std::sin(angle);
+
+	glm::mat3 rotation(1, 0, 0, 0, c, s, 0, -s, c);
+	rasterised.cameraPosition = rotation * rasterised.cameraPosition;
+}
+
+void rotateCameraY(float angle){
+	float c = std::cos(angle);
+	float s = std::sin(angle);
+	glm::mat3 rotation(c, 0, -s, 0, 1, 0, s, 0, c);
+	rasterised.cameraPosition = rotation * rasterised.cameraPosition;
+}
 
 void handleEvent(SDL_Event event, DrawingWindow &window) {
 	if (event.type == SDL_KEYDOWN) {
-		if (event.key.keysym.sym == SDLK_LEFT) std::cout << "LEFT" << std::endl;
-		else if (event.key.keysym.sym == SDLK_RIGHT) std::cout << "RIGHT" << std::endl;
-		else if (event.key.keysym.sym == SDLK_UP) std::cout << "UP" << std::endl;
-		else if (event.key.keysym.sym == SDLK_DOWN) std::cout << "DOWN" << std::endl;
+		if (event.key.keysym.sym == SDLK_LEFT) rotateCameraY(-turn);
+		else if (event.key.keysym.sym == SDLK_RIGHT) rotateCameraY(turn);
+		else if (event.key.keysym.sym == SDLK_UP) rotateCameraX(-turn);
+		else if (event.key.keysym.sym == SDLK_DOWN) rotateCameraX(turn);
 		else if (event.key.keysym.sym == SDLK_u)
 		{
 			CanvasPoint p1(rand()%window.width, rand()%window.height);
@@ -53,6 +83,20 @@ void handleEvent(SDL_Event event, DrawingWindow &window) {
 			Colour randomColour("randomColour", rand()%256, rand()%256, rand()%256);
 			rasterised.drawFilledTriangle(window, randomTriangle,randomColour);
 		}
+		else if (event.key.keysym.sym == SDLK_w) rasterised.cameraPosition.z -= 0.1;
+		else if (event.key.keysym.sym == SDLK_s) rasterised.cameraPosition.z += 0.1;
+		else if (event.key.keysym.sym == SDLK_a) rasterised.cameraPosition.x -= 0.1;
+		else if (event.key.keysym.sym == SDLK_d) rasterised.cameraPosition.x += 0.1;
+		else if (event.key.keysym.sym == SDLK_q) rasterised.cameraPosition.y -= 0.1;
+		else if (event.key.keysym.sym == SDLK_e) rasterised.cameraPosition.y += 0.1;
+
+		else if (event.key.keysym.sym == SDLK_k) rotateOrientationX(-turn);
+		else if (event.key.keysym.sym == SDLK_i) rotateOrientationX(turn);
+		else if (event.key.keysym.sym == SDLK_l) rotateOrientationY(-turn);
+		else if (event.key.keysym.sym == SDLK_j) rotateOrientationY(turn);
+
+		else if (event.key.keysym.sym == SDLK_o) {rasterised.orbiting = !rasterised.orbiting;}
+
 		else if (event.key.keysym.sym == SDLK_TAB) savingFrames = !savingFrames;
 		else if (event.key.keysym.sym == SDLK_RETURN) window.toggleFullscreen();
 	}
