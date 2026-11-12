@@ -35,6 +35,10 @@ add_executable(RenderProject
         src/BlueNoiseRenderer.h
         src/RasterisedRenderer.cpp
         src/RasterisedRenderer.h
+        src/RayTracedRenderer.cpp
+        src/RayTracedRenderer.h
+        src/WireframeRenderer.cpp
+        src/WireframeRenderer.h
 )
 
 if (MSVC)

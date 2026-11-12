@@ -35,8 +35,8 @@ void ColourSpectrumRenderer::draw(DrawingWindow& window){
    //    }
    // }
 
-   for (int y = 0; y < window.height; y++){
-      for (int x = 0; x < window.width; x++){
+   for (int y = 0; y < HEIGHT; y++){
+      for (int x = 0; x < WIDTH; x++){
          glm::vec2 point (x,y);
          glm::vec2 v0 (0,window.height-1);
          glm::vec2 v1 ((window.width / 2),0);

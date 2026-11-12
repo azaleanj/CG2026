@@ -6,6 +6,8 @@
 #include <vector>
 
 #include "BlueNoiseRenderer.h"
+#include "RayTracedRenderer.h"
+#include "WireframeRenderer.h"
 
 // Define globals for WIDTH and HEIGHT of the window (can be accessed from any renderer)
 extern const int WIDTH = 320;
@@ -16,8 +18,10 @@ RedNoiseRenderer redNoise = RedNoiseRenderer();
 BlueNoiseRenderer blueNoise = BlueNoiseRenderer();
 ColourSpectrumRenderer colourSpectrum = ColourSpectrumRenderer();
 RasterisedRenderer rasterised = RasterisedRenderer();
+RayTracedRenderer raytraced = RayTracedRenderer();
+WireframeRenderer wireframe = WireframeRenderer();
 
-Renderer* currentRenderer = &rasterised;
+Renderer* currentRenderer = &raytraced;
 bool savingFrames = false;
 int frameCounter = 0;
 
@@ -99,6 +103,10 @@ void handleEvent(SDL_Event event, DrawingWindow &window) {
 
 		else if (event.key.keysym.sym == SDLK_TAB) savingFrames = !savingFrames;
 		else if (event.key.keysym.sym == SDLK_RETURN) window.toggleFullscreen();
+
+		else if (event.key.keysym.sym == SDLK_1) currentRenderer = &wireframe;
+		else if (event.key.keysym.sym == SDLK_2) currentRenderer = &rasterised;
+		else if (event.key.keysym.sym == SDLK_3) currentRenderer = &raytraced;
 	}
 }
 

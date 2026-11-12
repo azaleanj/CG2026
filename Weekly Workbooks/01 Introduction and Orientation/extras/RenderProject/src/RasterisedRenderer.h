@@ -9,7 +9,8 @@
 class RasterisedRenderer: public Renderer
 {
 public:
-    void draw(DrawingWindow& window) override;
+    void draw(DrawingWindow &window) override;
+    void drawRasterisedScene(DrawingWindow &window);
     std::vector<CanvasPoint> line(float fromX, float toX, float fromY, float toY);
     void drawLine(DrawingWindow& window, CanvasPoint from, CanvasPoint to, Colour lineColour);
     void drawTriangle(DrawingWindow &window, CanvasTriangle canvasTriangle, Colour triangleColour);
@@ -37,4 +38,7 @@ public:
     };
     SplitTriangle makeSplitTriangle(CanvasTriangle canvasTriangle);
     void drawTextureMapTriangle (DrawingWindow &window, TextureMap texture, CanvasTriangle canvasTriangle);
+    static std::vector<Colour> loadMtlFile (std::string filename);
+    static std::vector<ModelTriangle> loadObjFile (std::string filename, float scale, const std::vector<Colour>& palette);
+
 };

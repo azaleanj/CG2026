@@ -146,6 +146,7 @@ void RasterisedRenderer::drawFilledTriangle(DrawingWindow &window, CanvasTriangl
 }
 //interpolate top bottom, top right then rake start and end to find texture point
 
+
 void RasterisedRenderer::drawTextureLine(DrawingWindow &window, const TextureMap &texture, CanvasPoint left, CanvasPoint right)
 {
     if (left.x > right.x){
@@ -163,6 +164,7 @@ void RasterisedRenderer::drawTextureLine(DrawingWindow &window, const TextureMap
         // if proportion is 0 just use left texture point
         int textureX = static_cast<int>(std::lround(left.texturePoint.x + proportion * (right.texturePoint.x - left.texturePoint.x)));
         textureX = ((textureX % texture.width) + texture.width) % texture.width;
+          //double modulo handles -ve values
 
         int textureY = static_cast<int>(std::lround(left.texturePoint.y + proportion * (right.texturePoint.y - left.texturePoint.y)));
         textureY = ((textureY % texture.height) + texture.height) % texture.height;
@@ -192,7 +194,7 @@ void RasterisedRenderer::drawTextureMapTriangle (DrawingWindow &window, TextureM
     }
 }
 
-std::vector<Colour> loadMtlFile (std::string filename){
+std::vector<Colour> RasterisedRenderer::loadMtlFile(std::string filename){
     std::ifstream file(filename);
     std::string lines;
     std::string name;
@@ -215,7 +217,7 @@ std::vector<Colour> loadMtlFile (std::string filename){
     return palette;
 }
 
-std::vector<ModelTriangle> loadObjFile (std::string filename, float scale, const std::vector<Colour>& palette){
+std::vector<ModelTriangle> RasterisedRenderer::loadObjFile (std::string filename, float scale, const std::vector<Colour>& palette){
     std::ifstream file(filename);
     std::string lines;
     std::vector<ModelTriangle> triangles;
@@ -308,8 +310,7 @@ void RasterisedRenderer::lookAt(glm::vec3 target){
 
 }
 
-void RasterisedRenderer::draw(DrawingWindow &window)
-{
+void RasterisedRenderer::drawRasterisedScene(DrawingWindow &window){
     window.clearPixels();
     //makes each row (height) and keeps the depth of each pixel for that row as 0 for now
     depthBuffer.assign(HEIGHT, std::vector<float>(WIDTH, 0.0));
@@ -330,30 +331,35 @@ void RasterisedRenderer::draw(DrawingWindow &window)
         lookAt(middle);
     }
 
-    for (int i = 0; i < triangles.size(); i++) {
-        CanvasPoint p0 = projectVertexOntoCanvasPoint(focalLength, triangles[i].vertices[0]);
-        CanvasPoint p1 = projectVertexOntoCanvasPoint(focalLength, triangles[i].vertices[1]);
-        CanvasPoint p2 = projectVertexOntoCanvasPoint(focalLength, triangles[i].vertices[2]);
+    for (ModelTriangle& triangle : triangles) {
+        CanvasPoint p0 = projectVertexOntoCanvasPoint(focalLength, triangle.vertices[0]);
+        CanvasPoint p1 = projectVertexOntoCanvasPoint(focalLength, triangle.vertices[1]);
+        CanvasPoint p2 = projectVertexOntoCanvasPoint(focalLength, triangle.vertices[2]);
 
-        if (triangles[i].colour.name == "Cobbles") {
-            p0.texturePoint.x = triangles[i].texturePoints[0].x * (floorTexture.width - 1);
-            p0.texturePoint.y = (1.0 - triangles[i].texturePoints[0].y) * (floorTexture.height - 1);
+        if (triangle.colour.name == "Cobbles") {
+            p0.texturePoint.x = triangle.texturePoints[0].x * (floorTexture.width - 1);
+            p0.texturePoint.y = (1.0 - triangle.texturePoints[0].y) * (floorTexture.height - 1);
 
-            p1.texturePoint.x = triangles[i].texturePoints[1].x * (floorTexture.width - 1);
-            p1.texturePoint.y = (1.0 - triangles[i].texturePoints[1].y) * (floorTexture.height - 1);
+            p1.texturePoint.x = triangle.texturePoints[1].x * (floorTexture.width - 1);
+            p1.texturePoint.y = (1.0 - triangle.texturePoints[1].y) * (floorTexture.height - 1);
 
-            p2.texturePoint.x = triangles[i].texturePoints[2].x * (floorTexture.width - 1);
-            p2.texturePoint.y = (1.0 - triangles[i].texturePoints[2].y) * (floorTexture.height - 1);
+            p2.texturePoint.x = triangle.texturePoints[2].x * (floorTexture.width - 1);
+            p2.texturePoint.y = (1.0 - triangle.texturePoints[2].y) * (floorTexture.height - 1);
         }
 
         CanvasTriangle canvasTriangle(p0, p1, p2);
 
-        if (triangles[i].colour.name == "Cobbles") {
+        if (triangle.colour.name == "Cobbles") {
             drawTextureMapTriangle(window, floorTexture, canvasTriangle);
         } else {
-            drawFilledTriangle(window, canvasTriangle, triangles[i].colour);
+            drawFilledTriangle(window, canvasTriangle, triangle.colour);
         }
     }
+}
+
+void RasterisedRenderer::draw(DrawingWindow &window)
+{
+    drawRasterisedScene(window);
 }
 
 
