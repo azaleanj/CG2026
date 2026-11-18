@@ -77,7 +77,7 @@ std::vector<CanvasPoint> RasterisedRenderer::interpolateCanvasPoints(CanvasPoint
 
         float spacingX = (to.x - from.x)/ static_cast<float>(numberOfValues - 1) ;
         float spacingY = (to.y - from.y)/ static_cast<float>(numberOfValues - 1) ;
-        float spacingTextureX = (to.texturePoint.x - from.texturePoint.x) / static_cast<float>(numberOfValues -1);
+        float spacingTextureX = (to.texturePoint.x - from.texturePoint.x) / static_cast<float>(numberOfValues-1);
         float spacingTextureY = (to.texturePoint.y - from.texturePoint.y) / static_cast<float>(numberOfValues-1);
         float pointsX = from.x + (float(i) * spacingX);
         float pointsY = from.y + (float(i) * spacingY);
@@ -153,6 +153,8 @@ void RasterisedRenderer::drawTextureLine(DrawingWindow &window, const TextureMap
         std::swap(left, right);
     }
     int y = static_cast<int>(std::round(left.y));
+
+    if (y<0 || y>=HEIGHT){return;}
 
     for (int column = static_cast<int>(std::ceil(left.x)); column <= std::floor(right.x); column++)
     {
@@ -278,6 +280,7 @@ std::vector<ModelTriangle> RasterisedRenderer::loadObjFile (std::string filename
                 }
             }
 
+            triangle.normal = glm::cross((triangle.vertices[1] - triangle.vertices[0]), (triangle.vertices[2] - triangle.vertices[0]));
             triangles.push_back(triangle);
         }
         if (prefix == "vt"){
@@ -299,16 +302,6 @@ CanvasPoint RasterisedRenderer::projectVertexOntoCanvasPoint (float focalLength,
     return canvasPoint;
 }
 
-void RasterisedRenderer::lookAt(glm::vec3 target){
-    glm::vec3 forward = glm::normalize(target - cameraPosition);
-    glm::vec3 upright = glm::vec3(0.0, 1.0, 0.0);
-    glm::vec3 right = glm::normalize(glm::cross(forward, upright));
-    glm::vec3 up = glm::cross(right, forward);
-    glm::vec3 back = -forward;
-
-    cameraOrientation = glm::mat3(right, up, back); //x, y, z
-
-}
 
 void RasterisedRenderer::drawRasterisedScene(DrawingWindow &window){
     window.clearPixels();
@@ -319,17 +312,8 @@ void RasterisedRenderer::drawRasterisedScene(DrawingWindow &window){
     std::vector<Colour> palette = loadMtlFile(R"(C:\Users\azale\Documents\CG2026\Weekly Workbooks\05 Navigation and Transformation\models\textured-cornell-box.mtl)");
     std::vector<ModelTriangle> triangles = loadObjFile((R"(C:\Users\azale\Documents\CG2026\Weekly Workbooks\05 Navigation and Transformation\models\textured-cornell-box.obj)"), 0.35, palette);
 
-    float focalLength = 250.0;
+    // float focalLength = 750.0;
     // Colour white("white", 255, 255, 255);
-    if (orbiting){
-        float angle = 0.01;
-        glm::vec3 middle(0.0,0.0,0.0);
-
-        glm::mat3 orbit(std::cos(angle), 0,  -std::sin(angle), 0, 1, 0, std::sin(angle),0, std::cos(angle));
-        glm::vec3 cameraDistance = cameraPosition - middle;
-        cameraPosition = middle + (orbit * cameraDistance);
-        lookAt(middle);
-    }
 
     for (ModelTriangle& triangle : triangles) {
         CanvasPoint p0 = projectVertexOntoCanvasPoint(focalLength, triangle.vertices[0]);

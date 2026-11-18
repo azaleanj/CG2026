@@ -10,8 +10,8 @@
 #include "WireframeRenderer.h"
 
 // Define globals for WIDTH and HEIGHT of the window (can be accessed from any renderer)
-extern const int WIDTH = 320;
-extern const int HEIGHT = 240;
+extern const int WIDTH = 1280;
+extern const int HEIGHT = 960;
 
 DrawingWindow window = DrawingWindow(WIDTH, HEIGHT);
 RedNoiseRenderer redNoise = RedNoiseRenderer();
@@ -25,6 +25,31 @@ Renderer* currentRenderer = &raytraced;
 bool savingFrames = false;
 int frameCounter = 0;
 
+glm::vec3 cameraPosition{0.0,0.0,4.0};
+glm::mat3 cameraOrientation{1, 0, 0, 0, 1, 0, 0, 0, 1};
+bool orbiting = false;
+
+void lookAt(glm::vec3 target){
+	glm::vec3 forward = glm::normalize(target - cameraPosition);
+	glm::vec3 upright = glm::vec3(0.0, 1.0, 0.0);
+	glm::vec3 right = glm::normalize(glm::cross(forward, upright));
+	glm::vec3 up = glm::cross(right, forward);
+	glm::vec3 back = -forward;
+
+	cameraOrientation = glm::mat3(right, up, back); //x, y, z
+}
+
+void orbitTurn() {
+	if (orbiting){
+		float angle = 0.01;
+		glm::vec3 middle(0.0,0.0,0.0);
+
+		glm::mat3 orbit(std::cos(angle), 0,  -std::sin(angle), 0, 1, 0, std::sin(angle),0, std::cos(angle));
+		glm::vec3 cameraDistance = cameraPosition - middle;
+		cameraPosition = middle + (orbit * cameraDistance);
+		lookAt(middle);
+	}}
+
 // Core 3D rendering data structures (for when we eventually get around to working in 3D ;o)
 std::vector<ModelTriangle> triangles;
 std::vector<Colour> palette;
@@ -35,13 +60,13 @@ void rotateOrientationY(float angle){
 	float c = std::cos(angle);
 	float s = std::sin(angle);
 	glm::mat3 rotation(c, 0, -s, 0, 1, 0, s, 0, c);
-	rasterised.cameraOrientation = rotation * rasterised.cameraOrientation ;
+	cameraOrientation = rotation * cameraOrientation ;
 }
 void rotateOrientationX(float angle){
 	float c = std::cos(angle);
 	float s = std::sin(angle);
 	glm::mat3 rotation(1, 0, 0, 0, c, s, 0, -s, c);
-	rasterised.cameraOrientation  = rotation * rasterised.cameraOrientation ;
+	cameraOrientation  = rotation * cameraOrientation ;
 }
 
 //rotation helpers
@@ -52,15 +77,16 @@ void rotateCameraX(float angle){
 	float s = std::sin(angle);
 
 	glm::mat3 rotation(1, 0, 0, 0, c, s, 0, -s, c);
-	rasterised.cameraPosition = rotation * rasterised.cameraPosition;
+	cameraPosition = rotation * cameraPosition;
 }
 
 void rotateCameraY(float angle){
 	float c = std::cos(angle);
 	float s = std::sin(angle);
 	glm::mat3 rotation(c, 0, -s, 0, 1, 0, s, 0, c);
-	rasterised.cameraPosition = rotation * rasterised.cameraPosition;
+	cameraPosition = rotation * cameraPosition;
 }
+
 
 void handleEvent(SDL_Event event, DrawingWindow &window) {
 	if (event.type == SDL_KEYDOWN) {
@@ -87,19 +113,19 @@ void handleEvent(SDL_Event event, DrawingWindow &window) {
 			Colour randomColour("randomColour", rand()%256, rand()%256, rand()%256);
 			rasterised.drawFilledTriangle(window, randomTriangle,randomColour);
 		}
-		else if (event.key.keysym.sym == SDLK_w) rasterised.cameraPosition.z -= 0.1;
-		else if (event.key.keysym.sym == SDLK_s) rasterised.cameraPosition.z += 0.1;
-		else if (event.key.keysym.sym == SDLK_a) rasterised.cameraPosition.x -= 0.1;
-		else if (event.key.keysym.sym == SDLK_d) rasterised.cameraPosition.x += 0.1;
-		else if (event.key.keysym.sym == SDLK_q) rasterised.cameraPosition.y -= 0.1;
-		else if (event.key.keysym.sym == SDLK_e) rasterised.cameraPosition.y += 0.1;
+		else if (event.key.keysym.sym == SDLK_w) cameraPosition.z -= 0.1;
+		else if (event.key.keysym.sym == SDLK_s) cameraPosition.z += 0.1;
+		else if (event.key.keysym.sym == SDLK_a) cameraPosition.x -= 0.1;
+		else if (event.key.keysym.sym == SDLK_d) cameraPosition.x += 0.1;
+		else if (event.key.keysym.sym == SDLK_q) cameraPosition.y -= 0.1;
+		else if (event.key.keysym.sym == SDLK_e) cameraPosition.y += 0.1;
 
 		else if (event.key.keysym.sym == SDLK_k) rotateOrientationX(-turn);
 		else if (event.key.keysym.sym == SDLK_i) rotateOrientationX(turn);
 		else if (event.key.keysym.sym == SDLK_l) rotateOrientationY(-turn);
 		else if (event.key.keysym.sym == SDLK_j) rotateOrientationY(turn);
 
-		else if (event.key.keysym.sym == SDLK_o) {rasterised.orbiting = !rasterised.orbiting;}
+		else if (event.key.keysym.sym == SDLK_o) {orbiting = !orbiting;}
 
 		else if (event.key.keysym.sym == SDLK_TAB) savingFrames = !savingFrames;
 		else if (event.key.keysym.sym == SDLK_RETURN) window.toggleFullscreen();
@@ -107,6 +133,13 @@ void handleEvent(SDL_Event event, DrawingWindow &window) {
 		else if (event.key.keysym.sym == SDLK_1) currentRenderer = &wireframe;
 		else if (event.key.keysym.sym == SDLK_2) currentRenderer = &rasterised;
 		else if (event.key.keysym.sym == SDLK_3) currentRenderer = &raytraced;
+
+		else if (event.key.keysym.sym == SDLK_7) lightPosition.x -= 0.1;
+		else if (event.key.keysym.sym == SDLK_8) lightPosition.x += 0.1;
+		else if (event.key.keysym.sym == SDLK_9) lightPosition.y -= 0.1;
+		else if (event.key.keysym.sym == SDLK_0) lightPosition.y += 0.1;
+		else if (event.key.keysym.sym == SDLK_6) lightPosition.z -= 0.1;
+		else if (event.key.keysym.sym == SDLK_5) lightPosition.z += 0.1;
 	}
 }
 
@@ -116,6 +149,7 @@ int main(int argc, char *argv[]) {
 	while (true) {
 		// We MUST poll for events - otherwise the window will freeze !
 		if (window.pollForInputEvents(event)) handleEvent(event, window);
+		orbitTurn();
 		// In C++ we can't use "." notation for dynamic dispatch, so we have to use -> instead :o(
 		currentRenderer->draw(window);
 		// Need to ask the SDL window to render the frame, otherwise nothing actually gets shown on the screen !

@@ -3,13 +3,14 @@
 #include "RasterisedRenderer.h"
 #include "RayTriangleIntersection.h"
 
-RayTriangleIntersection RayTracedRenderer::getClosestValidIntersection(glm::vec3 cameraPosition, glm::vec3 rayDirection, std::size_t ignoreTriangle)
-{
+RayTriangleIntersection RayTracedRenderer::getClosestValidIntersection(glm::vec3 cameraPosition, glm::vec3 rayDirection, std::size_t ignoreTriangle){
+    const std::size_t noTriangle = std::numeric_limits<std::size_t>::max();
+
     rayDirection = glm::normalize(rayDirection);
     float closestTValue = std::numeric_limits<float>::max();
     RayTriangleIntersection closestIntersection;
     closestIntersection.distanceFromCamera = std::numeric_limits<float>::max();
-    closestIntersection.triangleIndex = std::numeric_limits<uint32_t>::max();
+    closestIntersection.triangleIndex = noTriangle;
 
 
     for (std::size_t i = 0; i < triangles.size(); i++){
@@ -56,12 +57,34 @@ bool RayTracedRenderer::checkShadow(RayTriangleIntersection& surfaceTriangle){
     return blocked.triangleIndex != noTriangle && blocked.distanceFromCamera < distanceToLight;
 }
 
+float calculateProximityLighting (glm::vec3 surfacePoint){
+    float pi = 3.14159265358979323846;
+    float lightStrength = 4;
+
+    float distanceToLight = glm::length(lightPosition - surfacePoint);
+    if (distanceToLight == 0) {distanceToLight = 0.001;}
+
+
+    float brightness = lightStrength / (pi * distanceToLight * distanceToLight);
+
+    if (brightness > 1){brightness = 1;} //make max brightness
+
+    return brightness;
+}
+
+float calculateIncidenceLighting (glm::vec3 surfacePoint, glm::vec3 normal){
+    glm::vec3 lightDirectionVector = lightPosition - surfacePoint;
+    if (glm::length(lightDirectionVector) == 0.0f) return 0.0f;
+    float lightIntensity = glm::dot (glm::normalize(normal), glm::normalize(lightDirectionVector));
+    return std::max(0.0f, lightIntensity);
+}
 
 void RayTracedRenderer::draw (DrawingWindow &window){
+    const std::size_t noTriangle = std::numeric_limits<std::size_t>::max();
     window.clearPixels();
     palette = RasterisedRenderer::loadMtlFile(R"(C:\Users\azale\Documents\CG2026\Weekly Workbooks\04 Wireframes and Rasterising\models\cornell-box.mtl)");
     triangles = RasterisedRenderer::loadObjFile((R"(C:\Users\azale\Documents\CG2026\Weekly Workbooks\04 Wireframes and Rasterising\models\cornell-box.obj)"), 0.35, palette);
-    float focalLength = 250;
+
 
     for (int y = 0; y < HEIGHT; y++)
     {
@@ -74,23 +97,40 @@ void RayTracedRenderer::draw (DrawingWindow &window){
             glm::vec3 rayDirection = cameraRay * glm::inverse(cameraOrientation);
             rayDirection = glm::normalize(rayDirection);
 
-            RayTriangleIntersection closestIntersection = getClosestValidIntersection(cameraPosition, rayDirection, std::numeric_limits<float>::max());
+            RayTriangleIntersection closestIntersection = getClosestValidIntersection(cameraPosition, rayDirection, noTriangle);
 
-            if (closestIntersection.triangleIndex == std::numeric_limits<uint32_t>::max()){continue;}
+            if (closestIntersection.triangleIndex == noTriangle){continue;}
+
+            float proximity = calculateProximityLighting(closestIntersection.intersectionPoint);
+            float incidence = calculateIncidenceLighting(closestIntersection.intersectionPoint, closestIntersection.intersectedTriangle.normal);
+            float brightness = glm::clamp(proximity * incidence, 0.0f, 1.0f);
+
 
             if (checkShadow(closestIntersection)){
-
-                window.setPixelColour(x, y, 0x000000);
-            } else{
-                const Colour& colour = closestIntersection.intersectedTriangle.colour;
-                uint32_t pixelColour = static_cast<uint32_t>(colour.red << 16) + static_cast<uint32_t>(colour.green << 8) + static_cast<uint32_t>(colour.blue);
-                window.setPixelColour(x, y, pixelColour);
+                brightness = 0;
             }
+
+            const Colour& colour = closestIntersection.intersectedTriangle.colour;
+
+            int red = glm::clamp(static_cast<int>(colour.red) * brightness, 0.0f, 250.0f);
+            int green = glm::clamp(static_cast<int>(colour.green) * brightness, 0.0f, 250.0f);
+            int blue = glm::clamp(static_cast<int>(colour.blue) * brightness, 0.0f, 250.0f);
+
+            uint32_t pixelColour = static_cast<uint32_t>(red << 16) + static_cast<uint32_t>(green << 8) + static_cast<uint32_t>(blue);
+            window.setPixelColour(x, y, pixelColour);
+
         }
     }
 }
 
+
 // r = p0 + u(p1-p0) + v(p2-p0), r is point in triangle
     // any position along ray is r = camPosition + scalar * rayDirection(unit vector)
 //[t, u, v] = glm::inverse[-d.x, -d.y, -d.z, e0.x, e0.y, e0.z, e1.x, e1.y, e1.z ] . [s.x - p0.x, s.y - p0.y, s.z - p0.z],
+
+
+//n = (v1-v0) x (v2-v0)
+//compare normal and vector to _daylight
+// if parallel = 1, perpendicular = 0, normal points away = negative
+
 

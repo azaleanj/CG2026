@@ -9,7 +9,7 @@ void WireframeRenderer::draw(DrawingWindow& window) {
     std::vector<Colour> palette = loadMtlFile(R"(C:\Users\azale\Documents\CG2026\Weekly Workbooks\05 Navigation and Transformation\models\textured-cornell-box.mtl)");
     std::vector<ModelTriangle> triangles = loadObjFile((R"(C:\Users\azale\Documents\CG2026\Weekly Workbooks\05 Navigation and Transformation\models\textured-cornell-box.obj)"), 0.35, palette);
 
-    const float focalLength = 250.0f;
+    // const float focalLength = 250.0f;
 
     for (const ModelTriangle& triangle : triangles) {
         CanvasPoint p0 = projectVertexOntoCanvasPoint(focalLength, triangle.vertices[0]);
