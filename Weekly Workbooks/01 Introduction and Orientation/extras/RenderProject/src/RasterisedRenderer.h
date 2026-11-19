@@ -4,12 +4,16 @@
 #include "CanvasPoint.h"
 #include "CanvasTriangle.h"
 #include "TextureMap.h"
+#include "FileLoader.h"
 #include <vector>
 
 class RasterisedRenderer: public Renderer
 {
 public:
     void draw(DrawingWindow &window) override;
+    std::vector<Colour> palette;
+    std::vector<ModelTriangle> triangles;
+
     void drawRasterisedScene(DrawingWindow &window);
     std::vector<CanvasPoint> line(float fromX, float toX, float fromY, float toY);
     void drawLine(DrawingWindow& window, CanvasPoint from, CanvasPoint to, Colour lineColour);
@@ -34,7 +38,5 @@ public:
     };
     SplitTriangle makeSplitTriangle(CanvasTriangle canvasTriangle);
     void drawTextureMapTriangle (DrawingWindow &window, TextureMap texture, CanvasTriangle canvasTriangle);
-    static std::vector<Colour> loadMtlFile (std::string filename);
-    static std::vector<ModelTriangle> loadObjFile (std::string filename, float scale, const std::vector<Colour>& palette);
-
+    bool loadScene = false;
 };

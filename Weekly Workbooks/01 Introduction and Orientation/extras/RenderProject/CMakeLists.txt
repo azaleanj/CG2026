@@ -39,6 +39,8 @@ add_executable(RenderProject
         src/RayTracedRenderer.h
         src/WireframeRenderer.cpp
         src/WireframeRenderer.h
+        src/FileLoader.cpp
+        src/FileLoader.h
 )
 
 if (MSVC)

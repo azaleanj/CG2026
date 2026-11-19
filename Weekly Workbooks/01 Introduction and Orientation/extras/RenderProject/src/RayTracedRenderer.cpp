@@ -2,8 +2,9 @@
 
 #include "RasterisedRenderer.h"
 #include "RayTriangleIntersection.h"
+#include "FileLoader.h"
 
-RayTriangleIntersection RayTracedRenderer::getClosestValidIntersection(glm::vec3 cameraPosition, glm::vec3 rayDirection, std::size_t ignoreTriangle){
+RayTriangleIntersection RayTracedRenderer::getClosestValidIntersection(glm::vec3 cameraPosition, glm::vec3 rayDirection, std::size_t ignoreTriangle, float& uOut, float& vOut){
     const std::size_t noTriangle = std::numeric_limits<std::size_t>::max();
 
     rayDirection = glm::normalize(rayDirection);
@@ -37,6 +38,9 @@ RayTriangleIntersection RayTracedRenderer::getClosestValidIntersection(glm::vec3
             glm::vec3 intersectionPoint = cameraPosition + t * rayDirection;
 
             closestIntersection = RayTriangleIntersection(intersectionPoint, t, triangle, i);
+
+            uOut = u; //reference variables
+            vOut = v;
         }
     }
     return closestIntersection;
@@ -50,7 +54,8 @@ bool RayTracedRenderer::checkShadow(RayTriangleIntersection& surfaceTriangle){
     glm::vec3 shadowOrigin = surfaceTriangle.intersectionPoint + shadowDirection * tinySpace;//so it doesnt hit itself
 
     float distanceToLight = glm::length(lightPosition - shadowOrigin);
-    RayTriangleIntersection blocked = getClosestValidIntersection(shadowOrigin, shadowDirection, surfaceTriangle.triangleIndex);
+    float u, v;
+    RayTriangleIntersection blocked = getClosestValidIntersection(shadowOrigin, shadowDirection, surfaceTriangle.triangleIndex, u, v);
 
     const std::size_t noTriangle = std::numeric_limits<std::size_t>::max();
 
@@ -79,11 +84,68 @@ float calculateIncidenceLighting (glm::vec3 surfacePoint, glm::vec3 normal){
     return std::max(0.0f, lightIntensity);
 }
 
+
+float calculateSpecularLighting (glm::vec3 surfacePoint, glm::vec3 normal, float exponent){
+    glm::vec3 N = glm::normalize(normal);
+    glm::vec3 incidence = glm::normalize(surfacePoint - lightPosition);
+    glm::vec3 view = glm::normalize(cameraPosition - surfacePoint);
+
+    if (glm::length(incidence) == 0.0f) return 0.0f;
+    if (glm::length(view) == 0.0f)return 0.0f;
+
+    glm::vec3 reflection = incidence - ((2.0f * N)* (glm::dot(incidence, N)));
+
+    float reflectionView = glm::dot(reflection, view);
+    float specular = glm::pow(reflectionView, exponent);
+
+    return specular;
+}
+
+void RayTracedRenderer::calculateVertexNormals(){
+    //find how many vertices are there
+    std::size_t vertexCount = 0;
+    for (std::array<int, 3> indices : triangleVertexIndices){
+        for (int index : indices){
+            vertexCount = std::max(vertexCount, static_cast<std::size_t>(index + 1));
+        }
+    }
+    vertexNormals.resize(vertexCount);
+
+    for (std::size_t i =0; i< triangles.size(); i++){
+        glm::vec3 faceNormal = glm::normalize(triangles[i].normal);
+
+        for (int corner = 0; corner < 3; corner++){
+            int vertexIndex = triangleVertexIndices[i][corner];
+            //if more than 1 triangle share the same corner obj index, the normals are added up
+            vertexNormals[vertexIndex] += faceNormal;
+        }
+    }
+    for (glm::vec3& vertexNormal : vertexNormals){
+        if (glm::length(vertexNormal) > 0){
+            vertexNormal = glm::normalize(vertexNormal);
+        }
+    }
+}
+
+float RayTracedRenderer::calculateLighting(glm::vec3 point, glm::vec3 normal){
+    float proximity = calculateProximityLighting(point);
+    float incidence = calculateIncidenceLighting(point, normal);
+    float specular = calculateSpecularLighting(point, normal, 200);
+    float brightness = glm::clamp(proximity * (incidence + specular), 0.0f, 1.0f);
+
+    return brightness;
+}
+
+
 void RayTracedRenderer::draw (DrawingWindow &window){
+    if (!loadScene){
+        palette = loadMtlFile(R"(C:\Users\azale\Documents\CG2026\Weekly Workbooks\04 Wireframes and Rasterising\models\cornell-box.mtl)");
+        triangles = loadObjFile((R"(C:\Users\azale\Documents\CG2026\Weekly Workbooks\07 Lighting and Shading\resources\sphere.obj)"), 0.35, palette, triangleVertexIndices);
+        calculateVertexNormals();
+        loadScene = true;
+    }
     const std::size_t noTriangle = std::numeric_limits<std::size_t>::max();
     window.clearPixels();
-    palette = RasterisedRenderer::loadMtlFile(R"(C:\Users\azale\Documents\CG2026\Weekly Workbooks\04 Wireframes and Rasterising\models\cornell-box.mtl)");
-    triangles = RasterisedRenderer::loadObjFile((R"(C:\Users\azale\Documents\CG2026\Weekly Workbooks\04 Wireframes and Rasterising\models\cornell-box.obj)"), 0.35, palette);
 
 
     for (int y = 0; y < HEIGHT; y++)
@@ -97,18 +159,40 @@ void RayTracedRenderer::draw (DrawingWindow &window){
             glm::vec3 rayDirection = cameraRay * glm::inverse(cameraOrientation);
             rayDirection = glm::normalize(rayDirection);
 
-            RayTriangleIntersection closestIntersection = getClosestValidIntersection(cameraPosition, rayDirection, noTriangle);
+            float u, v;
+            RayTriangleIntersection closestIntersection = getClosestValidIntersection(cameraPosition, rayDirection, noTriangle, u, v);
 
             if (closestIntersection.triangleIndex == noTriangle){continue;}
 
-            float proximity = calculateProximityLighting(closestIntersection.intersectionPoint);
-            float incidence = calculateIncidenceLighting(closestIntersection.intersectionPoint, closestIntersection.intersectedTriangle.normal);
-            float brightness = glm::clamp(proximity * incidence, 0.0f, 1.0f);
+            const std::size_t& triangleIndex = closestIntersection.triangleIndex;
+            const ModelTriangle& triangle = closestIntersection.intersectedTriangle;
 
+            float w = 1.0f - u - v;
+
+            glm::vec3 normalv0 = vertexNormals[triangleVertexIndices[triangleIndex][0]];
+            glm::vec3 normalv1 = vertexNormals[triangleVertexIndices[triangleIndex][1]];
+            glm::vec3 normalv2 = vertexNormals[triangleVertexIndices[triangleIndex][2]];
+
+            float brightness;
+
+            if (shadingMode == 3){ //flat
+                brightness = calculateLighting(closestIntersection.intersectionPoint, closestIntersection.intersectedTriangle.normal);
+            }
+            if (shadingMode == 4){ //guaraud
+                float brightnessv0 = calculateLighting(triangle.vertices[0], normalv0);
+                float brightnessv1 = calculateLighting(triangle.vertices[1], normalv1);
+                float brightnessv2 = calculateLighting(triangle.vertices[2], normalv2);
+
+                brightness = w * brightnessv0 + u * brightnessv1 + v * brightnessv2;
+            }
 
             if (checkShadow(closestIntersection)){
                 brightness = 0;
             }
+
+            float ambient = 0.1f;
+            brightness = std::max(ambient, brightness);
+            brightness = glm::clamp(brightness, 0.0f, 1.0f);
 
             const Colour& colour = closestIntersection.intersectedTriangle.colour;
 
@@ -133,4 +217,15 @@ void RayTracedRenderer::draw (DrawingWindow &window){
 //compare normal and vector to _daylight
 // if parallel = 1, perpendicular = 0, normal points away = negative
 
+//specular spread. see how far view angle is from perfect mirror light reflection R. closer it is, brighter the pixel
+//calculate dot product between reflection r and view v ( 1 identical, full brightness. 0 perpendicular, no brightness)
+// (r.v)^n where n is how glossy or matte we want it to appear. large n, less spread
+//reflection vector = incidence vector - 2 N(incidence vector . N )
 
+
+//calculate vertex normals = average of surface normal of the adjacent faces
+//now we have two brightnesses. we interpolate between the brightnesses of the two
+//within triangle, interpolate
+
+
+//later we change the parsing function to append so that we can build multiple obj files

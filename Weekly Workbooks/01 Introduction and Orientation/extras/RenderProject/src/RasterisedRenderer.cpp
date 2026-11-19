@@ -9,6 +9,7 @@
 
 #include "CanvasTriangle.h"
 #include "TextureMap.h"
+#include "FileLoader.h"
 
 std::vector<CanvasPoint> RasterisedRenderer::line(float fromX, float fromY, float toX, float toY){
     std::vector<CanvasPoint> lineValues;
@@ -196,99 +197,6 @@ void RasterisedRenderer::drawTextureMapTriangle (DrawingWindow &window, TextureM
     }
 }
 
-std::vector<Colour> RasterisedRenderer::loadMtlFile(std::string filename){
-    std::ifstream file(filename);
-    std::string lines;
-    std::string name;
-    std::vector<Colour> palette;
-
-    while (std::getline(file,lines)){
-        std::vector<std::string> tokens = split(lines,' ');
-        std::string prefix = tokens[0];
-        if (prefix == "newmtl"){
-            name = tokens[1];
-        } else if (prefix == "Kd")
-        {
-            float r = std::stof(tokens[1]);
-            float g = std::stof(tokens[2]);
-            float b = std::stof(tokens[3]);
-
-            palette.push_back(Colour(name, static_cast<int>(r*255), static_cast<int>(g*255), static_cast<int>(b*255)));
-        }
-    }
-    return palette;
-}
-
-std::vector<ModelTriangle> RasterisedRenderer::loadObjFile (std::string filename, float scale, const std::vector<Colour>& palette){
-    std::ifstream file(filename);
-    std::string lines;
-    std::vector<ModelTriangle> triangles;
-    std::vector<glm::vec3> vertices;
-    std::vector<TexturePoint> texturePoints;
-    Colour currentColour;
-
-    if (!file){
-        std::cerr << "Error loading file " << filename << std::endl;
-        return triangles;
-    }
-
-    while (std::getline(file,lines)){
-        std::vector<std::string> tokens = split(lines,' ');
-        tokens.erase(std::remove(tokens.begin(), tokens.end(), ""), tokens.end());
-        std::string prefix = tokens[0];
-        if (prefix == "v"){
-            float x = std::stof(tokens[1]) * scale;
-            float y = std::stof(tokens[2]) * scale;
-            float z = std::stof(tokens[3]) * scale;
-            vertices.push_back(glm::vec3(x,y,z)); //3d point
-        }
-        if (prefix == "usemtl"){
-            for (std::size_t i = 0; i < palette.size(); i++){
-                if (palette[i].name == tokens[1]){
-                    currentColour = palette[i];
-                    break;
-                }
-            }
-        }
-        if (prefix == "f"){
-            int vertexIndices[3];
-            int textureIndices[3];
-
-            for (int corner = 0; corner < 3; corner++){ // index assignment loop
-
-                std::stringstream face(tokens[corner + 1]); //start from tokens[1]
-                std::string vertexText;
-                std::string textureText;
-
-                std::getline(face, vertexText, '/');
-                std::getline(face, textureText, '/');
-
-                vertexIndices[corner] = std::stoi(vertexText) - 1;
-
-                if (textureText.empty()) {
-                    textureIndices[corner] = -1; // this face corner has no UV
-                } else {
-                    textureIndices[corner] = std::stoi(textureText) - 1;
-                }
-            }
-            ModelTriangle triangle(vertices[vertexIndices[0]], vertices[vertexIndices[1]], vertices[vertexIndices[2]], currentColour);
-
-            for (int corner = 0; corner < 3; corner++){
-                //texture point assignment loop
-                if (textureIndices[corner] >= 0){
-                    triangle.texturePoints[corner] = texturePoints[textureIndices[corner]];
-                }
-            }
-
-            triangle.normal = glm::cross((triangle.vertices[1] - triangle.vertices[0]), (triangle.vertices[2] - triangle.vertices[0]));
-            triangles.push_back(triangle);
-        }
-        if (prefix == "vt"){
-            texturePoints.push_back(TexturePoint(std::stof(tokens[1]), std::stof(tokens[2])));
-        }
-    }
-    return triangles;
-}
 
 CanvasPoint RasterisedRenderer::projectVertexOntoCanvasPoint (float focalLength, glm::vec3 vertexPosition){
     glm::vec3 cameraToVertex = vertexPosition - cameraPosition;
@@ -304,16 +212,22 @@ CanvasPoint RasterisedRenderer::projectVertexOntoCanvasPoint (float focalLength,
 
 
 void RasterisedRenderer::drawRasterisedScene(DrawingWindow &window){
+    if (!loadScene){
+        std::vector<std::array<int, 3>> dummyIndex;
+        palette = loadMtlFile(R"(C:\Users\azale\Documents\CG2026\Weekly Workbooks\05 Navigation and Transformation\models\textured-cornell-box.mtl)");
+        triangles = loadObjFile((R"(C:\Users\azale\Documents\CG2026\Weekly Workbooks\05 Navigation and Transformation\models\textured-cornell-box.obj)"), 0.35, palette, dummyIndex);
+
+        loadScene = true;
+    }
     window.clearPixels();
     //makes each row (height) and keeps the depth of each pixel for that row as 0 for now
     depthBuffer.assign(HEIGHT, std::vector<float>(WIDTH, 0.0));
 
-    static TextureMap floorTexture(R"(C:\Users\azale\Documents\CG2026\Weekly Workbooks\05 Navigation and Transformation\models\texture.ppm)");
-    std::vector<Colour> palette = loadMtlFile(R"(C:\Users\azale\Documents\CG2026\Weekly Workbooks\05 Navigation and Transformation\models\textured-cornell-box.mtl)");
-    std::vector<ModelTriangle> triangles = loadObjFile((R"(C:\Users\azale\Documents\CG2026\Weekly Workbooks\05 Navigation and Transformation\models\textured-cornell-box.obj)"), 0.35, palette);
 
     // float focalLength = 750.0;
     // Colour white("white", 255, 255, 255);
+    static TextureMap floorTexture(R"(C:\Users\azale\Documents\CG2026\Weekly Workbooks\05 Navigation and Transformation\models\texture.ppm)");
+
 
     for (ModelTriangle& triangle : triangles) {
         CanvasPoint p0 = projectVertexOntoCanvasPoint(focalLength, triangle.vertices[0]);
