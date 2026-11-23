@@ -136,12 +136,51 @@ float RayTracedRenderer::calculateLighting(glm::vec3 point, glm::vec3 normal){
     return brightness;
 }
 
+// float RayTracedRenderer::calculateSoftShadows(const RayTriangleIntersection& surface){
+//     const int lightPoints = softShadows? 6 : 1; // if yes : if no
+//     const float lightRadius = softShadows? 0.05f: 0.0f; //bigger radius, softer shadows
+//
+// }
+
 
 void RayTracedRenderer::draw (DrawingWindow &window){
+    std::vector<std::array<int, 3>> boxIds;
+    std::vector<std::array<int, 3>> sphereIds;
     if (!loadScene){
-        palette = loadMtlFile(R"(C:\Users\azale\Documents\CG2026\Weekly Workbooks\05 Navigation and Transformation\models\textured-cornell-box.mtl)");
-        std::vector<ModelTriangle> boxTriangles = triangles = loadObjFile((R"(C:\Users\azale\Documents\CG2026\Weekly Workbooks\05 Navigation and Transformation\models\textured-cornell-box.obj)"), 0.35, palette, dummyIndex);
-        std::vector<ModelTriangle> sphereTriangles = loadObjFile((R"(C:\Users\azale\Documents\CG2026\Weekly Workbooks\07 Lighting and Shading\resources\sphere.obj)"), 0.35, palette, triangleVertexIndices);
+        boxPalette = loadMtlFile(R"(C:\Users\azale\Documents\CG2026\Weekly Workbooks\05 Navigation and Transformation\models\textured-cornell-box.mtl)");
+        spherePalette = boxPalette; //temp
+        std::vector<ModelTriangle> boxTriangles = triangles = loadObjFile((R"(C:\Users\azale\Documents\CG2026\Weekly Workbooks\05 Navigation and Transformation\models\textured-cornell-box.obj)"), 0.35, boxPalette, boxIds);
+        std::vector<ModelTriangle> sphereTriangles = loadObjFile((R"(C:\Users\azale\Documents\CG2026\Weekly Workbooks\07 Lighting and Shading\resources\sphere.obj)"), 0.35, spherePalette, sphereIds);
+
+        floorTexture = TextureMap(R"(C:\Users\azale\Documents\CG2026\Weekly Workbooks\05 Navigation and Transformation\models\texture.ppm)");
+
+        //boxIds = long list of the lists of 3 item sets representing all the boxes
+        int sphereIndexOffset = 0;
+        for (std::array<int, 3>& boxIndices: boxIds){
+            for (int index : boxIndices){
+                sphereIndexOffset = std::max(sphereIndexOffset, index + 1);
+            }
+        }
+        for (std::array<int,3>& sphereIndices: sphereIds){
+            for (int& index : sphereIndices){
+                index += sphereIndexOffset;
+            }
+        }
+        glm::vec3 spherePosition(-0.5, -0.8, 0.4);
+        for (ModelTriangle& triangle : sphereTriangles){
+            for (glm::vec3& vertex : triangle.vertices){
+                vertex += spherePosition;
+            }
+        }
+
+        size_t sphereFirstTriangle = boxTriangles.size();
+
+        triangles = boxTriangles;
+        triangles.insert(triangles.end(), sphereTriangles.begin(), sphereTriangles.end());
+
+        triangleVertexIndices = boxIds;
+        triangleVertexIndices.insert(triangleVertexIndices.end(), sphereIds.begin(), sphereIds.end());
+
         calculateVertexNormals();
         loadScene = true;
     }
@@ -151,8 +190,8 @@ void RayTracedRenderer::draw (DrawingWindow &window){
 
     for (int y = 0; y < HEIGHT; y++)
     {
-        for (int x = 0; x < WIDTH; x++){
-
+        for (int x = 0; x < WIDTH; x++)
+        {
             glm::vec3 cameraRay(x-WIDTH/2,HEIGHT/2 - y,-focalLength); //rmbr y is opposite
 
             //to make camera-ray to world-ray, times with inverse of camera orientation
@@ -175,8 +214,9 @@ void RayTracedRenderer::draw (DrawingWindow &window){
             glm::vec3 normalv2 = vertexNormals[triangleVertexIndices[triangleIndex][2]];
 
             float brightness;
+            const bool validSphere = triangleIndex >= sphereFirstTriangle;
 
-            if (shadingMode == 3){ //flat
+            if (!validSphere || shadingMode == 3){ //flat
                 brightness = calculateLighting(closestIntersection.intersectionPoint, closestIntersection.intersectedTriangle.normal);
             }
             if (shadingMode == 4){ //guaraud
@@ -199,11 +239,28 @@ void RayTracedRenderer::draw (DrawingWindow &window){
             brightness = std::max(ambient, brightness);
             brightness = glm::clamp(brightness, 0.0f, 1.0f);
 
-            const Colour& colour = closestIntersection.intersectedTriangle.colour;
+            int baseRed = triangle.colour.red;
+            int baseGreen = triangle.colour.green;
+            int baseBlue = triangle.colour.blue;
 
-            int red = glm::clamp(static_cast<int>(colour.red) * brightness, 0.0f, 250.0f);
-            int green = glm::clamp(static_cast<int>(colour.green) * brightness, 0.0f, 250.0f);
-            int blue = glm::clamp(static_cast<int>(colour.blue) * brightness, 0.0f, 250.0f);
+            if (triangle.colour.name == "Cobbles"){
+                float texX = w * triangle.texturePoints[0].x + u * triangle.texturePoints[1].x + v * triangle.texturePoints[2].x;
+                float texY = w * triangle.texturePoints[0].y + u * triangle.texturePoints[1].y + v * triangle.texturePoints[2].y;
+
+                int textureX = static_cast<int>(texX * (floorTexture.width -1));
+                textureX = ((textureX % floorTexture.width) + floorTexture.width) % floorTexture.width;
+                int textureY = static_cast<int>((1.0 - texY) * (floorTexture.height -1));
+                textureY = ((textureY % floorTexture.height) + floorTexture.height) % floorTexture.height;
+
+                uint32_t texturePixel = floorTexture.pixels[textureY * floorTexture.width + textureX];
+                baseRed = (texturePixel >> 16) & 0xFF;
+                baseGreen = (texturePixel >> 8) & 0xFF;
+                baseBlue = (texturePixel >> 0) & 0xFF;
+            }
+
+            int red = glm::clamp((baseRed) * brightness, 0.0f, 250.0f);
+            int green = glm::clamp((baseGreen) * brightness, 0.0f, 250.0f);
+            int blue = glm::clamp((baseBlue) * brightness, 0.0f, 250.0f);
 
             uint32_t pixelColour = static_cast<uint32_t>(red << 16) + static_cast<uint32_t>(green << 8) + static_cast<uint32_t>(blue);
             window.setPixelColour(x, y, pixelColour);

@@ -53,7 +53,7 @@ void orbitTurn() {
 // Core 3D rendering data structures (for when we eventually get around to working in 3D ;o)
 std::vector<ModelTriangle> triangles;
 std::vector<Colour> palette;
-glm::vec3 lightPosition(0.0, 2, 0);
+glm::vec3 lightPosition(0.0, 0.25, 0);
 
 //orientation rotation helpers
 void rotateOrientationY(float angle){
