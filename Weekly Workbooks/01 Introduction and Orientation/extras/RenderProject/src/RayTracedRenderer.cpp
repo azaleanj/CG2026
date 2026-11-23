@@ -173,7 +173,7 @@ void RayTracedRenderer::draw (DrawingWindow &window){
             }
         }
 
-        size_t sphereFirstTriangle = boxTriangles.size();
+        sphereFirstTriangle = boxTriangles.size();
 
         triangles = boxTriangles;
         triangles.insert(triangles.end(), sphereTriangles.begin(), sphereTriangles.end());
@@ -219,14 +219,14 @@ void RayTracedRenderer::draw (DrawingWindow &window){
             if (!validSphere || shadingMode == 3){ //flat
                 brightness = calculateLighting(closestIntersection.intersectionPoint, closestIntersection.intersectedTriangle.normal);
             }
-            if (shadingMode == 4){ //guaraud
+            else if (validSphere && shadingMode == 4){ //guaraud
                 float brightnessv0 = calculateLighting(triangle.vertices[0], normalv0);
                 float brightnessv1 = calculateLighting(triangle.vertices[1], normalv1);
                 float brightnessv2 = calculateLighting(triangle.vertices[2], normalv2);
 
                 brightness = w * brightnessv0 + u * brightnessv1 + v * brightnessv2;
             }
-            if (shadingMode == 5){ //phong
+            else if (validSphere && shadingMode == 5){ //phong
                 glm::vec3 pixelNormal = glm::normalize(w * normalv0 + u * normalv1 + v * normalv2);
                 brightness = calculateLighting(closestIntersection.intersectionPoint, pixelNormal);
             }
