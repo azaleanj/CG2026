@@ -3,6 +3,7 @@
 #include "RayTriangleIntersection.h"
 #include "Renderer.h"
 #include "FileLoader.h"
+#include "TextureMap.h"
 
 extern glm::vec3 lightPosition;
 
@@ -27,4 +28,8 @@ public:
     }
     int shadingMode = 3; //set flat as initial shading system
 
+    void appendObj(const std::string& objPath, float scale, const std::vector<Colour>& paletteObj, glm::vec3 translation = glm::vec3(0.0f));
+
+private:
+    TextureMap floorTexture;
 };

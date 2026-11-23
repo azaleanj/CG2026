@@ -139,8 +139,9 @@ float RayTracedRenderer::calculateLighting(glm::vec3 point, glm::vec3 normal){
 
 void RayTracedRenderer::draw (DrawingWindow &window){
     if (!loadScene){
-        palette = loadMtlFile(R"(C:\Users\azale\Documents\CG2026\Weekly Workbooks\04 Wireframes and Rasterising\models\cornell-box.mtl)");
-        triangles = loadObjFile((R"(C:\Users\azale\Documents\CG2026\Weekly Workbooks\07 Lighting and Shading\resources\sphere.obj)"), 0.35, palette, triangleVertexIndices);
+        palette = loadMtlFile(R"(C:\Users\azale\Documents\CG2026\Weekly Workbooks\05 Navigation and Transformation\models\textured-cornell-box.mtl)");
+        std::vector<ModelTriangle> boxTriangles = triangles = loadObjFile((R"(C:\Users\azale\Documents\CG2026\Weekly Workbooks\05 Navigation and Transformation\models\textured-cornell-box.obj)"), 0.35, palette, dummyIndex);
+        std::vector<ModelTriangle> sphereTriangles = loadObjFile((R"(C:\Users\azale\Documents\CG2026\Weekly Workbooks\07 Lighting and Shading\resources\sphere.obj)"), 0.35, palette, triangleVertexIndices);
         calculateVertexNormals();
         loadScene = true;
     }
@@ -184,6 +185,10 @@ void RayTracedRenderer::draw (DrawingWindow &window){
                 float brightnessv2 = calculateLighting(triangle.vertices[2], normalv2);
 
                 brightness = w * brightnessv0 + u * brightnessv1 + v * brightnessv2;
+            }
+            if (shadingMode == 5){ //phong
+                glm::vec3 pixelNormal = glm::normalize(w * normalv0 + u * normalv1 + v * normalv2);
+                brightness = calculateLighting(closestIntersection.intersectionPoint, pixelNormal);
             }
 
             if (checkShadow(closestIntersection)){
@@ -229,3 +234,7 @@ void RayTracedRenderer::draw (DrawingWindow &window){
 
 
 //later we change the parsing function to append so that we can build multiple obj files
+
+
+// instead of interpolating the colors and brightness we interpolate the vertex normal themselves
+// now every point on the triangle has a unique normal
