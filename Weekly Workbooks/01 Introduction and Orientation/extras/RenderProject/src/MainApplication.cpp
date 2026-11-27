@@ -53,7 +53,7 @@ void orbitTurn() {
 // Core 3D rendering data structures (for when we eventually get around to working in 3D ;o)
 std::vector<ModelTriangle> triangles;
 std::vector<Colour> palette;
-glm::vec3 lightPosition(0.5, 0.65, 0.25);
+glm::vec3 lightPosition(0.5, 0.65, 0.6);
 
 //orientation rotation helpers
 void rotateOrientationY(float angle){
@@ -152,7 +152,7 @@ void handleEvent(SDL_Event event, DrawingWindow &window) {
 		else if (event.key.keysym.sym == SDLK_6) lightPosition.z -= 0.3;
 		else if (event.key.keysym.sym == SDLK_p) lightPosition.z += 0.3;
 
-		else if (event.key.keysym.sym == SDLK_m) {raytraced.softShadows = !raytraced.softShadows;};
+		else if (event.key.keysym.sym == SDLK_h) {raytraced.softShadows = !raytraced.softShadows;};
 	}
 }
 

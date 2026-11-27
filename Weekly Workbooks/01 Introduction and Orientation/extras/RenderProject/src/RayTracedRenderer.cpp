@@ -17,6 +17,10 @@ RayTriangleIntersection RayTracedRenderer::getClosestValidIntersection(glm::vec3
     for (std::size_t i = 0; i < triangles.size(); i++){
         if (i == ignoreTriangle){continue;} //skip over surface triangle
 
+        if (ignoreTriangle >= sphereFirstTriangle && ignoreTriangle < bunnyFirstTriangle && i>=sphereFirstTriangle && i<bunnyFirstTriangle){
+            continue; //when checking through sphere triangles, ignore other sphere triangles
+        }
+
         const ModelTriangle& triangle = triangles[i];
         glm::vec3 e0 = triangle.vertices[1] - triangle.vertices[0];
         glm::vec3 e1 = triangle.vertices[2] - triangle.vertices[0];
@@ -64,7 +68,7 @@ bool RayTracedRenderer::checkShadow(RayTriangleIntersection& surfaceTriangle){
 
 float calculateProximityLighting (glm::vec3 surfacePoint){
     float pi = 3.14159265358979323846;
-    float lightStrength = 4;
+    float lightStrength = 8;
 
     float distanceToLight = glm::length(lightPosition - surfacePoint);
     if (distanceToLight == 0) {distanceToLight = 0.001;}
@@ -196,6 +200,23 @@ uint32_t RayTracedRenderer::getSurfaceColour(const ModelTriangle& triangle, floa
     return floorTexture.pixels[textureY * floorTexture.width + textureX];
 }
 
+uint32_t RayTracedRenderer::makeEnvironmentMap(glm::vec3 direction){
+    direction = glm::normalize(direction);
+    float pi = 3.14159265358979323846;
+    float latitude = 0.5 - (asin(direction.y/ pi));
+    float longitude = (-(atan2(direction.z,direction.x)))/ (2.0 * pi);
+
+    int width = static_cast<int>(environmentMap.width);
+    int height = static_cast<int>(environmentMap.height);
+
+    int pixelX = static_cast<int>(longitude * width);
+    int x = ((pixelX % width) + width) % width;
+
+    int pixelY = static_cast<int>(latitude * height); //top and bottom of map has an ending, thus we have to clamp
+    int y = glm::clamp(pixelY, 0, height-1);
+
+    return environmentMap.pixels[y * width + x];
+}
 
 void RayTracedRenderer::draw (DrawingWindow &window){
     std::vector<std::array<int, 3>> boxIds;
@@ -213,6 +234,7 @@ void RayTracedRenderer::draw (DrawingWindow &window){
         std::vector<ModelTriangle> bunnyTriangles = loadObjFile(R"(C:\Users\azale\Documents\CG2026\models\bunny\bunny.obj)", 0.25, bunnyPalette, bunnyIds);
 
         floorTexture = TextureMap(R"(C:\Users\azale\Documents\CG2026\Weekly Workbooks\05 Navigation and Transformation\models\texture.ppm)");
+        environmentMap = TextureMap(R"(C:\Users\azale\Documents\CG2026\models\braustuble_alley_8k.ppm)");
 
         //boxIds = long list of the lists of 3 item sets representing all the boxes
         int sphereIndexOffset = 0;
@@ -285,7 +307,10 @@ void RayTracedRenderer::draw (DrawingWindow &window){
             float u, v;
             RayTriangleIntersection closestIntersection = getClosestValidIntersection(cameraPosition, rayDirection, noTriangle, u, v);
 
-            if (closestIntersection.triangleIndex == noTriangle){continue;}
+            if (closestIntersection.triangleIndex == noTriangle){
+                window.setPixelColour(x, y, makeEnvironmentMap(rayDirection));
+                continue;
+            }
 
             const std::size_t& triangleIndex = closestIntersection.triangleIndex;
             const ModelTriangle& triangle = closestIntersection.intersectedTriangle;
@@ -301,13 +326,13 @@ void RayTracedRenderer::draw (DrawingWindow &window){
             const bool tallBox = triangle.colour.name == "Blue";
 
             uint32_t baseColour = getSurfaceColour(triangle, u, v);
-            float ambient = 0.1f;
+            float ambient = 0.2f;
 
 
             if (validSphere){ //mirror
                 float tinySpace = 0.001;
-                glm::vec3 pixelNormal = glm::normalize(triangle.normal);
-                glm::vec3 reflectionVector = calculateReflectionVector(rayDirection, pixelNormal);
+                glm::vec3 reflectionNormal = glm::normalize(w * normalv0 + u * normalv1 + v * normalv2);
+                glm::vec3 reflectionVector = calculateReflectionVector(rayDirection, reflectionNormal);
 
                 glm::vec3 reflectionOrigin = closestIntersection.intersectionPoint + reflectionVector * tinySpace;
 
@@ -315,8 +340,7 @@ void RayTracedRenderer::draw (DrawingWindow &window){
                 //mirror ray
                 RayTriangleIntersection reflectedTriangle = getClosestValidIntersection(reflectionOrigin, reflectionVector, triangleIndex, reflectedU, reflectedV);
                 if (reflectedTriangle.triangleIndex == noTriangle){
-                    baseColour = 0;
-                    brightness = 1.0f;
+                    baseColour = makeEnvironmentMap(reflectionVector);
                 } else {
                     baseColour = getSurfaceColour(reflectedTriangle.intersectedTriangle, reflectedU, reflectedV);
 
@@ -393,3 +417,6 @@ void RayTracedRenderer::draw (DrawingWindow &window){
 // cast ray hits mirrored surface, color of pixel on image plane depends on what the bounced ray hits
 
 //vector of reflection (Rr) = Ri - 2 N ( Ri . N )
+
+// bounce ray off mirror, onto cube map
+//cube map pretty close to the mirrored surface, but colors of other objs take precedence

@@ -41,7 +41,10 @@ public:
     glm::vec3 calculateReflectionVector(glm::vec3 incidence, glm::vec3 normal);
 
     uint32_t getSurfaceColour(const ModelTriangle& triangle, float u, float v);
+    uint32_t makeEnvironmentMap(glm::vec3 direction);
 
 private:
     TextureMap floorTexture;
+    TextureMap environmentMap;
+
 };
