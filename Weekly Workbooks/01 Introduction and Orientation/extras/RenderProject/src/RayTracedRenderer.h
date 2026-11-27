@@ -33,7 +33,7 @@ public:
     void appendObj(const std::string& objPath, float scale, const std::vector<Colour>& paletteObj, glm::vec3 translation = glm::vec3(0.0f));
     std::size_t sphereFirstTriangle = 0;
 
-    float calculateSoftShadows (const RayTriangleIntersection& surface);
+    float calculateSoftShadows (const RayTriangleIntersection& surfaceLight);
 
 private:
     TextureMap floorTexture;

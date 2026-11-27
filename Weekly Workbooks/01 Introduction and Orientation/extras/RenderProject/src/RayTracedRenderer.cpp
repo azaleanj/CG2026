@@ -136,11 +136,36 @@ float RayTracedRenderer::calculateLighting(glm::vec3 point, glm::vec3 normal){
     return brightness;
 }
 
-// float RayTracedRenderer::calculateSoftShadows(const RayTriangleIntersection& surface){
-//     const int lightPoints = softShadows? 6 : 1; // if yes : if no
-//     const float lightRadius = softShadows? 0.05f: 0.0f; //bigger radius, softer shadows
-//
-// }
+float RayTracedRenderer::calculateSoftShadows(const RayTriangleIntersection& surfaceTriangle){
+    int lightGridSize = softShadows? 6 : 1; // if yes, give more light points : if no
+    float lightRadius = softShadows? 0.2: 0.0; //bigger radius, softer shadows
+    float tinySpace = 0.001;
+    int visibleLightPoint = 0;
+    const std::size_t noTriangle = std::numeric_limits<std::size_t>::max();
+
+    for (int row = 0; row < lightGridSize; row++){
+        for (int column = 0; column < lightGridSize; column++){
+            //we want a flat light
+            float softRadiusX = (column - (lightGridSize - 1)/ 2.0) * lightRadius;
+            float softRadiusZ = (row - (lightGridSize - 1)/ 2.0) * lightRadius;
+
+            glm::vec3 lightPoint = lightPosition + glm::vec3(softRadiusX, 0.0, softRadiusZ);
+
+            glm::vec3 surfaceToLightPoint = lightPoint - surfaceTriangle.intersectionPoint;
+            float distanceToLight = glm::length(surfaceToLightPoint);
+            glm::vec3 lightDirection = glm::normalize(surfaceToLightPoint);
+            glm::vec3 shadowOrigin = surfaceTriangle.intersectionPoint + (lightDirection * tinySpace);//so it doesnt hit itself
+
+            float u,v;
+            RayTriangleIntersection shadowToLightRay = getClosestValidIntersection(shadowOrigin, lightDirection, surfaceTriangle.triangleIndex, u, v );
+
+            if (shadowToLightRay.triangleIndex == noTriangle || shadowToLightRay.distanceFromCamera >= distanceToLight - tinySpace){
+                visibleLightPoint++;
+            }
+        }
+    }
+    return static_cast<float>(visibleLightPoint)/ (lightGridSize * lightGridSize);
+}
 
 
 void RayTracedRenderer::draw (DrawingWindow &window){
@@ -231,12 +256,10 @@ void RayTracedRenderer::draw (DrawingWindow &window){
                 brightness = calculateLighting(closestIntersection.intersectionPoint, pixelNormal);
             }
 
-            if (checkShadow(closestIntersection)){
-                brightness = 0;
-            }
-
+            float softShadow = calculateSoftShadows(closestIntersection);
             float ambient = 0.1f;
-            brightness = std::max(ambient, brightness);
+
+            brightness = std::max(ambient, brightness * softShadow);
             brightness = glm::clamp(brightness, 0.0f, 1.0f);
 
             int baseRed = triangle.colour.red;
@@ -253,7 +276,7 @@ void RayTracedRenderer::draw (DrawingWindow &window){
                 textureY = ((textureY % floorTexture.height) + floorTexture.height) % floorTexture.height;
 
                 uint32_t texturePixel = floorTexture.pixels[textureY * floorTexture.width + textureX];
-                baseRed = (texturePixel >> 16) & 0xFF;
+                baseRed = (texturePixel >> 16) & 0xFF; //unpack colors
                 baseGreen = (texturePixel >> 8) & 0xFF;
                 baseBlue = (texturePixel >> 0) & 0xFF;
             }
@@ -295,3 +318,4 @@ void RayTracedRenderer::draw (DrawingWindow &window){
 
 // instead of interpolating the colors and brightness we interpolate the vertex normal themselves
 // now every point on the triangle has a unique normal
+
