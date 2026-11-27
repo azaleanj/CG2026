@@ -167,15 +167,50 @@ float RayTracedRenderer::calculateSoftShadows(const RayTriangleIntersection& sur
     return static_cast<float>(visibleLightPoint)/ (lightGridSize * lightGridSize);
 }
 
+glm::vec3 RayTracedRenderer::calculateReflectionVector(glm::vec3 incidence, glm::vec3 normal){
+    //angle of incidence = angle of reflection relative to the normal
+    // cast ray hits mirrored surface, color of pixel on image plane depends on what the bounced ray hits
+
+    //vector of reflection (Rr) = Ri - 2 N ( Ri . N )
+    float incidenceNormal = glm::dot(incidence, normal);
+
+    glm::vec3 reflection = incidence - 2.0f * normal * incidenceNormal;
+
+    return reflection;
+}
+
+uint32_t RayTracedRenderer::getSurfaceColour(const ModelTriangle& triangle, float u, float v){ //make into reusable function for mirror to use
+    if (triangle.colour.name != "Cobbles"){ //everything, normal colours
+        return static_cast<uint32_t>(triangle.colour.red << 16) + static_cast<uint32_t>(triangle.colour.green << 8) + static_cast<uint32_t>(triangle.colour.blue);
+    }
+    float w = 1.0f - u - v;
+
+    float texX = w * triangle.texturePoints[0].x + u * triangle.texturePoints[1].x + v * triangle.texturePoints[2].x;
+    float texY = w * triangle.texturePoints[0].y + u * triangle.texturePoints[1].y + v * triangle.texturePoints[2].y;
+
+    int textureX = static_cast<int>(texX * (floorTexture.width -1));
+    textureX = ((textureX % floorTexture.width) + floorTexture.width) % floorTexture.width;
+    int textureY = static_cast<int>((1.0 - texY) * (floorTexture.height -1));
+    textureY = ((textureY % floorTexture.height) + floorTexture.height) % floorTexture.height;
+
+    return floorTexture.pixels[textureY * floorTexture.width + textureX];
+}
+
 
 void RayTracedRenderer::draw (DrawingWindow &window){
     std::vector<std::array<int, 3>> boxIds;
     std::vector<std::array<int, 3>> sphereIds;
+    std::vector<std::array<int, 3>> bunnyIds;
+
+
     if (!loadScene){
         boxPalette = loadMtlFile(R"(C:\Users\azale\Documents\CG2026\Weekly Workbooks\05 Navigation and Transformation\models\textured-cornell-box.mtl)");
-        spherePalette = boxPalette; //temp
-        std::vector<ModelTriangle> boxTriangles = triangles = loadObjFile((R"(C:\Users\azale\Documents\CG2026\Weekly Workbooks\05 Navigation and Transformation\models\textured-cornell-box.obj)"), 0.35, boxPalette, boxIds);
+        spherePalette = loadMtlFile(R"(C:\Users\azale\Documents\CG2026\models\sphere\sphere.mtl)");
+        bunnyPalette = loadMtlFile(R"(C:\Users\azale\Documents\CG2026\models\bunny\bunny.mtl)");
+
+        std::vector<ModelTriangle> boxTriangles = loadObjFile((R"(C:\Users\azale\Documents\CG2026\Weekly Workbooks\05 Navigation and Transformation\models\textured-cornell-box.obj)"), 0.35, boxPalette, boxIds);
         std::vector<ModelTriangle> sphereTriangles = loadObjFile((R"(C:\Users\azale\Documents\CG2026\Weekly Workbooks\07 Lighting and Shading\resources\sphere.obj)"), 0.35, spherePalette, sphereIds);
+        std::vector<ModelTriangle> bunnyTriangles = loadObjFile(R"(C:\Users\azale\Documents\CG2026\models\bunny\bunny.obj)", 0.25, bunnyPalette, bunnyIds);
 
         floorTexture = TextureMap(R"(C:\Users\azale\Documents\CG2026\Weekly Workbooks\05 Navigation and Transformation\models\texture.ppm)");
 
@@ -198,13 +233,36 @@ void RayTracedRenderer::draw (DrawingWindow &window){
             }
         }
 
-        sphereFirstTriangle = boxTriangles.size();
-
         triangles = boxTriangles;
+
+        sphereFirstTriangle = triangles.size();
+
         triangles.insert(triangles.end(), sphereTriangles.begin(), sphereTriangles.end());
 
         triangleVertexIndices = boxIds;
         triangleVertexIndices.insert(triangleVertexIndices.end(), sphereIds.begin(), sphereIds.end());
+
+        int bunnyIndexOffset = 0;
+        for (std::array<int, 3>& indices: triangleVertexIndices){
+            for (int index : indices){
+                bunnyIndexOffset = std::max(bunnyIndexOffset, index + 1);
+            }
+        }
+        for (std::array<int,3>& bunnyIndices: bunnyIds){
+            for (int& index: bunnyIndices){
+                index += bunnyIndexOffset;
+            }
+        }
+        glm::vec3 bunnyPosition(0.02, -0.1, 0);
+        for (ModelTriangle& triangle : bunnyTriangles){
+            for (glm::vec3& vertex : triangle.vertices){
+                vertex += bunnyPosition;
+            }
+        }
+
+        bunnyFirstTriangle = triangles.size();
+        triangles.insert(triangles.end(), bunnyTriangles.begin(), bunnyTriangles.end());
+        triangleVertexIndices.insert(triangleVertexIndices.end(), bunnyIds.begin(), bunnyIds.end());
 
         calculateVertexNormals();
         loadScene = true;
@@ -239,7 +297,33 @@ void RayTracedRenderer::draw (DrawingWindow &window){
             glm::vec3 normalv2 = vertexNormals[triangleVertexIndices[triangleIndex][2]];
 
             float brightness;
-            const bool validSphere = triangleIndex >= sphereFirstTriangle;
+            const bool validSphere = triangleIndex >= sphereFirstTriangle && triangleIndex < bunnyFirstTriangle;
+            const bool tallBox = triangle.colour.name == "Blue";
+
+            uint32_t baseColour = getSurfaceColour(triangle, u, v);
+            float ambient = 0.1f;
+
+
+            if (validSphere){ //mirror
+                float tinySpace = 0.001;
+                glm::vec3 pixelNormal = glm::normalize(triangle.normal);
+                glm::vec3 reflectionVector = calculateReflectionVector(rayDirection, pixelNormal);
+
+                glm::vec3 reflectionOrigin = closestIntersection.intersectionPoint + reflectionVector * tinySpace;
+
+                float reflectedU, reflectedV;
+                //mirror ray
+                RayTriangleIntersection reflectedTriangle = getClosestValidIntersection(reflectionOrigin, reflectionVector, triangleIndex, reflectedU, reflectedV);
+                if (reflectedTriangle.triangleIndex == noTriangle){
+                    baseColour = 0;
+                    brightness = 1.0f;
+                } else {
+                    baseColour = getSurfaceColour(reflectedTriangle.intersectedTriangle, reflectedU, reflectedV);
+
+                    brightness = calculateLighting(reflectedTriangle.intersectionPoint, reflectedTriangle.intersectedTriangle.normal);
+                    brightness = std::max(ambient, brightness);
+                }
+            }
 
             if (!validSphere || shadingMode == 3){ //flat
                 brightness = calculateLighting(closestIntersection.intersectionPoint, closestIntersection.intersectedTriangle.normal);
@@ -256,30 +340,16 @@ void RayTracedRenderer::draw (DrawingWindow &window){
                 brightness = calculateLighting(closestIntersection.intersectionPoint, pixelNormal);
             }
 
-            float softShadow = calculateSoftShadows(closestIntersection);
-            float ambient = 0.1f;
+            if (!validSphere && !tallBox){ // not putting shadows on sphere and mirrored tall box
+                brightness *= calculateSoftShadows(closestIntersection);
+            }
 
-            brightness = std::max(ambient, brightness * softShadow);
+            brightness = std::max(ambient, brightness);
             brightness = glm::clamp(brightness, 0.0f, 1.0f);
 
-            int baseRed = triangle.colour.red;
-            int baseGreen = triangle.colour.green;
-            int baseBlue = triangle.colour.blue;
-
-            if (triangle.colour.name == "Cobbles"){
-                float texX = w * triangle.texturePoints[0].x + u * triangle.texturePoints[1].x + v * triangle.texturePoints[2].x;
-                float texY = w * triangle.texturePoints[0].y + u * triangle.texturePoints[1].y + v * triangle.texturePoints[2].y;
-
-                int textureX = static_cast<int>(texX * (floorTexture.width -1));
-                textureX = ((textureX % floorTexture.width) + floorTexture.width) % floorTexture.width;
-                int textureY = static_cast<int>((1.0 - texY) * (floorTexture.height -1));
-                textureY = ((textureY % floorTexture.height) + floorTexture.height) % floorTexture.height;
-
-                uint32_t texturePixel = floorTexture.pixels[textureY * floorTexture.width + textureX];
-                baseRed = (texturePixel >> 16) & 0xFF; //unpack colors
-                baseGreen = (texturePixel >> 8) & 0xFF;
-                baseBlue = (texturePixel >> 0) & 0xFF;
-            }
+            int baseRed = (baseColour >> 16) & 0xFF; //unpack colors
+            int baseGreen = (baseColour >> 8) & 0xFF;
+            int baseBlue = (baseColour >> 0) & 0xFF;
 
             int red = glm::clamp((baseRed) * brightness, 0.0f, 250.0f);
             int green = glm::clamp((baseGreen) * brightness, 0.0f, 250.0f);
@@ -319,3 +389,7 @@ void RayTracedRenderer::draw (DrawingWindow &window){
 // instead of interpolating the colors and brightness we interpolate the vertex normal themselves
 // now every point on the triangle has a unique normal
 
+//angle of incidence = angle of reflection relative to the normal
+// cast ray hits mirrored surface, color of pixel on image plane depends on what the bounced ray hits
+
+//vector of reflection (Rr) = Ri - 2 N ( Ri . N )

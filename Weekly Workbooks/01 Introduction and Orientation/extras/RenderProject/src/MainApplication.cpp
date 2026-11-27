@@ -145,12 +145,12 @@ void handleEvent(SDL_Event event, DrawingWindow &window) {
 			currentRenderer = &raytraced;
 		}
 
-		else if (event.key.keysym.sym == SDLK_7) lightPosition.x -= 0.1;
-		else if (event.key.keysym.sym == SDLK_8) lightPosition.x += 0.1;
-		else if (event.key.keysym.sym == SDLK_9) lightPosition.y -= 0.1;
-		else if (event.key.keysym.sym == SDLK_0) lightPosition.y += 0.1;
-		else if (event.key.keysym.sym == SDLK_6) lightPosition.z -= 0.1;
-		else if (event.key.keysym.sym == SDLK_p) lightPosition.z += 0.1;
+		else if (event.key.keysym.sym == SDLK_7) lightPosition.x -= 0.3;
+		else if (event.key.keysym.sym == SDLK_8) lightPosition.x += 0.3;
+		else if (event.key.keysym.sym == SDLK_9) lightPosition.y -= 0.3;
+		else if (event.key.keysym.sym == SDLK_0) lightPosition.y += 0.3;
+		else if (event.key.keysym.sym == SDLK_6) lightPosition.z -= 0.3;
+		else if (event.key.keysym.sym == SDLK_p) lightPosition.z += 0.3;
 
 		else if (event.key.keysym.sym == SDLK_m) {raytraced.softShadows = !raytraced.softShadows;};
 	}

@@ -15,6 +15,8 @@ public:
     std::vector<ModelTriangle> triangles;
     std::vector<Colour> boxPalette;
     std::vector<Colour> spherePalette;
+    std::vector<Colour> bunnyPalette;
+
     bool loadScene = false;
     bool checkShadow(RayTriangleIntersection& surfacePoint);
     bool softShadows = false;
@@ -32,8 +34,13 @@ public:
 
     void appendObj(const std::string& objPath, float scale, const std::vector<Colour>& paletteObj, glm::vec3 translation = glm::vec3(0.0f));
     std::size_t sphereFirstTriangle = 0;
+    std::size_t bunnyFirstTriangle = 0;
 
     float calculateSoftShadows (const RayTriangleIntersection& surfaceLight);
+
+    glm::vec3 calculateReflectionVector(glm::vec3 incidence, glm::vec3 normal);
+
+    uint32_t getSurfaceColour(const ModelTriangle& triangle, float u, float v);
 
 private:
     TextureMap floorTexture;
