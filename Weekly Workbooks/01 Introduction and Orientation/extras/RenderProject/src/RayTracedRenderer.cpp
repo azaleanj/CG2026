@@ -340,13 +340,13 @@ void RayTracedRenderer::draw (DrawingWindow &window){
                 //mirror ray
                 RayTriangleIntersection reflectedTriangle = getClosestValidIntersection(reflectionOrigin, reflectionVector, triangleIndex, reflectedU, reflectedV);
                 if (reflectedTriangle.triangleIndex == noTriangle){
-                    baseColour = makeEnvironmentMap(reflectionVector);
-                } else {
-                    baseColour = getSurfaceColour(reflectedTriangle.intersectedTriangle, reflectedU, reflectedV);
-
-                    brightness = calculateLighting(reflectedTriangle.intersectionPoint, reflectedTriangle.intersectedTriangle.normal);
-                    brightness = std::max(ambient, brightness);
+                    window.setPixelColour(x, y, makeEnvironmentMap(reflectionVector));//env map is indirect light
+                    continue;
                 }
+                    baseColour = getSurfaceColour(reflectedTriangle.intersectedTriangle, reflectedU, reflectedV);
+                    brightness = calculateLighting(reflectedTriangle.intersectionPoint, reflectedTriangle.intersectedTriangle.normal);
+
+                brightness = std::max(ambient, brightness);
             }
 
             if (!validSphere || shadingMode == 3){ //flat
