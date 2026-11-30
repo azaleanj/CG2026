@@ -212,14 +212,57 @@ CanvasPoint RasterisedRenderer::projectVertexOntoCanvasPoint (float focalLength,
 
 
 void RasterisedRenderer::drawRasterisedScene(DrawingWindow &window){
-    if (!loadScene){
-        std::vector<std::array<int, 3>> dummyIndex;
-        palette = loadMtlFile(R"(C:\Users\azale\Documents\CG2026\Weekly Workbooks\05 Navigation and Transformation\models\textured-cornell-box.mtl)");
-        triangles = loadObjFile((R"(C:\Users\azale\Documents\CG2026\Weekly Workbooks\05 Navigation and Transformation\models\textured-cornell-box.obj)"), 0.35, palette, dummyIndex);
+    std::vector<std::array<int, 3>> boxIds;
+    std::vector<std::array<int, 3>> sphereIds;
+    std::vector<std::array<int, 3>> bunnyIds;
 
+    if (!loadScene){
+        boxPalette = loadMtlFile(R"(C:\Users\azale\Documents\CG2026\Weekly Workbooks\05 Navigation and Transformation\models\textured-cornell-box.mtl)");
+        spherePalette = loadMtlFile(R"(C:\Users\azale\Documents\CG2026\models\sphere\sphere.mtl)");
+        bunnyPalette = loadMtlFile(R"(C:\Users\azale\Documents\CG2026\models\bunny\bunny.mtl)");
+
+        std::vector<ModelTriangle> boxTriangles = loadObjFile((R"(C:\Users\azale\Documents\CG2026\Weekly Workbooks\05 Navigation and Transformation\models\textured-cornell-box.obj)"), 0.35, boxPalette, boxIds);
+        std::vector<ModelTriangle> sphereTriangles = loadObjFile((R"(C:\Users\azale\Documents\CG2026\Weekly Workbooks\07 Lighting and Shading\resources\sphere.obj)"), 0.35, spherePalette, sphereIds);
+        std::vector<ModelTriangle> bunnyTriangles = loadObjFile(R"(C:\Users\azale\Documents\CG2026\models\bunny\bunny.obj)", 0.25, bunnyPalette, bunnyIds);
+
+        //boxIds = long list of the lists of 3 item sets representing all the boxes
+        int sphereIndexOffset = 0;
+        for (std::array<int, 3>& boxIndices: boxIds){
+            for (int index : boxIndices){
+                sphereIndexOffset = std::max(sphereIndexOffset, index + 1);
+            }
+        }
+        for (std::array<int,3>& sphereIndices: sphereIds){
+            for (int& index : sphereIndices){
+                index += sphereIndexOffset;
+            }
+        }
+        glm::vec3 spherePosition(-0.5, -0.8, 0.4);
+        for (ModelTriangle& triangle : sphereTriangles){
+            for (glm::vec3& vertex : triangle.vertices){
+                vertex += spherePosition;
+            }
+        }
+
+        triangles = boxTriangles;
+
+        sphereFirstTriangle = triangles.size();
+
+        triangles.insert(triangles.end(), sphereTriangles.begin(), sphereTriangles.end());
+
+        glm::vec3 bunnyPosition(0.02, -0.1, 0);
+        for (ModelTriangle& triangle : bunnyTriangles){
+            for (glm::vec3& vertex : triangle.vertices){
+                vertex += bunnyPosition;
+            }
+        }
+
+        bunnyFirstTriangle = triangles.size();
+        triangles.insert(triangles.end(), bunnyTriangles.begin(), bunnyTriangles.end());
         loadScene = true;
     }
     window.clearPixels();
+
     //makes each row (height) and keeps the depth of each pixel for that row as 0 for now
     depthBuffer.assign(HEIGHT, std::vector<float>(WIDTH, 0.0));
 

@@ -39,4 +39,10 @@ public:
     SplitTriangle makeSplitTriangle(CanvasTriangle canvasTriangle);
     void drawTextureMapTriangle (DrawingWindow &window, TextureMap texture, CanvasTriangle canvasTriangle);
     bool loadScene = false;
+
+    std::size_t sphereFirstTriangle = 0;
+    std::size_t bunnyFirstTriangle = 0;
+    std::vector<Colour> boxPalette;
+    std::vector<Colour> spherePalette;
+    std::vector<Colour> bunnyPalette;
 };
