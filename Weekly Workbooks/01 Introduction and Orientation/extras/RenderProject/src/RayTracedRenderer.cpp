@@ -420,3 +420,6 @@ void RayTracedRenderer::draw (DrawingWindow &window){
 
 // bounce ray off mirror, onto cube map
 //cube map pretty close to the mirrored surface, but colors of other objs take precedence
+
+//bokeh: higher aperture, higher blurring effect. lower it is, lower blurring effect until none at all, which is
+//depth of field doesnt matter, will remain focused
