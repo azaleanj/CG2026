@@ -217,13 +217,13 @@ void RasterisedRenderer::drawRasterisedScene(DrawingWindow &window){
     std::vector<std::array<int, 3>> bunnyIds;
 
     if (!loadScene){
-        boxPalette = loadMtlFile(R"(models/textured-cornell-box.mtl)");
-        spherePalette = loadMtlFile(R"(models/sphere/sphere.mtl)");
-        bunnyPalette = loadMtlFile(R"(models/bunny/bunny.mtl)");
+        boxPalette = loadMtlFile(R"(Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/models/textured-cornell-box.mtl)");
+        spherePalette = loadMtlFile(R"(Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/models/sphere/sphere.mtl)");
+        bunnyPalette = loadMtlFile(R"(Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/models/bunny/bunny.mtl)");
 
-        std::vector<ModelTriangle> boxTriangles = loadObjFile((R"(models/textured-cornell-box.obj)"), 0.35, boxPalette, boxIds);
-        std::vector<ModelTriangle> sphereTriangles = loadObjFile((R"(models/sphere/sphere.obj)"), 0.35, spherePalette, sphereIds);
-        std::vector<ModelTriangle> bunnyTriangles = loadObjFile(R"(models/bunny/bunny.obj)", 0.25, bunnyPalette, bunnyIds);
+        std::vector<ModelTriangle> boxTriangles = loadObjFile((R"(Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/models/textured-cornell-box.obj)"), 0.35, boxPalette, boxIds);
+        std::vector<ModelTriangle> sphereTriangles = loadObjFile((R"(Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/models/sphere/sphere.obj)"), 0.35, spherePalette, sphereIds);
+        std::vector<ModelTriangle> bunnyTriangles = loadObjFile(R"(Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/models/bunny/bunny.obj)", 0.25, bunnyPalette, bunnyIds);
 
         //boxIds = long list of the lists of 3 item sets representing all the boxes
         int sphereIndexOffset = 0;
@@ -269,7 +269,7 @@ void RasterisedRenderer::drawRasterisedScene(DrawingWindow &window){
 
     // float focalLength = 750.0;
     // Colour white("white", 255, 255, 255);
-    static TextureMap floorTexture(R"(models/texture.ppm)");
+    static TextureMap floorTexture(R"(Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/models/texture.ppm)");
 
 
     for (ModelTriangle& triangle : triangles) {

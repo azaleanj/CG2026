@@ -22,7 +22,7 @@ RayTracedRenderer raytraced = RayTracedRenderer();
 WireframeRenderer wireframe = WireframeRenderer();
 
 Renderer* currentRenderer = &raytraced;
-bool savingFrames = true;
+bool savingFrames = false;
 int frameCounter = 0;
 
 glm::vec3 cameraPosition{0.0,0.0,4.0};
@@ -171,11 +171,12 @@ int main(int argc, char *argv[]) {
 		// Need to ask the SDL window to render the frame, otherwise nothing actually gets shown on the screen !
 		window.renderFrame();
 		if(savingFrames) {
+			std::cout<<"Saving frames"<<std::endl;
 			std::string paddedCounter = std::to_string(frameCounter);
 			while(paddedCounter.length() < 6) paddedCounter = "0" + paddedCounter;
 			// Use whichever image file format works best on your platform (comment out the one you don't need)
 			window.savePPM("saved-frames", paddedCounter + ".ppm");
-			window.saveBMP("saved-frames", paddedCounter + ".bmp");
+			// window.saveBMP("saved-frames", paddedCounter + ".bmp");
 			frameCounter++;
 		}
 	}

@@ -335,19 +335,19 @@ void RayTracedRenderer::draw (DrawingWindow &window){
 
 
     if (!loadScene){
-        boxPalette = loadMtlFile(R"(models/textured-cornell-box.mtl)");
-        spherePalette = loadMtlFile(R"(models/sphere/sphere.mtl)");
-        bunnyPalette = loadMtlFile(R"(models/bunny/bunny.mtl)");
+        boxPalette = loadMtlFile(R"(Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/models/textured-cornell-box.mtl)");
+        spherePalette = loadMtlFile(R"(Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/models/sphere/sphere.mtl)");
+        bunnyPalette = loadMtlFile(R"(Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/models/bunny/bunny.mtl)");
 
-        std::vector<ModelTriangle> boxTriangles = loadObjFile((R"(models/textured-cornell-box.obj)"), 0.35, boxPalette, boxIds);
-        std::vector<ModelTriangle> sphereTriangles = loadObjFile((R"(models/sphere/sphere.obj)"), 0.35, spherePalette, sphereIds);
-        std::vector<ModelTriangle> bunnyTriangles = loadObjFile(R"(models/bunny/bunny.obj)", 0.25, bunnyPalette, bunnyIds);
+        std::vector<ModelTriangle> boxTriangles = loadObjFile((R"(Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/models/textured-cornell-box.obj)"), 0.35, boxPalette, boxIds);
+        std::vector<ModelTriangle> sphereTriangles = loadObjFile((R"(Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/models/sphere/sphere.obj)"), 0.35, spherePalette, sphereIds);
+        std::vector<ModelTriangle> bunnyTriangles = loadObjFile(R"(Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/models/bunny/bunny.obj)", 0.25, bunnyPalette, bunnyIds);
 
-        floorTexture = TextureMap(R"(models/texture.ppm)");
-        environmentMap = TextureMap(R"(models/braustuble_alley_8k.ppm)");
+        floorTexture = TextureMap(R"(Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/models/texture.ppm)");
+        environmentMap = TextureMap(R"(Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/models/braustuble_alley_8k.ppm)");
 
-        starMask = TextureMap(R"(models/starmask.ppm)");
-        circleMask = TextureMap(R"(models/circlemask.ppm)");
+        starMask = TextureMap(R"(Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/models/starmask.ppm)");
+        circleMask = TextureMap(R"(Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/models/circlemask.ppm)");
 
         starMaskPoints = makeMaskPoints(starMask);
         circleMaskPoints = makeMaskPoints(circleMask);
