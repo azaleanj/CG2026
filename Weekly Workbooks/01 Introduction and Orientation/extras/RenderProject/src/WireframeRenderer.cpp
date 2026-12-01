@@ -6,8 +6,8 @@ void WireframeRenderer::draw(DrawingWindow& window) {
     if (!loadScene) {
         std::vector<std::array<int, 3>> dummyIndex;
 
-        palette = loadMtlFile(R"(Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/models/textured-cornell-box.mtl)");
-        triangles = loadObjFile((R"(Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/models/textured-cornell-box.obj)"), 0.35, palette, dummyIndex);
+        palette = loadMtlFile(R"(models/textured-cornell-box.mtl)");
+        triangles = loadObjFile((R"(models/textured-cornell-box.obj)"), 0.35, palette, dummyIndex);
 
         loadScene = true;
     }
