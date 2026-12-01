@@ -335,19 +335,19 @@ void RayTracedRenderer::draw (DrawingWindow &window){
 
 
     if (!loadScene){
-        boxPalette = loadMtlFile(R"(C:\Users\azale\Documents\CG2026\Weekly Workbooks\05 Navigation and Transformation\models\textured-cornell-box.mtl)");
-        spherePalette = loadMtlFile(R"(C:\Users\azale\Documents\CG2026\models\sphere\sphere.mtl)");
-        bunnyPalette = loadMtlFile(R"(C:\Users\azale\Documents\CG2026\models\bunny\bunny.mtl)");
+        boxPalette = loadMtlFile(R"(models/textured-cornell-box.mtl)");
+        spherePalette = loadMtlFile(R"(models/sphere/sphere.mtl)");
+        bunnyPalette = loadMtlFile(R"(models/bunny/bunny.mtl)");
 
-        std::vector<ModelTriangle> boxTriangles = loadObjFile((R"(C:\Users\azale\Documents\CG2026\Weekly Workbooks\05 Navigation and Transformation\models\textured-cornell-box.obj)"), 0.35, boxPalette, boxIds);
-        std::vector<ModelTriangle> sphereTriangles = loadObjFile((R"(C:\Users\azale\Documents\CG2026\Weekly Workbooks\07 Lighting and Shading\resources\sphere.obj)"), 0.35, spherePalette, sphereIds);
-        std::vector<ModelTriangle> bunnyTriangles = loadObjFile(R"(C:\Users\azale\Documents\CG2026\models\bunny\bunny.obj)", 0.25, bunnyPalette, bunnyIds);
+        std::vector<ModelTriangle> boxTriangles = loadObjFile((R"(models/textured-cornell-box.obj)"), 0.35, boxPalette, boxIds);
+        std::vector<ModelTriangle> sphereTriangles = loadObjFile((R"(models/sphere/sphere.obj)"), 0.35, spherePalette, sphereIds);
+        std::vector<ModelTriangle> bunnyTriangles = loadObjFile(R"(models/bunny/bunny.obj)", 0.25, bunnyPalette, bunnyIds);
 
-        floorTexture = TextureMap(R"(C:\Users\azale\Documents\CG2026\Weekly Workbooks\05 Navigation and Transformation\models\texture.ppm)");
-        environmentMap = TextureMap(R"(C:\Users\azale\Documents\CG2026\models\braustuble_alley_8k.ppm)");
+        floorTexture = TextureMap(R"(models/texture.ppm)");
+        environmentMap = TextureMap(R"(models/braustuble_alley_8k.ppm)");
 
-        starMask = TextureMap(R"(C:\Users\azale\Documents\CG2026\models\starmask.ppm)");
-        circleMask = TextureMap(R"(C:\Users\azale\Documents\CG2026\models\circlemask.ppm)");
+        starMask = TextureMap(R"(models/starmask.ppm)");
+        circleMask = TextureMap(R"(models/circlemask.ppm)");
 
         starMaskPoints = makeMaskPoints(starMask);
         circleMaskPoints = makeMaskPoints(circleMask);
