@@ -22,7 +22,7 @@ RayTracedRenderer raytraced = RayTracedRenderer();
 WireframeRenderer wireframe = WireframeRenderer();
 
 Renderer* currentRenderer = &raytraced;
-bool savingFrames = false;
+bool savingFrames = true;
 int frameCounter = 0;
 
 glm::vec3 cameraPosition{0.0,0.0,4.0};
