@@ -31,8 +31,8 @@ public:
         shadingMode = mode;
     }
     int shadingMode = 3; //set flat as initial shading system
-
     void appendObj(const std::string& objPath, float scale, const std::vector<Colour>& paletteObj, glm::vec3 translation = glm::vec3(0.0f));
+
     std::size_t sphereFirstTriangle = 0;
     std::size_t bunnyFirstTriangle = 0;
 
@@ -43,8 +43,17 @@ public:
     uint32_t getSurfaceColour(const ModelTriangle& triangle, float u, float v);
     uint32_t makeEnvironmentMap(glm::vec3 direction);
 
+    bool depthOfField = false;
+    int apertureMask = 0;
+
+    TextureMap starMask;
+    TextureMap circleMask;
+
+    std::vector<glm::vec2> starMaskPoints;
+    std::vector<glm::vec2> circleMaskPoints;
+
 private:
     TextureMap floorTexture;
     TextureMap environmentMap;
-
+    uint32_t drawRay(glm::vec3 rayOrigin, glm::vec3 rayDirection);
 };

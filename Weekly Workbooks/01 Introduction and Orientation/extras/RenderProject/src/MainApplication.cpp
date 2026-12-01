@@ -10,8 +10,8 @@
 #include "WireframeRenderer.h"
 
 // Define globals for WIDTH and HEIGHT of the window (can be accessed from any renderer)
-extern const int WIDTH = 1280;
-extern const int HEIGHT = 960;
+extern const int WIDTH = 1024;
+extern const int HEIGHT = 768;
 
 DrawingWindow window = DrawingWindow(WIDTH, HEIGHT);
 RedNoiseRenderer redNoise = RedNoiseRenderer();
@@ -152,7 +152,10 @@ void handleEvent(SDL_Event event, DrawingWindow &window) {
 		else if (event.key.keysym.sym == SDLK_6) lightPosition.z -= 0.3;
 		else if (event.key.keysym.sym == SDLK_p) lightPosition.z += 0.3;
 
-		else if (event.key.keysym.sym == SDLK_h) {raytraced.softShadows = !raytraced.softShadows;};
+		else if (event.key.keysym.sym == SDLK_h) {raytraced.softShadows = !raytraced.softShadows;}
+		else if (event.key.keysym.sym == SDLK_b) {raytraced.depthOfField = !raytraced.depthOfField;}
+		else if (event.key.keysym.sym == SDLK_n) {raytraced.apertureMask = (raytraced.apertureMask +1)% 2;};
+
 	}
 }
 

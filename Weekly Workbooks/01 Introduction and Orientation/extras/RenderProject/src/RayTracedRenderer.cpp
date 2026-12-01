@@ -218,6 +218,116 @@ uint32_t RayTracedRenderer::makeEnvironmentMap(glm::vec3 direction){
     return environmentMap.pixels[y * width + x];
 }
 
+std::vector<glm::vec2> makeMaskPoints (const TextureMap& mask){
+    std::vector<glm::vec2> points;
+
+    for (int y = 0; y < mask.height; y++){
+        for (int x = 0; x < mask.width; x++){
+            uint32_t colour = mask.pixels[y * mask.width + x];
+            //unpack
+            int red = (colour >> 16) & 0xFF; //unpack colors
+            int green = (colour >> 8) & 0xFF;
+            int blue = (colour >> 0) & 0xFF;
+
+            int brightness = (red + green + blue) / 3;
+            if (brightness > 200){ //random i want it to be white but might not work
+                float centerX = (mask.width - 1.0)/2.0;
+                float centerY = (mask.height - 1.0)/2.0;
+
+                float lensX = (x - centerX)/centerX;
+                float lensY = (centerY - y)/centerY;
+
+                points.push_back(glm::vec2(lensX, lensY));
+            }
+        }
+    }
+    return points;
+}
+
+uint32_t RayTracedRenderer::drawRay(glm::vec3 rayOrigin, glm::vec3 rayDirection){
+    const std::size_t noTriangle = std::numeric_limits<std::size_t>::max();
+
+    rayDirection = glm::normalize(rayDirection);
+
+    float u, v;
+    RayTriangleIntersection closestIntersection = getClosestValidIntersection(rayOrigin, rayDirection, noTriangle, u, v);
+
+    if (closestIntersection.triangleIndex == noTriangle){
+        return makeEnvironmentMap(rayDirection);
+    }
+
+    const std::size_t& triangleIndex = closestIntersection.triangleIndex;
+    const ModelTriangle& triangle = closestIntersection.intersectedTriangle;
+
+    float w = 1.0f - u - v;
+
+    glm::vec3 normalv0 = vertexNormals[triangleVertexIndices[triangleIndex][0]];
+    glm::vec3 normalv1 = vertexNormals[triangleVertexIndices[triangleIndex][1]];
+    glm::vec3 normalv2 = vertexNormals[triangleVertexIndices[triangleIndex][2]];
+
+    float brightness;
+    const bool validSphere = triangleIndex >= sphereFirstTriangle && triangleIndex < bunnyFirstTriangle;
+    const bool tallBox = triangle.colour.name == "Blue";
+
+    uint32_t baseColour = getSurfaceColour(triangle, u, v);
+    float ambient = 0.2f;
+
+
+    if (validSphere){ //mirror
+        float tinySpace = 0.001;
+        glm::vec3 reflectionNormal = glm::normalize(w * normalv0 + u * normalv1 + v * normalv2);
+        glm::vec3 reflectionVector = calculateReflectionVector(rayDirection, reflectionNormal);
+
+        glm::vec3 reflectionOrigin = closestIntersection.intersectionPoint + reflectionVector * tinySpace;
+
+        float reflectedU, reflectedV;
+        //mirror ray
+        RayTriangleIntersection reflectedTriangle = getClosestValidIntersection(reflectionOrigin, reflectionVector, triangleIndex, reflectedU, reflectedV);
+        if (reflectedTriangle.triangleIndex == noTriangle){
+            return makeEnvironmentMap(reflectionVector);//env map is indirect light
+        }
+        baseColour = getSurfaceColour(reflectedTriangle.intersectedTriangle, reflectedU, reflectedV);
+        brightness = calculateLighting(reflectedTriangle.intersectionPoint, reflectedTriangle.intersectedTriangle.normal);
+
+        brightness = std::max(ambient, brightness);
+    }
+
+    if (!validSphere || shadingMode == 3){ //flat
+        brightness = calculateLighting(closestIntersection.intersectionPoint, closestIntersection.intersectedTriangle.normal);
+    }
+    else if (validSphere && shadingMode == 4){ //guaraud
+        float brightnessv0 = calculateLighting(triangle.vertices[0], normalv0);
+        float brightnessv1 = calculateLighting(triangle.vertices[1], normalv1);
+        float brightnessv2 = calculateLighting(triangle.vertices[2], normalv2);
+
+        brightness = w * brightnessv0 + u * brightnessv1 + v * brightnessv2;
+    }
+    else if (validSphere && shadingMode == 5){ //phong
+        glm::vec3 pixelNormal = glm::normalize(w * normalv0 + u * normalv1 + v * normalv2);
+        brightness = calculateLighting(closestIntersection.intersectionPoint, pixelNormal);
+    }
+
+    if (!validSphere && !tallBox){ // not putting shadows on sphere and mirrored tall box
+        brightness *= calculateSoftShadows(closestIntersection);
+    }
+
+    brightness = std::max(ambient, brightness);
+    brightness = glm::clamp(brightness, 0.0f, 1.0f);
+
+    int baseRed = (baseColour >> 16) & 0xFF; //unpack colors
+    int baseGreen = (baseColour >> 8) & 0xFF;
+    int baseBlue = (baseColour >> 0) & 0xFF;
+
+    int red = glm::clamp((baseRed) * brightness, 0.0f, 250.0f);
+    int green = glm::clamp((baseGreen) * brightness, 0.0f, 250.0f);
+    int blue = glm::clamp((baseBlue) * brightness, 0.0f, 250.0f);
+
+    uint32_t pixelColour = static_cast<uint32_t>(red << 16) + static_cast<uint32_t>(green << 8) + static_cast<uint32_t>(blue);
+
+    return pixelColour;
+}
+
+
 void RayTracedRenderer::draw (DrawingWindow &window){
     std::vector<std::array<int, 3>> boxIds;
     std::vector<std::array<int, 3>> sphereIds;
@@ -235,6 +345,12 @@ void RayTracedRenderer::draw (DrawingWindow &window){
 
         floorTexture = TextureMap(R"(C:\Users\azale\Documents\CG2026\Weekly Workbooks\05 Navigation and Transformation\models\texture.ppm)");
         environmentMap = TextureMap(R"(C:\Users\azale\Documents\CG2026\models\braustuble_alley_8k.ppm)");
+
+        starMask = TextureMap(R"(C:\Users\azale\Documents\CG2026\models\starmask.ppm)");
+        circleMask = TextureMap(R"(C:\Users\azale\Documents\CG2026\models\circlemask.ppm)");
+
+        starMaskPoints = makeMaskPoints(starMask);
+        circleMaskPoints = makeMaskPoints(circleMask);
 
         //boxIds = long list of the lists of 3 item sets representing all the boxes
         int sphereIndexOffset = 0;
@@ -289,9 +405,7 @@ void RayTracedRenderer::draw (DrawingWindow &window){
         calculateVertexNormals();
         loadScene = true;
     }
-    const std::size_t noTriangle = std::numeric_limits<std::size_t>::max();
     window.clearPixels();
-
 
     for (int y = 0; y < HEIGHT; y++)
     {
@@ -304,84 +418,45 @@ void RayTracedRenderer::draw (DrawingWindow &window){
             glm::vec3 rayDirection = cameraRay * glm::inverse(cameraOrientation);
             rayDirection = glm::normalize(rayDirection);
 
-            float u, v;
-            RayTriangleIntersection closestIntersection = getClosestValidIntersection(cameraPosition, rayDirection, noTriangle, u, v);
+            if (depthOfField)
+            {
+                glm::vec3 forward = glm::normalize(glm::vec3(0,0,-1) * glm::inverse(cameraOrientation));
+                glm::vec3 right = glm::normalize(glm::vec3(1,0,0) * glm::inverse(cameraOrientation));
+                glm::vec3 up = glm::normalize(glm::vec3(0,1,0) * glm::inverse(cameraOrientation));
 
-            if (closestIntersection.triangleIndex == noTriangle){
-                window.setPixelColour(x, y, makeEnvironmentMap(rayDirection));
-                continue;
-            }
+                float focusDistance = 3.0;
 
-            const std::size_t& triangleIndex = closestIntersection.triangleIndex;
-            const ModelTriangle& triangle = closestIntersection.intersectedTriangle;
+                float rayDistanceToFocusPlane = focusDistance/ glm::dot(rayDirection, forward);//cosine
+                glm::vec3 focusPoint = cameraPosition + (rayDirection * rayDistanceToFocusPlane);
 
-            float w = 1.0f - u - v;
+                const std::vector<glm::vec2>& maskPoints = apertureMask == 0? circleMaskPoints : starMaskPoints;
+                int focusRays = 3;
+                float apertureRadius = 0.05;
+                glm::vec3 colourPool (0);
 
-            glm::vec3 normalv0 = vertexNormals[triangleVertexIndices[triangleIndex][0]];
-            glm::vec3 normalv1 = vertexNormals[triangleVertexIndices[triangleIndex][1]];
-            glm::vec3 normalv2 = vertexNormals[triangleVertexIndices[triangleIndex][2]];
+                for (int ray = 0; ray < focusRays; ray++){
+                    std::size_t index = ray * maskPoints.size() / focusRays;
 
-            float brightness;
-            const bool validSphere = triangleIndex >= sphereFirstTriangle && triangleIndex < bunnyFirstTriangle;
-            const bool tallBox = triangle.colour.name == "Blue";
+                    glm::vec2 point = maskPoints[index];
 
-            uint32_t baseColour = getSurfaceColour(triangle, u, v);
-            float ambient = 0.2f;
+                    glm::vec3 maskOrigin = cameraPosition + (point.x *right + point.y * up) * apertureRadius;
+                    glm::vec3 maskRayDirection = glm::normalize(focusPoint - maskOrigin);
 
+                    uint32_t colour = drawRay(maskOrigin, maskRayDirection);
 
-            if (validSphere){ //mirror
-                float tinySpace = 0.001;
-                glm::vec3 reflectionNormal = glm::normalize(w * normalv0 + u * normalv1 + v * normalv2);
-                glm::vec3 reflectionVector = calculateReflectionVector(rayDirection, reflectionNormal);
-
-                glm::vec3 reflectionOrigin = closestIntersection.intersectionPoint + reflectionVector * tinySpace;
-
-                float reflectedU, reflectedV;
-                //mirror ray
-                RayTriangleIntersection reflectedTriangle = getClosestValidIntersection(reflectionOrigin, reflectionVector, triangleIndex, reflectedU, reflectedV);
-                if (reflectedTriangle.triangleIndex == noTriangle){
-                    window.setPixelColour(x, y, makeEnvironmentMap(reflectionVector));//env map is indirect light
-                    continue;
+                    colourPool += glm::vec3((colour >> 16) & 0xff, (colour >> 8) & 0xff, colour & 0xff);
                 }
-                    baseColour = getSurfaceColour(reflectedTriangle.intersectedTriangle, reflectedU, reflectedV);
-                    brightness = calculateLighting(reflectedTriangle.intersectionPoint, reflectedTriangle.intersectedTriangle.normal);
+                int red = static_cast<int>(colourPool.r / focusRays);//AVERAGE COLORS FOR THE BLUR
+                int green = static_cast<int>(colourPool.g / focusRays);
+                int blue = static_cast<int>(colourPool.b / focusRays);
 
-                brightness = std::max(ambient, brightness);
+                uint32_t finalColour = static_cast<uint32_t>(red << 16) + static_cast<uint32_t>(green << 8) + static_cast<uint32_t>(blue);
+                window.setPixelColour(x, y, finalColour);
+
+            } else{
+                uint32_t pixelColour = drawRay(cameraPosition, rayDirection);
+                window.setPixelColour(x, y, pixelColour);
             }
-
-            if (!validSphere || shadingMode == 3){ //flat
-                brightness = calculateLighting(closestIntersection.intersectionPoint, closestIntersection.intersectedTriangle.normal);
-            }
-            else if (validSphere && shadingMode == 4){ //guaraud
-                float brightnessv0 = calculateLighting(triangle.vertices[0], normalv0);
-                float brightnessv1 = calculateLighting(triangle.vertices[1], normalv1);
-                float brightnessv2 = calculateLighting(triangle.vertices[2], normalv2);
-
-                brightness = w * brightnessv0 + u * brightnessv1 + v * brightnessv2;
-            }
-            else if (validSphere && shadingMode == 5){ //phong
-                glm::vec3 pixelNormal = glm::normalize(w * normalv0 + u * normalv1 + v * normalv2);
-                brightness = calculateLighting(closestIntersection.intersectionPoint, pixelNormal);
-            }
-
-            if (!validSphere && !tallBox){ // not putting shadows on sphere and mirrored tall box
-                brightness *= calculateSoftShadows(closestIntersection);
-            }
-
-            brightness = std::max(ambient, brightness);
-            brightness = glm::clamp(brightness, 0.0f, 1.0f);
-
-            int baseRed = (baseColour >> 16) & 0xFF; //unpack colors
-            int baseGreen = (baseColour >> 8) & 0xFF;
-            int baseBlue = (baseColour >> 0) & 0xFF;
-
-            int red = glm::clamp((baseRed) * brightness, 0.0f, 250.0f);
-            int green = glm::clamp((baseGreen) * brightness, 0.0f, 250.0f);
-            int blue = glm::clamp((baseBlue) * brightness, 0.0f, 250.0f);
-
-            uint32_t pixelColour = static_cast<uint32_t>(red << 16) + static_cast<uint32_t>(green << 8) + static_cast<uint32_t>(blue);
-            window.setPixelColour(x, y, pixelColour);
-
         }
     }
 }
