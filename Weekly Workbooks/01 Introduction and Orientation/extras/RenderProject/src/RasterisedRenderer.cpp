@@ -216,7 +216,9 @@ void RasterisedRenderer::drawRasterisedScene(DrawingWindow &window){
     std::vector<std::array<int, 3>> sphereIds;
     std::vector<std::array<int, 3>> bunnyIds;
 
-    if (!loadScene){
+
+    if (!loadScene)
+    {
         boxPalette = loadMtlFile(R"(models/textured-cornell-box.mtl)");
         spherePalette = loadMtlFile(R"(models/sphere/sphere.mtl)");
         bunnyPalette = loadMtlFile(R"(models/bunny/bunny.mtl)");
@@ -226,29 +228,57 @@ void RasterisedRenderer::drawRasterisedScene(DrawingWindow &window){
         std::vector<ModelTriangle> bunnyTriangles = loadObjFile(R"(models/bunny/bunny.obj)", 0.25, bunnyPalette, bunnyIds);
 
         //boxIds = long list of the lists of 3 item sets representing all the boxes
-        int sphereIndexOffset = 0;
-        for (std::array<int, 3>& boxIndices: boxIds){
-            for (int index : boxIndices){
-                sphereIndexOffset = std::max(sphereIndexOffset, index + 1);
-            }
-        }
-        for (std::array<int,3>& sphereIndices: sphereIds){
-            for (int& index : sphereIndices){
-                index += sphereIndexOffset;
-            }
-        }
-        glm::vec3 spherePosition(-0.5, -0.8, 0.4);
-        for (ModelTriangle& triangle : sphereTriangles){
-            for (glm::vec3& vertex : triangle.vertices){
-                vertex += spherePosition;
-            }
-        }
-
         triangles = boxTriangles;
-
         sphereFirstTriangle = triangles.size();
 
-        triangles.insert(triangles.end(), sphereTriangles.begin(), sphereTriangles.end());
+        int nextVertexIndex = 0;
+        for (const std::array<int,3>& indices : boxIds) {
+            for (int index : indices) {
+                nextVertexIndex = std::max(nextVertexIndex, index + 1);
+            }
+        }
+
+        // one sphere
+        int sphereVertexCount = 0;
+        for (const std::array<int,3>& indices : sphereIds) {
+            for (int index : indices) {
+                sphereVertexCount = std::max(sphereVertexCount, index + 1);
+            }
+        }
+        std::vector<glm::vec3> spherePositions =
+        {{-0.5, -0.8, 0.4}, //the sphere in the box
+        {-4.2, -0.8, 3.5},
+        {-3.8, -1.0, 0.5},
+        {-3.4, -0.5, 4.0},
+    };
+        std::vector<Colour> sphereMaterials ={
+            Colour("Mirror", 255, 255, 255),
+            Colour("Silver", 192, 192, 192),
+            Colour("Gold", 255, 215, 0),
+            Colour("Mirror", 255, 255, 255),
+        };
+
+        for (std::size_t sphereIndex = 0; sphereIndex < spherePositions.size(); sphereIndex++){
+            const glm::vec3& position = spherePositions[sphereIndex];
+            std::vector<ModelTriangle> placedTriangles = sphereTriangles;
+
+            for (ModelTriangle& triangle : placedTriangles) {
+                for (glm::vec3& vertex : triangle.vertices) {
+                    vertex += position;
+                }
+                triangle.colour = sphereMaterials[sphereIndex];
+            }
+
+            std::vector<std::array<int, 3>> placedIds = sphereIds;
+            for (std::array<int, 3>& indices : placedIds) {
+                for (int& index : indices) {
+                    index += nextVertexIndex;
+                }
+            }
+
+            triangles.insert(triangles.end(), placedTriangles.begin(), placedTriangles.end());
+            nextVertexIndex += sphereVertexCount;
+        }
 
         glm::vec3 bunnyPosition(0.02, -0.1, 0);
         for (ModelTriangle& triangle : bunnyTriangles){
@@ -262,6 +292,7 @@ void RasterisedRenderer::drawRasterisedScene(DrawingWindow &window){
         loadScene = true;
     }
     window.clearPixels();
+
 
     //makes each row (height) and keeps the depth of each pixel for that row as 0 for now
     depthBuffer.assign(HEIGHT, std::vector<float>(WIDTH, 0.0));
