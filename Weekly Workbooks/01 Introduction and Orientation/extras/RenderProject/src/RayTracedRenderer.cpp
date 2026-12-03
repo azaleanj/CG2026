@@ -625,7 +625,7 @@ void RayTracedRenderer::draw (DrawingWindow &window){
         loadScene = true;
     }
     window.clearPixels();
-
+    glm::mat3 inverseCameraOrientation = glm::inverse(cameraOrientation);
     for (int y = 0; y < HEIGHT; y++)
     {
         for (int x = 0; x < WIDTH; x++)
@@ -634,14 +634,14 @@ void RayTracedRenderer::draw (DrawingWindow &window){
 
             //to make camera-ray to world-ray, times with inverse of camera orientation
 
-            glm::vec3 rayDirection = cameraRay * glm::inverse(cameraOrientation);
+            glm::vec3 rayDirection = cameraRay * inverseCameraOrientation;
             rayDirection = glm::normalize(rayDirection);
 
             if (depthOfField)
             {
-                glm::vec3 forward = glm::normalize(glm::vec3(0,0,-1) * glm::inverse(cameraOrientation));
-                glm::vec3 right = glm::normalize(glm::vec3(1,0,0) * glm::inverse(cameraOrientation));
-                glm::vec3 up = glm::normalize(glm::vec3(0,1,0) * glm::inverse(cameraOrientation));
+                glm::vec3 forward = glm::normalize(glm::vec3(0,0,-1) * inverseCameraOrientation);
+                glm::vec3 right = glm::normalize(glm::vec3(1,0,0) * inverseCameraOrientation);
+                glm::vec3 up = glm::normalize(glm::vec3(0,1,0) * inverseCameraOrientation);
 
                 float focusDistance = 3.0;
 

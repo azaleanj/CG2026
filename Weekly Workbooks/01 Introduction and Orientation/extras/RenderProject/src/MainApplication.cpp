@@ -21,7 +21,7 @@ RasterisedRenderer rasterised = RasterisedRenderer();
 RayTracedRenderer raytraced = RayTracedRenderer();
 WireframeRenderer wireframe = WireframeRenderer();
 
-Renderer* currentRenderer = &rasterised;
+Renderer* currentRenderer = &raytraced;
 bool savingFrames = false;
 int frameCounter = 0;
 bool lookAtSphere = false;
@@ -219,11 +219,15 @@ int main(int argc, char *argv[]) {
 	const float frameStep = 1.0f / 30.0f;
 	bool cameraPathEnabled = true;
 	SDL_Event event;
+	const Uint32 previewStart = SDL_GetTicks();
 	while (true) {
 		// We MUST poll for events - otherwise the window will freeze !
 		if (window.pollForInputEvents(event)) handleEvent(event, window);
 		// if (cameraPathEnabled) {
-			updateIdentCamera(animationTime);
+		const float previewTime = (SDL_GetTicks() - previewStart)/1000.0f;
+		updateIdentCamera(savingFrames ? animationTime : previewTime);
+
+			// updateIdentCamera(animationTime);
 		// } else {
 		// 	orbitTurn();
 		// }
@@ -231,7 +235,7 @@ int main(int argc, char *argv[]) {
 		currentRenderer->draw(window);
 		// Need to ask the SDL window to render the frame, otherwise nothing actually gets shown on the screen !
 		window.renderFrame();
-		if (cameraPathEnabled && animationTime < 16.0f) {
+		if (savingFrames && animationTime < 16.0f) {
 			animationTime += frameStep;
 		}
 		if(savingFrames) {
