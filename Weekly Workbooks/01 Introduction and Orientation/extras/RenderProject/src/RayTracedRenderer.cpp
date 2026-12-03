@@ -570,9 +570,9 @@ void RayTracedRenderer::draw (DrawingWindow &window){
     };
         std::vector<Colour> sphereMaterials ={
             Colour("Mirror", 255, 255, 255),
+            Colour("Silver", 192, 192, 192),
+            Colour("Gold", 255, 215, 0),
             Colour("Mirror", 255, 255, 255),
-           Colour("Gold", 255, 215, 0),
-           Colour("Silver", 192, 192, 192)
         };
 
         for (std::size_t sphereIndex = 0; sphereIndex < spherePositions.size(); sphereIndex++){
