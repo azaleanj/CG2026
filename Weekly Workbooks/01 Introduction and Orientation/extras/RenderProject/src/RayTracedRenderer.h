@@ -56,4 +56,5 @@ private:
     TextureMap floorTexture;
     TextureMap environmentMap;
     uint32_t drawRay(glm::vec3 rayOrigin, glm::vec3 rayDirection);
+    uint32_t findReflection(glm::vec3 origin, glm::vec3 direction, std::size_t ignoreTriangle);
 };

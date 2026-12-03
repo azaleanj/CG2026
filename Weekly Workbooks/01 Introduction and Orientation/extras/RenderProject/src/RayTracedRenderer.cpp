@@ -273,6 +273,35 @@ bool refractRay(glm::vec3 incident, glm::vec3 normal, float glassRefractionIndex
     return true;
 }
 
+uint32_t RayTracedRenderer::findReflection(glm::vec3 origin, glm::vec3 direction, std::size_t ignoreTriangle){
+    //use for either mirror OR metals
+    const std::size_t noTriangle = std::numeric_limits<std::size_t>::max();
+    float u = 0.0f;
+    float v = 0.0f;
+
+    RayTriangleIntersection intersection = getClosestValidIntersection(origin, direction, ignoreTriangle, u, v);
+
+    if (intersection.triangleIndex == noTriangle) {
+        return makeEnvironmentMap(direction);
+    }
+    //if its a scene surface shade it
+    uint32_t colour = getSurfaceColour(intersection.intersectedTriangle, u, v);
+    float brightness = calculateLighting(intersection.intersectionPoint, intersection.intersectedTriangle.normal);
+
+    brightness *= calculateSoftShadows(intersection);
+    brightness = glm::clamp(std::max(0.2f,brightness), 0.0f, 1.0f);
+
+    int red = (colour >> 16) & 0xFF;
+    int green = (colour >> 8) & 0xFF;
+    int blue = colour & 0xFF;
+
+    red   = static_cast<int>(red * brightness);
+    green = static_cast<int>(green * brightness);
+    blue  = static_cast<int>(blue * brightness);
+
+    return (static_cast<uint32_t>(red)<< 16) + (static_cast<uint32_t>(green) <<8) + static_cast<uint32_t>(blue);
+}
+
 uint32_t RayTracedRenderer::drawRay(glm::vec3 rayOrigin, glm::vec3 rayDirection){
     const std::size_t noTriangle = std::numeric_limits<std::size_t>::max();
     float tinySpace = 0.001;
@@ -390,24 +419,47 @@ uint32_t RayTracedRenderer::drawRay(glm::vec3 rayOrigin, glm::vec3 rayDirection)
     float ambient = 0.2f;
 
 
-    if (validSphere){ //mirror
-        float tinySpace = 0.001;
-        glm::vec3 reflectionNormal = glm::normalize(w * normalv0 + u * normalv1 + v * normalv2);
-        glm::vec3 reflectionVector = calculateReflectionVector(rayDirection, reflectionNormal);
+if (validSphere) {
+    glm::vec3 reflectionNormal = glm::normalize(w * normalv0 + u * normalv1 + v * normalv2);
+    glm::vec3 reflectionDirection = glm::normalize(calculateReflectionVector(rayDirection, reflectionNormal));
 
-        glm::vec3 reflectionOrigin = closestIntersection.intersectionPoint + reflectionVector * tinySpace;
+    glm::vec3 reflectionOrigin = closestIntersection.intersectionPoint + reflectionDirection * tinySpace;
 
-        float reflectedU, reflectedV;
-        //mirror ray
-        RayTriangleIntersection reflectedTriangle = getClosestValidIntersection(reflectionOrigin, reflectionVector, triangleIndex, reflectedU, reflectedV);
-        if (reflectedTriangle.triangleIndex == noTriangle){
-            return makeEnvironmentMap(reflectionVector);//env map is indirect light
+    const std::string& finish = triangle.colour.name;
+
+    if (finish == "Mirror") {
+        baseColour = findReflection(reflectionOrigin, reflectionDirection, triangleIndex);
+    } else{
+        glm::vec3 helper = std::fabs(reflectionDirection.y) < 0.95 ? glm::vec3(0.0, 1.0, 0.0) : glm::vec3(1.0, 0.0, 0.0);
+        //choose one that is not nearly parallel
+        glm::vec3 tangent = glm::normalize(glm::cross(reflectionDirection, helper));
+        glm::vec3 bitangent = glm::normalize(glm::cross(reflectionDirection, tangent));
+
+        const glm::vec2 offsets[4] = {{-1.0, -1.0}, {-1.0, 1.0},{ 1.0, -1.0}, { 1.0, 1.0}};
+
+        float roughness = (finish == "Gold") ? 0.05 : 0.08; //if not then silver
+
+        int sumRed = 0;
+        int sumGreen = 0;
+        int sumBlue = 0;
+
+        for (const glm::vec2& offset : offsets) {
+            glm::vec3 perturbedDirection = glm::normalize(reflectionDirection + roughness * (offset.x * tangent + offset.y * bitangent));
+            uint32_t sample = findReflection(reflectionOrigin, perturbedDirection, triangleIndex);
+
+            sumRed += (sample >> 16) & 0xFF;
+            sumGreen += (sample >> 8) & 0xFF;
+            sumBlue += sample & 0xFF;
         }
-        baseColour = getSurfaceColour(reflectedTriangle.intersectedTriangle, reflectedU, reflectedV);
-        brightness = calculateLighting(reflectedTriangle.intersectionPoint, reflectedTriangle.intersectedTriangle.normal);
 
-        brightness = std::max(ambient, brightness);
+        //average it out then tint
+        int red = (sumRed / 4) * triangle.colour.red / 255;
+        int green = (sumGreen / 4) * triangle.colour.green / 255;
+        int blue = (sumBlue / 4) * triangle.colour.blue / 255;
+
+        baseColour = (static_cast<uint32_t>(red) << 16) + (static_cast<uint32_t>(green) << 8) + static_cast<uint32_t>(blue);
     }
+}
 
     if (!validSphere || shadingMode == 3){ //flat
         brightness = calculateLighting(closestIntersection.intersectionPoint, closestIntersection.intersectedTriangle.normal);
@@ -435,9 +487,12 @@ uint32_t RayTracedRenderer::drawRay(glm::vec3 rayOrigin, glm::vec3 rayDirection)
     int baseGreen = (baseColour >> 8) & 0xFF;
     int baseBlue = (baseColour >> 0) & 0xFF;
 
-    int red = glm::clamp((baseRed) * brightness, 0.0f, 250.0f);
-    int green = glm::clamp((baseGreen) * brightness, 0.0f, 250.0f);
-    int blue = glm::clamp((baseBlue) * brightness, 0.0f, 250.0f);
+    //sphere colour alrd reflected frm our helper
+    float outputBrightness = validSphere ? 1.0f : brightness;
+
+    int red = glm::clamp(baseRed * outputBrightness, 0.0f, 255.0f);
+    int green = glm::clamp(baseGreen * outputBrightness, 0.0f, 255.0f);
+    int blue = glm::clamp(baseBlue * outputBrightness, 0.0f, 255.0f);
 
     uint32_t pixelColour = static_cast<uint32_t>(red << 16) + static_cast<uint32_t>(green << 8) + static_cast<uint32_t>(blue);
 
@@ -469,7 +524,8 @@ void RayTracedRenderer::draw (DrawingWindow &window){
     std::vector<std::array<int, 3>> bunnyIds;
 
 
-    if (!loadScene){
+    if (!loadScene)
+    {
         boxPalette = loadMtlFile(R"(models/textured-cornell-box.mtl)");
         spherePalette = loadMtlFile(R"(models/sphere/sphere.mtl)");
         bunnyPalette = loadMtlFile(R"(models/bunny/bunny.mtl)");
@@ -507,19 +563,27 @@ void RayTracedRenderer::draw (DrawingWindow &window){
             }
         }
         std::vector<glm::vec3> spherePositions =
-            {{-0.5, -0.8, 0.4}, //the sphere in the box
-            {-4.2, -0.8, 3.5},
-            {-3.8, -1.0, 0.5},
-            {-3.4, -0.5, 4.0},
+        {{-0.5, -0.8, 0.4}, //the sphere in the box
+        {-4.2, -0.8, 3.5},
+        {-3.8, -1.0, 0.5},
+        {-3.4, -0.5, 4.0},
+    };
+        std::vector<Colour> sphereMaterials ={
+            Colour("Mirror", 255, 255, 255),
+            Colour("Mirror", 255, 255, 255),
+           Colour("Gold", 255, 215, 0),
+           Colour("Silver", 192, 192, 192)
         };
 
-        for (const glm::vec3& position : spherePositions) {
+        for (std::size_t sphereIndex = 0; sphereIndex < spherePositions.size(); sphereIndex++){
+            const glm::vec3& position = spherePositions[sphereIndex];
             std::vector<ModelTriangle> placedTriangles = sphereTriangles;
 
             for (ModelTriangle& triangle : placedTriangles) {
                 for (glm::vec3& vertex : triangle.vertices) {
                     vertex += position;
                 }
+                triangle.colour = sphereMaterials[sphereIndex];
             }
 
             std::vector<std::array<int, 3>> placedIds = sphereIds;
@@ -660,3 +724,5 @@ void RayTracedRenderer::draw (DrawingWindow &window){
 //         vertex += spherePosition;
 //     }
 // }
+
+//METAL PERTUBRATION?? mirrors if else, average out colors.
