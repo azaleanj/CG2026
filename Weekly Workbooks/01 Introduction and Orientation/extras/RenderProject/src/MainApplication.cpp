@@ -22,7 +22,7 @@ RayTracedRenderer raytraced = RayTracedRenderer();
 WireframeRenderer wireframe = WireframeRenderer();
 
 Renderer* currentRenderer = &raytraced;
-bool savingFrames = false;
+bool savingFrames = true;
 int frameCounter = 0;
 bool lookAtSphere = false;
 
@@ -46,40 +46,56 @@ float smooth01(float u) {
 	return u * u * (3.0f - 2.0f * u);
 }
 
-void updateIdentCamera(float t) {
-	const glm::vec3 centre(0.0f, 0.0f, 0.0f);
-	const glm::vec3 orbitStart(0.0f, 0.8f, 5.5f);
+constexpr float identDuration = 23.0f;
 
-	// Aim between your outside spheres for the close-up.
-	const glm::vec3 sphereView(-1.5f, 0.2f, 6.0f);
-	const glm::vec3 sphereTarget(-3.8f, -0.8f, 2.5f);
+void updateIdentCamera(float time) {
+    const float t = std::fmod(time, identDuration);
 
-	if (t < 2.0f) {
-		cameraPosition = orbitStart;
-		lookAt(centre);
-	} else if (t < 10.0f) {
-		// One smooth orbit around the room over 8 seconds.
-		float u = smooth01((t - 2.0f) / 8.0f);
-		float angle = 6.2831853f * u; // 2 * pi
-		float radius = 5.5f;
+    const glm::vec3 boxTarget(0.0f, 0.0f, 0.0f);
+    const glm::vec3 boxWide(0.0f, 0.8f, 5.5f);
+    const glm::vec3 boxClose(0.0f, 0.8f, 3.8f);
 
-		cameraPosition = centre + glm::vec3(
-			radius * std::sin(angle),
-			0.8f,
-			radius * std::cos(angle)
-		);
-		lookAt(centre);
-	} else if (t < 13.0f) {
-		// Move toward the outside spheres.
-		float u = smooth01((t - 10.0f) / 3.0f);
-		cameraPosition = glm::mix(orbitStart, sphereView, u);
-		lookAt(glm::mix(centre, sphereTarget, u));
-	} else {
-		// Return to the opening view and hold it.
-		float u = smooth01((t - 13.0f) / 3.0f);
-		cameraPosition = glm::mix(sphereView, orbitStart, u);
-		lookAt(glm::mix(sphereTarget, centre, u));
-	}
+    const glm::vec3 sphereTarget(-3.8f, -0.8f, 2.5f);
+    const glm::vec3 sphereWide(-1.5f, 0.2f, 6.0f);
+    const glm::vec3 sphereClose = glm::mix(sphereWide, sphereTarget, 0.25f);
+
+    // Set the effects before draw() so they match the shot being rendered.
+    raytraced.setShadingMode(t < 3.0f || t >= 22.5f ? 4 : 5);
+    raytraced.softShadows = t < 12.0f || t >= 22.5f;
+    raytraced.depthOfField = t >= 15.0f && t < 20.0f;
+
+    if (t < 3.0f) {
+        cameraPosition = glm::mix(boxWide, boxClose, smooth01(t / 3.0f));
+        lookAt(boxTarget);
+    } else if (t < 6.0f) {
+        cameraPosition = glm::mix(boxClose, boxWide, smooth01((t - 3.0f) / 3.0f));
+        lookAt(boxTarget);
+    } else if (t < 12.0f) {
+        const float angle = 6.2831853f * smooth01((t - 6.0f) / 6.0f);
+        cameraPosition = boxTarget + glm::vec3(
+            5.5f * std::sin(angle), 0.8f, 5.5f * std::cos(angle)
+        );
+        lookAt(boxTarget);
+    } else if (t < 15.0f) {
+        const float u = smooth01((t - 12.0f) / 3.0f);
+        cameraPosition = glm::mix(boxWide, sphereWide, u);
+        lookAt(glm::mix(boxTarget, sphereTarget, u));
+    } else if (t < 16.0f) {
+        cameraPosition = sphereWide;
+        lookAt(sphereTarget);
+    } else if (t < 18.0f) {
+        cameraPosition = glm::mix(sphereWide, sphereClose,
+                                  smooth01((t - 16.0f) / 2.0f));
+        lookAt(sphereTarget);
+    } else if (t < 20.0f) {
+        cameraPosition = glm::mix(sphereClose, sphereWide,
+                                  smooth01((t - 18.0f) / 2.0f));
+        lookAt(sphereTarget);
+    } else {
+        const float u = smooth01((t - 20.0f) / 3.0f);
+        cameraPosition = glm::mix(sphereWide, boxWide, u);
+        lookAt(glm::mix(sphereTarget, boxTarget, u));
+    }
 }
 
 void orbitTurn() {
@@ -215,8 +231,6 @@ void handleEvent(SDL_Event event, DrawingWindow &window) {
 }
 
 int main(int argc, char *argv[]) {
-	float animationTime = 0.0f;
-	const float frameStep = 1.0f / 30.0f;
 	bool cameraPathEnabled = true;
 	SDL_Event event;
 	const Uint32 previewStart = SDL_GetTicks();
@@ -225,8 +239,7 @@ int main(int argc, char *argv[]) {
 		if (window.pollForInputEvents(event)) handleEvent(event, window);
 		// if (cameraPathEnabled) {
 		const float previewTime = (SDL_GetTicks() - previewStart)/1000.0f;
-		updateIdentCamera(savingFrames ? animationTime : previewTime);
-
+		updateIdentCamera(savingFrames ? frameCounter / 30.0f : previewTime);
 			// updateIdentCamera(animationTime);
 		// } else {
 		// 	orbitTurn();
@@ -235,8 +248,8 @@ int main(int argc, char *argv[]) {
 		currentRenderer->draw(window);
 		// Need to ask the SDL window to render the frame, otherwise nothing actually gets shown on the screen !
 		window.renderFrame();
-		if (savingFrames && animationTime < 16.0f) {
-			animationTime += frameStep;
+		if (frameCounter >= 690) { // 23 seconds × 30 fps
+			savingFrames = false;
 		}
 		if(savingFrames) {
 			std::cout<<"Saving frames"<<std::endl;
