@@ -21,7 +21,7 @@ RasterisedRenderer rasterised = RasterisedRenderer();
 RayTracedRenderer raytraced = RayTracedRenderer();
 WireframeRenderer wireframe = WireframeRenderer();
 
-Renderer* currentRenderer = &raytraced;
+Renderer* currentRenderer = &rasterised;
 bool savingFrames = false;
 int frameCounter = 0;
 bool lookAtSphere = false;
@@ -38,6 +38,48 @@ void lookAt(glm::vec3 target){
 	glm::vec3 back = -forward;
 
 	cameraOrientation = glm::mat3(right, up, back); //x, y, z
+}
+
+float smooth01(float u) {
+	if (u < 0.0f) u = 0.0f;
+	if (u > 1.0f) u = 1.0f;
+	return u * u * (3.0f - 2.0f * u);
+}
+
+void updateIdentCamera(float t) {
+	const glm::vec3 centre(0.0f, 0.0f, 0.0f);
+	const glm::vec3 orbitStart(0.0f, 0.8f, 5.5f);
+
+	// Aim between your outside spheres for the close-up.
+	const glm::vec3 sphereView(-1.5f, 0.2f, 6.0f);
+	const glm::vec3 sphereTarget(-3.8f, -0.8f, 2.5f);
+
+	if (t < 2.0f) {
+		cameraPosition = orbitStart;
+		lookAt(centre);
+	} else if (t < 10.0f) {
+		// One smooth orbit around the room over 8 seconds.
+		float u = smooth01((t - 2.0f) / 8.0f);
+		float angle = 6.2831853f * u; // 2 * pi
+		float radius = 5.5f;
+
+		cameraPosition = centre + glm::vec3(
+			radius * std::sin(angle),
+			0.8f,
+			radius * std::cos(angle)
+		);
+		lookAt(centre);
+	} else if (t < 13.0f) {
+		// Move toward the outside spheres.
+		float u = smooth01((t - 10.0f) / 3.0f);
+		cameraPosition = glm::mix(orbitStart, sphereView, u);
+		lookAt(glm::mix(centre, sphereTarget, u));
+	} else {
+		// Return to the opening view and hold it.
+		float u = smooth01((t - 13.0f) / 3.0f);
+		cameraPosition = glm::mix(sphereView, orbitStart, u);
+		lookAt(glm::mix(sphereTarget, centre, u));
+	}
 }
 
 void orbitTurn() {
@@ -173,16 +215,25 @@ void handleEvent(SDL_Event event, DrawingWindow &window) {
 }
 
 int main(int argc, char *argv[]) {
-
+	float animationTime = 0.0f;
+	const float frameStep = 1.0f / 30.0f;
+	bool cameraPathEnabled = true;
 	SDL_Event event;
 	while (true) {
 		// We MUST poll for events - otherwise the window will freeze !
 		if (window.pollForInputEvents(event)) handleEvent(event, window);
-		orbitTurn();
+		// if (cameraPathEnabled) {
+			updateIdentCamera(animationTime);
+		// } else {
+		// 	orbitTurn();
+		// }
 		// In C++ we can't use "." notation for dynamic dispatch, so we have to use -> instead :o(
 		currentRenderer->draw(window);
 		// Need to ask the SDL window to render the frame, otherwise nothing actually gets shown on the screen !
 		window.renderFrame();
+		if (cameraPathEnabled && animationTime < 16.0f) {
+			animationTime += frameStep;
+		}
 		if(savingFrames) {
 			std::cout<<"Saving frames"<<std::endl;
 			std::string paddedCounter = std::to_string(frameCounter);
