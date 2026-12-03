@@ -15,6 +15,7 @@ std::vector<Colour> loadMtlFile(std::string filename){
 
     while (std::getline(file,lines)){
         std::vector<std::string> tokens = split(lines,' ');
+        if (tokens.empty()){continue;}
         std::string prefix = tokens[0];
         if (prefix == "newmtl"){
             name = tokens[1];
@@ -48,6 +49,8 @@ std::vector<ModelTriangle> loadObjFile (std::string filename, float scale, const
     while (std::getline(file,lines)){
         std::vector<std::string> tokens = split(lines,' ');
         tokens.erase(std::remove(tokens.begin(), tokens.end(), ""), tokens.end());
+        if (tokens.empty()){continue;}
+
         std::string prefix = tokens[0];
         if (prefix == "v"){
             float x = std::stof(tokens[1]) * scale;

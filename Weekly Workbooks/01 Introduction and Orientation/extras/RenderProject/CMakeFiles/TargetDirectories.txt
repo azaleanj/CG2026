@@ -1,3 +1,0 @@
-/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/CMakeFiles/RenderProject.dir
-/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/CMakeFiles/edit_cache.dir
-/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/CMakeFiles/rebuild_cache.dir

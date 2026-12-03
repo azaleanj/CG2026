@@ -252,8 +252,17 @@ bool refractRay(glm::vec3 incident, glm::vec3 normal, float glassRefractionIndex
     if (glm::dot(incident, normal) > 0.0f) {
         normal = -normal;
     }
+
+    float cosIncident = glm::clamp(-glm::dot(incident, normal), 0.0f, 1.0f);
+    float k = 1.0f - glassRefractionIndex * glassRefractionIndex * (1.0f - cosIncident * cosIncident);
+
+    if (k < 0.0f){
+        return false;
+    } //total internal reflection
+
     glm::vec3 result = glm::refract(incident, normal, glassRefractionIndex);
 
+    if (!std::isfinite(result.x) ||!std::isfinite(result.y) ||!std::isfinite(result.z)) {return false;}
     if (glm::dot(result, result) < 0.000001f) {
         return false;
     }
@@ -264,7 +273,7 @@ bool refractRay(glm::vec3 incident, glm::vec3 normal, float glassRefractionIndex
 uint32_t RayTracedRenderer::drawRay(glm::vec3 rayOrigin, glm::vec3 rayDirection){
     const std::size_t noTriangle = std::numeric_limits<std::size_t>::max();
     float tinySpace = 0.001;
-    float glassRefractionIndex = 1.5f;
+    float glassRefractionIndex = 1.5;
 
     rayDirection = glm::normalize(rayDirection);
 
@@ -483,7 +492,7 @@ void RayTracedRenderer::draw (DrawingWindow &window){
                 index += sphereIndexOffset;
             }
         }
-        glm::vec3 spherePosition(-0.5, -0.8, 0.4);
+        glm::vec3 spherePosition(-4, -0.8, 3 );
         for (ModelTriangle& triangle : sphereTriangles){
             for (glm::vec3& vertex : triangle.vertices){
                 vertex += spherePosition;
