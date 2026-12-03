@@ -245,3 +245,11 @@ int main(int argc, char *argv[]) {
 		}
 	}
 }
+// mkdir -p "$HOME/.local/bin"
+// cd "$(mktemp -d)"
+// wget https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz
+// tar -xf ffmpeg-release-amd64-static.tar.xz
+// install -m 755 ffmpeg-*-amd64-static/ffmpeg "$HOME/.local/bin/ffmpeg"
+// "$HOME/.local/bin/ffmpeg" -version
+
+// "$HOME/.local/bin/ffmpeg" -framerate 30 -i "saved-frames/%06d.ppm" -vf "scale=640:480" -c:v libx264 -crf 20 -pix_fmt yuv420p ident.mp4
