@@ -243,9 +243,28 @@ std::vector<glm::vec2> makeMaskPoints (const TextureMap& mask){
     }
     return points;
 }
+bool refractRay(glm::vec3 incident, glm::vec3 normal, float glassRefractionIndex, glm::vec3& refractedDirection)
+{
+    incident = glm::normalize(incident);
+    normal = glm::normalize(normal);
+
+    //if incident normal facing same direction, flip normal
+    if (glm::dot(incident, normal) > 0.0f) {
+        normal = -normal;
+    }
+    glm::vec3 result = glm::refract(incident, normal, glassRefractionIndex);
+
+    if (glm::dot(result, result) < 0.000001f) {
+        return false;
+    }
+    refractedDirection = glm::normalize(result);
+    return true;
+}
 
 uint32_t RayTracedRenderer::drawRay(glm::vec3 rayOrigin, glm::vec3 rayDirection){
     const std::size_t noTriangle = std::numeric_limits<std::size_t>::max();
+    float tinySpace = 0.001;
+    float glassRefractionIndex = 1.5f;
 
     rayDirection = glm::normalize(rayDirection);
 
@@ -254,6 +273,88 @@ uint32_t RayTracedRenderer::drawRay(glm::vec3 rayOrigin, glm::vec3 rayDirection)
 
     if (closestIntersection.triangleIndex == noTriangle){
         return makeEnvironmentMap(rayDirection);
+    }
+
+    bool glassBox = closestIntersection.intersectedTriangle.colour.name == "Red";
+    uint32_t glassReflectionColour = 0;
+
+    if (glassBox){
+        glm::vec3 glassNormal = glm::normalize(closestIntersection.intersectedTriangle.normal);
+        glm::vec3 reflectedDirection = glm::normalize(glm::reflect(rayDirection,glassNormal));
+        glm::vec3 reflectedOrigin = closestIntersection.intersectionPoint + reflectedDirection * tinySpace;
+
+        float reflectedU;
+        float reflectedV;
+        RayTriangleIntersection reflectedIntersection = getClosestValidIntersection(reflectedOrigin, reflectedDirection, closestIntersection.triangleIndex, reflectedU, reflectedV);
+
+        if (reflectedIntersection.triangleIndex == noTriangle){
+            glassReflectionColour = makeEnvironmentMap(reflectedDirection);
+        } else{
+            glassReflectionColour = getSurfaceColour(reflectedIntersection.intersectedTriangle, reflectedU, reflectedV);
+
+            float reflectedBrightness = calculateLighting(reflectedIntersection.intersectionPoint, reflectedIntersection.intersectedTriangle.normal);
+            reflectedBrightness = glm::clamp(reflectedBrightness, 0.0f, 1.0f);
+
+            int r = ((glassReflectionColour >> 16) & 0xFF) * reflectedBrightness;
+            int g = ((glassReflectionColour >> 8) & 0xFF) * reflectedBrightness;
+            int b = (glassReflectionColour & 0xFF) * reflectedBrightness;
+
+            glassReflectionColour = (static_cast<uint32_t>(r)<<16) + (static_cast<uint32_t>(g)<<8) + static_cast<uint32_t>(b);
+        }
+
+        glm::vec3 internalDirection;
+        //go from air to glass
+        if (!refractRay(rayDirection, closestIntersection.intersectedTriangle.normal, 1.0/glassRefractionIndex, internalDirection)){
+            return makeEnvironmentMap(rayDirection);
+        }
+
+        glm::vec3 internalOrigin = closestIntersection.intersectionPoint + internalDirection *tinySpace;
+        std::size_t previousGlassTriangle = closestIntersection.triangleIndex;
+        bool gotExit = false;
+
+        for (int bounce = 0; bounce<6; bounce++){
+            float glassU = 0.0;
+            float glassV = 0.0;
+
+            RayTriangleIntersection glassIntersection = getClosestValidIntersection(internalOrigin, internalDirection, previousGlassTriangle, glassU, glassV);
+            if (glassIntersection.triangleIndex == noTriangle){
+                return makeEnvironmentMap(internalDirection);
+            }
+
+            if (glassIntersection.intersectedTriangle.colour.name != "Red"){//passedthru opening
+                closestIntersection = glassIntersection;
+                rayDirection = internalDirection;
+                u = glassU;
+                v = glassV;
+                gotExit = true;
+                break;
+            }
+            glm::vec3 externalDirection;
+            //go from glass to air!
+            if (!refractRay(internalDirection, glassIntersection.intersectedTriangle.normal, glassRefractionIndex, externalDirection)){
+                glm::vec3 normal = glm::normalize(glassIntersection.intersectedTriangle.normal); //total internal refleciton
+                if (glm::dot(internalDirection, normal) > 0.0){
+                    normal = -normal;
+                }
+                internalDirection = glm::normalize(glm::reflect(internalDirection, normal));
+                internalOrigin = glassIntersection.intersectionPoint + internalDirection * tinySpace;
+
+                previousGlassTriangle = glassIntersection.triangleIndex;
+                continue;
+            }
+            //after exit glass, find next intersection point
+            glm::vec3 externalOrigin = glassIntersection.intersectionPoint + externalDirection * tinySpace;
+
+            closestIntersection = getClosestValidIntersection(externalOrigin, externalDirection, glassIntersection.triangleIndex, u, v);
+
+            if (closestIntersection.triangleIndex == noTriangle){
+                return makeEnvironmentMap(externalDirection);
+            }
+            rayDirection = externalDirection;
+            gotExit = true;
+            break;
+        }
+        if (!gotExit){ return makeEnvironmentMap(internalDirection); }
     }
 
     const std::size_t& triangleIndex = closestIntersection.triangleIndex;
@@ -323,6 +424,24 @@ uint32_t RayTracedRenderer::drawRay(glm::vec3 rayOrigin, glm::vec3 rayDirection)
     int blue = glm::clamp((baseBlue) * brightness, 0.0f, 250.0f);
 
     uint32_t pixelColour = static_cast<uint32_t>(red << 16) + static_cast<uint32_t>(green << 8) + static_cast<uint32_t>(blue);
+
+    if (glassBox){
+        float reflectionAmount = 0.2;
+
+        int transmittedRed   = (pixelColour >> 16) & 0xFF;
+        int transmittedGreen = (pixelColour >> 8) & 0xFF;
+        int transmittedBlue  = pixelColour & 0xFF;
+
+        int reflectedRed   = (glassReflectionColour >> 16) & 0xFF;
+        int reflectedGreen = (glassReflectionColour >> 8) & 0xFF;
+        int reflectedBlue  = glassReflectionColour & 0xFF;
+
+        int finalRed = static_cast<int>(transmittedRed * (1.0f - reflectionAmount) + reflectedRed * reflectionAmount);
+        int finalGreen = static_cast<int>(transmittedGreen * (1.0f - reflectionAmount) + reflectedGreen * reflectionAmount);
+        int finalBlue = static_cast<int>(transmittedBlue * (1.0f - reflectionAmount) + reflectedBlue * reflectionAmount);
+
+        pixelColour =(static_cast<uint32_t>(finalRed) << 16) + (static_cast<uint32_t>(finalGreen) << 8) + static_cast<uint32_t>(finalBlue);
+    }
 
     return pixelColour;
 }
