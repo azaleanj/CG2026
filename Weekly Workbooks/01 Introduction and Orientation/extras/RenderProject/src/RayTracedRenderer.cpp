@@ -488,32 +488,51 @@ void RayTracedRenderer::draw (DrawingWindow &window){
         circleMaskPoints = makeMaskPoints(circleMask);
 
         //boxIds = long list of the lists of 3 item sets representing all the boxes
-        int sphereIndexOffset = 0;
-        for (std::array<int, 3>& boxIndices: boxIds){
-            for (int index : boxIndices){
-                sphereIndexOffset = std::max(sphereIndexOffset, index + 1);
-            }
-        }
-        for (std::array<int,3>& sphereIndices: sphereIds){
-            for (int& index : sphereIndices){
-                index += sphereIndexOffset;
-            }
-        }
-        glm::vec3 spherePosition(-4, -0.8, 3 );
-        for (ModelTriangle& triangle : sphereTriangles){
-            for (glm::vec3& vertex : triangle.vertices){
-                vertex += spherePosition;
-            }
-        }
-
         triangles = boxTriangles;
-
+        triangleVertexIndices = boxIds;
         sphereFirstTriangle = triangles.size();
 
-        triangles.insert(triangles.end(), sphereTriangles.begin(), sphereTriangles.end());
+        int nextVertexIndex = 0;
+        for (const std::array<int,3>& indices : boxIds) {
+            for (int index : indices) {
+                nextVertexIndex = std::max(nextVertexIndex, index + 1);
+            }
+        }
 
-        triangleVertexIndices = boxIds;
-        triangleVertexIndices.insert(triangleVertexIndices.end(), sphereIds.begin(), sphereIds.end());
+        // one sphere
+        int sphereVertexCount = 0;
+        for (const std::array<int,3>& indices : sphereIds) {
+            for (int index : indices) {
+                sphereVertexCount = std::max(sphereVertexCount, index + 1);
+            }
+        }
+        std::vector<glm::vec3> spherePositions =
+        {{-4.0, -0.8, 3.0},
+        {-0.5, -0.8, 0.4},
+        {-4.0, -1.0, 4.0},
+        };
+
+        for (const glm::vec3& position : spherePositions) {
+            std::vector<ModelTriangle> placedTriangles = sphereTriangles;
+
+            for (ModelTriangle& triangle : placedTriangles) {
+                for (glm::vec3& vertex : triangle.vertices) {
+                    vertex += position;
+                }
+            }
+
+            std::vector<std::array<int, 3>> placedIds = sphereIds;
+            for (std::array<int, 3>& indices : placedIds) {
+                for (int& index : indices) {
+                    index += nextVertexIndex;
+                }
+            }
+
+            triangles.insert(triangles.end(), placedTriangles.begin(), placedTriangles.end());
+            triangleVertexIndices.insert(triangleVertexIndices.end(), placedIds.begin(), placedIds.end());
+
+            nextVertexIndex += sphereVertexCount;
+        }
 
         int bunnyIndexOffset = 0;
         for (std::array<int, 3>& indices: triangleVertexIndices){
@@ -633,3 +652,10 @@ void RayTracedRenderer::draw (DrawingWindow &window){
 
 //bokeh: higher aperture, higher blurring effect. lower it is, lower blurring effect until none at all, which is
 //depth of field doesnt matter, will remain focused
+
+// glm::vec3 spherePosition(-4, -0.8, 3 );
+// for (ModelTriangle& triangle : sphereTriangles){
+//     for (glm::vec3& vertex : triangle.vertices){
+//         vertex += spherePosition;
+//     }
+// }
