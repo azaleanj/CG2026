@@ -46,7 +46,7 @@ float smooth01(float u) {
 	return u * u * (3.0f - 2.0f * u);
 }
 
-constexpr float identDuration = 23.0f;
+constexpr float identDuration = 25.0f;
 
 void updateIdentCamera(float time) {
     const float t = std::fmod(time, identDuration);
@@ -61,8 +61,8 @@ void updateIdentCamera(float time) {
 
     // Set the effects before draw() so they match the shot being rendered.
     raytraced.setShadingMode(t < 3.0f || t >= 22.5f ? 4 : 5);
-    raytraced.softShadows = t < 12.0f || t >= 22.5f;
-    raytraced.depthOfField = t >= 15.0f && t < 20.0f;
+	raytraced.softShadows = (t >= 23.0f);
+	raytraced.depthOfField = t >= 15.0f && t < 20.0f;
 
     if (t < 3.0f) {
         cameraPosition = glm::mix(boxWide, boxClose, smooth01(t / 3.0f));
