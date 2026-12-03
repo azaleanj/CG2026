@@ -167,6 +167,7 @@ void handleEvent(SDL_Event event, DrawingWindow &window) {
 			} else{
 				lookAt(glm::vec3(0.0));
 			}
+			std::cout << "next scene"<<std::endl;
 		};
 	}
 }

@@ -508,8 +508,9 @@ void RayTracedRenderer::draw (DrawingWindow &window){
         }
         std::vector<glm::vec3> spherePositions =
         {{-4.0, -0.8, 3.0},
-        {-0.5, -0.8, 0.4},
-        {-4.0, -1.0, 4.0},
+            {-0.5, -0.8, 0.4},
+            {-4.0, -1.0, 4.0},
+                {-4.0, -0.5, 2.0},
         };
 
         for (const glm::vec3& position : spherePositions) {
