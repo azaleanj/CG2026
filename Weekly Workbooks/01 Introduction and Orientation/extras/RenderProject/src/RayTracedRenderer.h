@@ -11,7 +11,7 @@ class RayTracedRenderer: public Renderer
 {
 public:
     void draw (DrawingWindow &window) override;
-    RayTriangleIntersection getClosestValidIntersection (glm::vec3 camPosition, glm::vec3 rayDirection, std::size_t ignoreTriangles, float& uOut, float& vOut);
+    RayTriangleIntersection getClosestValidIntersection (glm::vec3 camPosition, glm::vec3 rayDirection, std::size_t ignoreTriangles, float& uOut, float& vOut, bool glassOnly = false);
     std::vector<ModelTriangle> triangles;
     std::vector<Colour> boxPalette;
     std::vector<Colour> spherePalette;

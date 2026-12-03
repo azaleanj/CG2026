@@ -24,6 +24,7 @@ WireframeRenderer wireframe = WireframeRenderer();
 Renderer* currentRenderer = &raytraced;
 bool savingFrames = false;
 int frameCounter = 0;
+bool lookAtSphere = false;
 
 glm::vec3 cameraPosition{0.0,0.0,4.0};
 glm::mat3 cameraOrientation{1, 0, 0, 0, 1, 0, 0, 0, 1};
@@ -154,8 +155,16 @@ void handleEvent(SDL_Event event, DrawingWindow &window) {
 
 		else if (event.key.keysym.sym == SDLK_h) {raytraced.softShadows = !raytraced.softShadows;}
 		else if (event.key.keysym.sym == SDLK_b) {raytraced.depthOfField = !raytraced.depthOfField;}
-		else if (event.key.keysym.sym == SDLK_n) {raytraced.apertureMask = (raytraced.apertureMask +1)% 2;};
+		else if (event.key.keysym.sym == SDLK_n) {raytraced.apertureMask = (raytraced.apertureMask +1)% 2;}
 
+		else if (event.key.keysym.sym == SDLK_t) {
+			lookAtSphere = !lookAtSphere;
+			if (lookAtSphere){
+				lookAt(glm::vec3(-4.0, -0.8, 3.0));
+			} else{
+				lookAt(glm::vec3(0.0));
+			}
+		};
 	}
 }
 

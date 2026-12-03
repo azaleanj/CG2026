@@ -4,7 +4,7 @@
 #include "RayTriangleIntersection.h"
 #include "FileLoader.h"
 
-RayTriangleIntersection RayTracedRenderer::getClosestValidIntersection(glm::vec3 cameraPosition, glm::vec3 rayDirection, std::size_t ignoreTriangle, float& uOut, float& vOut){
+RayTriangleIntersection RayTracedRenderer::getClosestValidIntersection(glm::vec3 cameraPosition, glm::vec3 rayDirection, std::size_t ignoreTriangle, float& uOut, float& vOut, bool glassOnly){
     const std::size_t noTriangle = std::numeric_limits<std::size_t>::max();
 
     rayDirection = glm::normalize(rayDirection);
@@ -22,6 +22,9 @@ RayTriangleIntersection RayTracedRenderer::getClosestValidIntersection(glm::vec3
         }
 
         const ModelTriangle& triangle = triangles[i];
+
+        if (glassOnly && triangle.colour.name != "Red"){continue;}
+
         glm::vec3 e0 = triangle.vertices[1] - triangle.vertices[0];
         glm::vec3 e1 = triangle.vertices[2] - triangle.vertices[0];
         glm::vec3 SPVector = cameraPosition - triangle.vertices[0];
@@ -273,7 +276,7 @@ bool refractRay(glm::vec3 incident, glm::vec3 normal, float glassRefractionIndex
 uint32_t RayTracedRenderer::drawRay(glm::vec3 rayOrigin, glm::vec3 rayDirection){
     const std::size_t noTriangle = std::numeric_limits<std::size_t>::max();
     float tinySpace = 0.001;
-    float glassRefractionIndex = 1.5;
+    float glassRefractionIndex = 2.0;
 
     rayDirection = glm::normalize(rayDirection);
 
@@ -325,16 +328,20 @@ uint32_t RayTracedRenderer::drawRay(glm::vec3 rayOrigin, glm::vec3 rayDirection)
             float glassU = 0.0;
             float glassV = 0.0;
 
-            RayTriangleIntersection glassIntersection = getClosestValidIntersection(internalOrigin, internalDirection, previousGlassTriangle, glassU, glassV);
-            if (glassIntersection.triangleIndex == noTriangle){
-                return makeEnvironmentMap(internalDirection);
-            }
+            RayTriangleIntersection glassIntersection = getClosestValidIntersection(internalOrigin, internalDirection, previousGlassTriangle, glassU, glassV, true);
+            if (glassIntersection.triangleIndex == noTriangle) {
+                float openU = 0.0f;
+                float openV = 0.0f;
 
-            if (glassIntersection.intersectedTriangle.colour.name != "Red"){//passedthru opening
-                closestIntersection = glassIntersection;
+                RayTriangleIntersection openingHit = getClosestValidIntersection(internalOrigin, internalDirection, previousGlassTriangle,openU, openV);
+                if (openingHit.triangleIndex == noTriangle) {
+                    return makeEnvironmentMap(internalDirection);
+                }
+
+                closestIntersection = openingHit;
                 rayDirection = internalDirection;
-                u = glassU;
-                v = glassV;
+                u = openU;
+                v = openV;
                 gotExit = true;
                 break;
             }
@@ -558,7 +565,7 @@ void RayTracedRenderer::draw (DrawingWindow &window){
                 glm::vec3 focusPoint = cameraPosition + (rayDirection * rayDistanceToFocusPlane);
 
                 const std::vector<glm::vec2>& maskPoints = apertureMask == 0? circleMaskPoints : starMaskPoints;
-                int focusRays = 3;
+                int focusRays = 8;
                 float apertureRadius = 0.05;
                 glm::vec3 colourPool (0);
 
