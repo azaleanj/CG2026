@@ -1,0 +1,1829 @@
+
+---
+events:
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeDetermineSystem.cmake:12 (find_program)"
+      - "CMakeLists.txt:15 (project)"
+    mode: "program"
+    variable: "CMAKE_UNAME"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "uname"
+    candidate_directories:
+      - "/home/my24052/bin/"
+      - "/usr/local/cuda-13.0/bin/"
+      - "/usr/share/Modules/bin/"
+      - "/usr/local/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/bin/"
+      - "/usr/sbin/"
+      - "/opt/puppetlabs/bin/"
+      - "/var/lib/snapd/snap/bin/"
+      - "/opt/software/bin/"
+      - "/opt/clion/2026.1.5.2/bin/ninja/linux/x64/"
+      - "/bin/"
+    searched_directories:
+      - "/home/my24052/bin/uname"
+      - "/usr/local/cuda-13.0/bin/uname"
+      - "/usr/share/Modules/bin/uname"
+      - "/usr/local/bin/uname"
+      - "/usr/local/sbin/uname"
+    found: "/usr/bin/uname"
+    search_context:
+      ENV{PATH}:
+        - "/home/my24052/bin"
+        - "/usr/local/cuda-13.0/bin"
+        - "/home/my24052/bin"
+        - "/usr/share/Modules/bin"
+        - "/usr/local/cuda-13.0/bin"
+        - "/usr/local/bin"
+        - "/usr/local/sbin"
+        - "/usr/bin"
+        - "/usr/sbin"
+        - "/opt/puppetlabs/bin"
+        - "/var/lib/snapd/snap/bin"
+        - "/opt/software/bin"
+        - "/opt/clion/2026.1.5.2/bin/ninja/linux/x64"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeDetermineSystem.cmake:212 (message)"
+      - "CMakeLists.txt:15 (project)"
+    message: |
+      The system is: Linux - 4.18.0-553.184.1.el8_10.x86_64 - x86_64
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeUnixFindMake.cmake:5 (find_program)"
+      - "CMakeLists.txt:15 (project)"
+    mode: "program"
+    variable: "CMAKE_MAKE_PROGRAM"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "gmake"
+      - "make"
+      - "smake"
+    candidate_directories:
+      - "/home/my24052/bin/"
+      - "/usr/local/cuda-13.0/bin/"
+      - "/usr/share/Modules/bin/"
+      - "/usr/local/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/bin/"
+      - "/usr/sbin/"
+      - "/opt/puppetlabs/bin/"
+      - "/var/lib/snapd/snap/bin/"
+      - "/opt/software/bin/"
+      - "/opt/clion/2026.1.5.2/bin/ninja/linux/x64/"
+    searched_directories:
+      - "/home/my24052/bin/gmake"
+      - "/usr/local/cuda-13.0/bin/gmake"
+      - "/usr/share/Modules/bin/gmake"
+      - "/usr/local/bin/gmake"
+      - "/usr/local/sbin/gmake"
+    found: "/usr/bin/gmake"
+    search_context:
+      ENV{PATH}:
+        - "/home/my24052/bin"
+        - "/usr/local/cuda-13.0/bin"
+        - "/home/my24052/bin"
+        - "/usr/share/Modules/bin"
+        - "/usr/local/cuda-13.0/bin"
+        - "/usr/local/bin"
+        - "/usr/local/sbin"
+        - "/usr/bin"
+        - "/usr/sbin"
+        - "/opt/puppetlabs/bin"
+        - "/var/lib/snapd/snap/bin"
+        - "/opt/software/bin"
+        - "/opt/clion/2026.1.5.2/bin/ninja/linux/x64"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeDetermineCompiler.cmake:73 (find_program)"
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeDetermineCCompiler.cmake:64 (_cmake_find_compiler)"
+      - "CMakeLists.txt:15 (project)"
+    mode: "program"
+    variable: "CMAKE_C_COMPILER"
+    description: "C compiler"
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "cc"
+      - "gcc"
+      - "cl"
+      - "bcc"
+      - "xlc"
+      - "icx"
+      - "clang"
+    candidate_directories:
+      - "/home/my24052/bin/"
+      - "/usr/local/cuda-13.0/bin/"
+      - "/usr/share/Modules/bin/"
+      - "/usr/local/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/bin/"
+      - "/usr/sbin/"
+      - "/opt/puppetlabs/bin/"
+      - "/var/lib/snapd/snap/bin/"
+      - "/opt/software/bin/"
+      - "/opt/clion/2026.1.5.2/bin/ninja/linux/x64/"
+    searched_directories:
+      - "/home/my24052/bin/cc"
+      - "/usr/local/cuda-13.0/bin/cc"
+      - "/usr/share/Modules/bin/cc"
+      - "/usr/local/bin/cc"
+      - "/usr/local/sbin/cc"
+    found: "/usr/bin/cc"
+    search_context:
+      ENV{PATH}:
+        - "/home/my24052/bin"
+        - "/usr/local/cuda-13.0/bin"
+        - "/home/my24052/bin"
+        - "/usr/share/Modules/bin"
+        - "/usr/local/cuda-13.0/bin"
+        - "/usr/local/bin"
+        - "/usr/local/sbin"
+        - "/usr/bin"
+        - "/usr/sbin"
+        - "/opt/puppetlabs/bin"
+        - "/var/lib/snapd/snap/bin"
+        - "/opt/software/bin"
+        - "/opt/clion/2026.1.5.2/bin/ninja/linux/x64"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeDetermineCompilerId.cmake:462 (find_file)"
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeDetermineCompilerId.cmake:500 (CMAKE_DETERMINE_COMPILER_ID_WRITE)"
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeDetermineCompilerId.cmake:8 (CMAKE_DETERMINE_COMPILER_ID_BUILD)"
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeDetermineCCompiler.cmake:122 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:15 (project)"
+    mode: "file"
+    variable: "src_in"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "CMakeCCompilerId.c.in"
+    candidate_directories:
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/"
+    found: "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeCCompilerId.c.in"
+    search_context:
+      ENV{PATH}:
+        - "/home/my24052/bin"
+        - "/usr/local/cuda-13.0/bin"
+        - "/home/my24052/bin"
+        - "/usr/share/Modules/bin"
+        - "/usr/local/cuda-13.0/bin"
+        - "/usr/local/bin"
+        - "/usr/local/sbin"
+        - "/usr/bin"
+        - "/usr/sbin"
+        - "/opt/puppetlabs/bin"
+        - "/var/lib/snapd/snap/bin"
+        - "/opt/software/bin"
+        - "/opt/clion/2026.1.5.2/bin/ninja/linux/x64"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeDetermineCCompiler.cmake:122 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:15 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" succeeded.
+      Compiler: /usr/bin/cc 
+      Build flags: 
+      Id flags:  
+      
+      The output was:
+      0
+      
+      
+      Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "a.out"
+      
+      The C compiler identification is GNU, found in:
+        /home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/cmake-build-release/CMakeFiles/4.2.2/CompilerIdC/a.out
+      
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:15 (project)"
+    mode: "program"
+    variable: "CMAKE_AR"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "ar"
+    candidate_directories:
+      - "/usr/bin/"
+      - "/home/my24052/bin/"
+      - "/usr/local/cuda-13.0/bin/"
+      - "/usr/share/Modules/bin/"
+      - "/usr/local/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/sbin/"
+      - "/opt/puppetlabs/bin/"
+      - "/var/lib/snapd/snap/bin/"
+      - "/opt/software/bin/"
+      - "/opt/clion/2026.1.5.2/bin/ninja/linux/x64/"
+    found: "/usr/bin/ar"
+    search_context:
+      ENV{PATH}:
+        - "/home/my24052/bin"
+        - "/usr/local/cuda-13.0/bin"
+        - "/home/my24052/bin"
+        - "/usr/share/Modules/bin"
+        - "/usr/local/cuda-13.0/bin"
+        - "/usr/local/bin"
+        - "/usr/local/sbin"
+        - "/usr/bin"
+        - "/usr/sbin"
+        - "/opt/puppetlabs/bin"
+        - "/var/lib/snapd/snap/bin"
+        - "/opt/software/bin"
+        - "/opt/clion/2026.1.5.2/bin/ninja/linux/x64"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:15 (project)"
+    mode: "program"
+    variable: "CMAKE_RANLIB"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "ranlib"
+    candidate_directories:
+      - "/usr/bin/"
+      - "/home/my24052/bin/"
+      - "/usr/local/cuda-13.0/bin/"
+      - "/usr/share/Modules/bin/"
+      - "/usr/local/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/sbin/"
+      - "/opt/puppetlabs/bin/"
+      - "/var/lib/snapd/snap/bin/"
+      - "/opt/software/bin/"
+      - "/opt/clion/2026.1.5.2/bin/ninja/linux/x64/"
+    found: "/usr/bin/ranlib"
+    search_context:
+      ENV{PATH}:
+        - "/home/my24052/bin"
+        - "/usr/local/cuda-13.0/bin"
+        - "/home/my24052/bin"
+        - "/usr/share/Modules/bin"
+        - "/usr/local/cuda-13.0/bin"
+        - "/usr/local/bin"
+        - "/usr/local/sbin"
+        - "/usr/bin"
+        - "/usr/sbin"
+        - "/opt/puppetlabs/bin"
+        - "/var/lib/snapd/snap/bin"
+        - "/opt/software/bin"
+        - "/opt/clion/2026.1.5.2/bin/ninja/linux/x64"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:15 (project)"
+    mode: "program"
+    variable: "CMAKE_STRIP"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "strip"
+    candidate_directories:
+      - "/usr/bin/"
+      - "/home/my24052/bin/"
+      - "/usr/local/cuda-13.0/bin/"
+      - "/usr/share/Modules/bin/"
+      - "/usr/local/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/sbin/"
+      - "/opt/puppetlabs/bin/"
+      - "/var/lib/snapd/snap/bin/"
+      - "/opt/software/bin/"
+      - "/opt/clion/2026.1.5.2/bin/ninja/linux/x64/"
+    found: "/usr/bin/strip"
+    search_context:
+      ENV{PATH}:
+        - "/home/my24052/bin"
+        - "/usr/local/cuda-13.0/bin"
+        - "/home/my24052/bin"
+        - "/usr/share/Modules/bin"
+        - "/usr/local/cuda-13.0/bin"
+        - "/usr/local/bin"
+        - "/usr/local/sbin"
+        - "/usr/bin"
+        - "/usr/sbin"
+        - "/opt/puppetlabs/bin"
+        - "/var/lib/snapd/snap/bin"
+        - "/opt/software/bin"
+        - "/opt/clion/2026.1.5.2/bin/ninja/linux/x64"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:15 (project)"
+    mode: "program"
+    variable: "CMAKE_LINKER"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "ld"
+    candidate_directories:
+      - "/usr/bin/"
+      - "/home/my24052/bin/"
+      - "/usr/local/cuda-13.0/bin/"
+      - "/usr/share/Modules/bin/"
+      - "/usr/local/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/sbin/"
+      - "/opt/puppetlabs/bin/"
+      - "/var/lib/snapd/snap/bin/"
+      - "/opt/software/bin/"
+      - "/opt/clion/2026.1.5.2/bin/ninja/linux/x64/"
+    found: "/usr/bin/ld"
+    search_context:
+      ENV{PATH}:
+        - "/home/my24052/bin"
+        - "/usr/local/cuda-13.0/bin"
+        - "/home/my24052/bin"
+        - "/usr/share/Modules/bin"
+        - "/usr/local/cuda-13.0/bin"
+        - "/usr/local/bin"
+        - "/usr/local/sbin"
+        - "/usr/bin"
+        - "/usr/sbin"
+        - "/opt/puppetlabs/bin"
+        - "/var/lib/snapd/snap/bin"
+        - "/opt/software/bin"
+        - "/opt/clion/2026.1.5.2/bin/ninja/linux/x64"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:15 (project)"
+    mode: "program"
+    variable: "CMAKE_NM"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "nm"
+    candidate_directories:
+      - "/usr/bin/"
+      - "/home/my24052/bin/"
+      - "/usr/local/cuda-13.0/bin/"
+      - "/usr/share/Modules/bin/"
+      - "/usr/local/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/sbin/"
+      - "/opt/puppetlabs/bin/"
+      - "/var/lib/snapd/snap/bin/"
+      - "/opt/software/bin/"
+      - "/opt/clion/2026.1.5.2/bin/ninja/linux/x64/"
+    found: "/usr/bin/nm"
+    search_context:
+      ENV{PATH}:
+        - "/home/my24052/bin"
+        - "/usr/local/cuda-13.0/bin"
+        - "/home/my24052/bin"
+        - "/usr/share/Modules/bin"
+        - "/usr/local/cuda-13.0/bin"
+        - "/usr/local/bin"
+        - "/usr/local/sbin"
+        - "/usr/bin"
+        - "/usr/sbin"
+        - "/opt/puppetlabs/bin"
+        - "/var/lib/snapd/snap/bin"
+        - "/opt/software/bin"
+        - "/opt/clion/2026.1.5.2/bin/ninja/linux/x64"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:15 (project)"
+    mode: "program"
+    variable: "CMAKE_OBJDUMP"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "objdump"
+    candidate_directories:
+      - "/usr/bin/"
+      - "/home/my24052/bin/"
+      - "/usr/local/cuda-13.0/bin/"
+      - "/usr/share/Modules/bin/"
+      - "/usr/local/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/sbin/"
+      - "/opt/puppetlabs/bin/"
+      - "/var/lib/snapd/snap/bin/"
+      - "/opt/software/bin/"
+      - "/opt/clion/2026.1.5.2/bin/ninja/linux/x64/"
+    found: "/usr/bin/objdump"
+    search_context:
+      ENV{PATH}:
+        - "/home/my24052/bin"
+        - "/usr/local/cuda-13.0/bin"
+        - "/home/my24052/bin"
+        - "/usr/share/Modules/bin"
+        - "/usr/local/cuda-13.0/bin"
+        - "/usr/local/bin"
+        - "/usr/local/sbin"
+        - "/usr/bin"
+        - "/usr/sbin"
+        - "/opt/puppetlabs/bin"
+        - "/var/lib/snapd/snap/bin"
+        - "/opt/software/bin"
+        - "/opt/clion/2026.1.5.2/bin/ninja/linux/x64"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:15 (project)"
+    mode: "program"
+    variable: "CMAKE_OBJCOPY"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "objcopy"
+    candidate_directories:
+      - "/usr/bin/"
+      - "/home/my24052/bin/"
+      - "/usr/local/cuda-13.0/bin/"
+      - "/usr/share/Modules/bin/"
+      - "/usr/local/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/sbin/"
+      - "/opt/puppetlabs/bin/"
+      - "/var/lib/snapd/snap/bin/"
+      - "/opt/software/bin/"
+      - "/opt/clion/2026.1.5.2/bin/ninja/linux/x64/"
+    found: "/usr/bin/objcopy"
+    search_context:
+      ENV{PATH}:
+        - "/home/my24052/bin"
+        - "/usr/local/cuda-13.0/bin"
+        - "/home/my24052/bin"
+        - "/usr/share/Modules/bin"
+        - "/usr/local/cuda-13.0/bin"
+        - "/usr/local/bin"
+        - "/usr/local/sbin"
+        - "/usr/bin"
+        - "/usr/sbin"
+        - "/opt/puppetlabs/bin"
+        - "/var/lib/snapd/snap/bin"
+        - "/opt/software/bin"
+        - "/opt/clion/2026.1.5.2/bin/ninja/linux/x64"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:15 (project)"
+    mode: "program"
+    variable: "CMAKE_READELF"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "readelf"
+    candidate_directories:
+      - "/usr/bin/"
+      - "/home/my24052/bin/"
+      - "/usr/local/cuda-13.0/bin/"
+      - "/usr/share/Modules/bin/"
+      - "/usr/local/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/sbin/"
+      - "/opt/puppetlabs/bin/"
+      - "/var/lib/snapd/snap/bin/"
+      - "/opt/software/bin/"
+      - "/opt/clion/2026.1.5.2/bin/ninja/linux/x64/"
+    found: "/usr/bin/readelf"
+    search_context:
+      ENV{PATH}:
+        - "/home/my24052/bin"
+        - "/usr/local/cuda-13.0/bin"
+        - "/home/my24052/bin"
+        - "/usr/share/Modules/bin"
+        - "/usr/local/cuda-13.0/bin"
+        - "/usr/local/bin"
+        - "/usr/local/sbin"
+        - "/usr/bin"
+        - "/usr/sbin"
+        - "/opt/puppetlabs/bin"
+        - "/var/lib/snapd/snap/bin"
+        - "/opt/software/bin"
+        - "/opt/clion/2026.1.5.2/bin/ninja/linux/x64"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:15 (project)"
+    mode: "program"
+    variable: "CMAKE_DLLTOOL"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "dlltool"
+    candidate_directories:
+      - "/usr/bin/"
+      - "/home/my24052/bin/"
+      - "/usr/local/cuda-13.0/bin/"
+      - "/usr/share/Modules/bin/"
+      - "/usr/local/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/sbin/"
+      - "/opt/puppetlabs/bin/"
+      - "/var/lib/snapd/snap/bin/"
+      - "/opt/software/bin/"
+      - "/opt/clion/2026.1.5.2/bin/ninja/linux/x64/"
+    searched_directories:
+      - "/usr/bin/dlltool"
+      - "/home/my24052/bin/dlltool"
+      - "/usr/local/cuda-13.0/bin/dlltool"
+      - "/usr/share/Modules/bin/dlltool"
+      - "/usr/local/bin/dlltool"
+      - "/usr/local/sbin/dlltool"
+      - "/usr/sbin/dlltool"
+      - "/opt/puppetlabs/bin/dlltool"
+      - "/var/lib/snapd/snap/bin/dlltool"
+      - "/opt/software/bin/dlltool"
+      - "/opt/clion/2026.1.5.2/bin/ninja/linux/x64/dlltool"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "/home/my24052/bin"
+        - "/usr/local/cuda-13.0/bin"
+        - "/home/my24052/bin"
+        - "/usr/share/Modules/bin"
+        - "/usr/local/cuda-13.0/bin"
+        - "/usr/local/bin"
+        - "/usr/local/sbin"
+        - "/usr/bin"
+        - "/usr/sbin"
+        - "/opt/puppetlabs/bin"
+        - "/var/lib/snapd/snap/bin"
+        - "/opt/software/bin"
+        - "/opt/clion/2026.1.5.2/bin/ninja/linux/x64"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:15 (project)"
+    mode: "program"
+    variable: "CMAKE_ADDR2LINE"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "addr2line"
+    candidate_directories:
+      - "/usr/bin/"
+      - "/home/my24052/bin/"
+      - "/usr/local/cuda-13.0/bin/"
+      - "/usr/share/Modules/bin/"
+      - "/usr/local/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/sbin/"
+      - "/opt/puppetlabs/bin/"
+      - "/var/lib/snapd/snap/bin/"
+      - "/opt/software/bin/"
+      - "/opt/clion/2026.1.5.2/bin/ninja/linux/x64/"
+    found: "/usr/bin/addr2line"
+    search_context:
+      ENV{PATH}:
+        - "/home/my24052/bin"
+        - "/usr/local/cuda-13.0/bin"
+        - "/home/my24052/bin"
+        - "/usr/share/Modules/bin"
+        - "/usr/local/cuda-13.0/bin"
+        - "/usr/local/bin"
+        - "/usr/local/sbin"
+        - "/usr/bin"
+        - "/usr/sbin"
+        - "/opt/puppetlabs/bin"
+        - "/var/lib/snapd/snap/bin"
+        - "/opt/software/bin"
+        - "/opt/clion/2026.1.5.2/bin/ninja/linux/x64"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:15 (project)"
+    mode: "program"
+    variable: "CMAKE_TAPI"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "tapi"
+    candidate_directories:
+      - "/usr/bin/"
+      - "/home/my24052/bin/"
+      - "/usr/local/cuda-13.0/bin/"
+      - "/usr/share/Modules/bin/"
+      - "/usr/local/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/sbin/"
+      - "/opt/puppetlabs/bin/"
+      - "/var/lib/snapd/snap/bin/"
+      - "/opt/software/bin/"
+      - "/opt/clion/2026.1.5.2/bin/ninja/linux/x64/"
+    searched_directories:
+      - "/usr/bin/tapi"
+      - "/home/my24052/bin/tapi"
+      - "/usr/local/cuda-13.0/bin/tapi"
+      - "/usr/share/Modules/bin/tapi"
+      - "/usr/local/bin/tapi"
+      - "/usr/local/sbin/tapi"
+      - "/usr/sbin/tapi"
+      - "/opt/puppetlabs/bin/tapi"
+      - "/var/lib/snapd/snap/bin/tapi"
+      - "/opt/software/bin/tapi"
+      - "/opt/clion/2026.1.5.2/bin/ninja/linux/x64/tapi"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "/home/my24052/bin"
+        - "/usr/local/cuda-13.0/bin"
+        - "/home/my24052/bin"
+        - "/usr/share/Modules/bin"
+        - "/usr/local/cuda-13.0/bin"
+        - "/usr/local/bin"
+        - "/usr/local/sbin"
+        - "/usr/bin"
+        - "/usr/sbin"
+        - "/opt/puppetlabs/bin"
+        - "/var/lib/snapd/snap/bin"
+        - "/opt/software/bin"
+        - "/opt/clion/2026.1.5.2/bin/ninja/linux/x64"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/Compiler/GNU-FindBinUtils.cmake:18 (find_program)"
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeDetermineCCompiler.cmake:201 (include)"
+      - "CMakeLists.txt:15 (project)"
+    mode: "program"
+    variable: "CMAKE_C_COMPILER_AR"
+    description: "A wrapper around 'ar' adding the appropriate '--plugin' option for the GCC compiler"
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "gcc-ar-8.5"
+      - "gcc-ar-8"
+      - "gcc-ar8"
+      - "gcc-ar"
+    candidate_directories:
+      - "/usr/bin/"
+      - "/home/my24052/bin/"
+      - "/usr/local/cuda-13.0/bin/"
+      - "/usr/share/Modules/bin/"
+      - "/usr/local/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/sbin/"
+      - "/opt/puppetlabs/bin/"
+      - "/var/lib/snapd/snap/bin/"
+      - "/opt/software/bin/"
+      - "/opt/clion/2026.1.5.2/bin/ninja/linux/x64/"
+    searched_directories:
+      - "/usr/bin/gcc-ar-8.5"
+      - "/home/my24052/bin/gcc-ar-8.5"
+      - "/usr/local/cuda-13.0/bin/gcc-ar-8.5"
+      - "/usr/share/Modules/bin/gcc-ar-8.5"
+      - "/usr/local/bin/gcc-ar-8.5"
+      - "/usr/local/sbin/gcc-ar-8.5"
+      - "/usr/sbin/gcc-ar-8.5"
+      - "/opt/puppetlabs/bin/gcc-ar-8.5"
+      - "/var/lib/snapd/snap/bin/gcc-ar-8.5"
+      - "/opt/software/bin/gcc-ar-8.5"
+      - "/opt/clion/2026.1.5.2/bin/ninja/linux/x64/gcc-ar-8.5"
+      - "/usr/bin/gcc-ar-8"
+      - "/home/my24052/bin/gcc-ar-8"
+      - "/usr/local/cuda-13.0/bin/gcc-ar-8"
+      - "/usr/share/Modules/bin/gcc-ar-8"
+      - "/usr/local/bin/gcc-ar-8"
+      - "/usr/local/sbin/gcc-ar-8"
+      - "/usr/sbin/gcc-ar-8"
+      - "/opt/puppetlabs/bin/gcc-ar-8"
+      - "/var/lib/snapd/snap/bin/gcc-ar-8"
+      - "/opt/software/bin/gcc-ar-8"
+      - "/opt/clion/2026.1.5.2/bin/ninja/linux/x64/gcc-ar-8"
+      - "/usr/bin/gcc-ar8"
+      - "/home/my24052/bin/gcc-ar8"
+      - "/usr/local/cuda-13.0/bin/gcc-ar8"
+      - "/usr/share/Modules/bin/gcc-ar8"
+      - "/usr/local/bin/gcc-ar8"
+      - "/usr/local/sbin/gcc-ar8"
+      - "/usr/sbin/gcc-ar8"
+      - "/opt/puppetlabs/bin/gcc-ar8"
+      - "/var/lib/snapd/snap/bin/gcc-ar8"
+      - "/opt/software/bin/gcc-ar8"
+      - "/opt/clion/2026.1.5.2/bin/ninja/linux/x64/gcc-ar8"
+    found: "/usr/bin/gcc-ar"
+    search_context:
+      ENV{PATH}:
+        - "/home/my24052/bin"
+        - "/usr/local/cuda-13.0/bin"
+        - "/home/my24052/bin"
+        - "/usr/share/Modules/bin"
+        - "/usr/local/cuda-13.0/bin"
+        - "/usr/local/bin"
+        - "/usr/local/sbin"
+        - "/usr/bin"
+        - "/usr/sbin"
+        - "/opt/puppetlabs/bin"
+        - "/var/lib/snapd/snap/bin"
+        - "/opt/software/bin"
+        - "/opt/clion/2026.1.5.2/bin/ninja/linux/x64"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/Compiler/GNU-FindBinUtils.cmake:30 (find_program)"
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeDetermineCCompiler.cmake:201 (include)"
+      - "CMakeLists.txt:15 (project)"
+    mode: "program"
+    variable: "CMAKE_C_COMPILER_RANLIB"
+    description: "A wrapper around 'ranlib' adding the appropriate '--plugin' option for the GCC compiler"
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "gcc-ranlib-8.5"
+      - "gcc-ranlib-8"
+      - "gcc-ranlib8"
+      - "gcc-ranlib"
+    candidate_directories:
+      - "/usr/bin/"
+      - "/home/my24052/bin/"
+      - "/usr/local/cuda-13.0/bin/"
+      - "/usr/share/Modules/bin/"
+      - "/usr/local/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/sbin/"
+      - "/opt/puppetlabs/bin/"
+      - "/var/lib/snapd/snap/bin/"
+      - "/opt/software/bin/"
+      - "/opt/clion/2026.1.5.2/bin/ninja/linux/x64/"
+    searched_directories:
+      - "/usr/bin/gcc-ranlib-8.5"
+      - "/home/my24052/bin/gcc-ranlib-8.5"
+      - "/usr/local/cuda-13.0/bin/gcc-ranlib-8.5"
+      - "/usr/share/Modules/bin/gcc-ranlib-8.5"
+      - "/usr/local/bin/gcc-ranlib-8.5"
+      - "/usr/local/sbin/gcc-ranlib-8.5"
+      - "/usr/sbin/gcc-ranlib-8.5"
+      - "/opt/puppetlabs/bin/gcc-ranlib-8.5"
+      - "/var/lib/snapd/snap/bin/gcc-ranlib-8.5"
+      - "/opt/software/bin/gcc-ranlib-8.5"
+      - "/opt/clion/2026.1.5.2/bin/ninja/linux/x64/gcc-ranlib-8.5"
+      - "/usr/bin/gcc-ranlib-8"
+      - "/home/my24052/bin/gcc-ranlib-8"
+      - "/usr/local/cuda-13.0/bin/gcc-ranlib-8"
+      - "/usr/share/Modules/bin/gcc-ranlib-8"
+      - "/usr/local/bin/gcc-ranlib-8"
+      - "/usr/local/sbin/gcc-ranlib-8"
+      - "/usr/sbin/gcc-ranlib-8"
+      - "/opt/puppetlabs/bin/gcc-ranlib-8"
+      - "/var/lib/snapd/snap/bin/gcc-ranlib-8"
+      - "/opt/software/bin/gcc-ranlib-8"
+      - "/opt/clion/2026.1.5.2/bin/ninja/linux/x64/gcc-ranlib-8"
+      - "/usr/bin/gcc-ranlib8"
+      - "/home/my24052/bin/gcc-ranlib8"
+      - "/usr/local/cuda-13.0/bin/gcc-ranlib8"
+      - "/usr/share/Modules/bin/gcc-ranlib8"
+      - "/usr/local/bin/gcc-ranlib8"
+      - "/usr/local/sbin/gcc-ranlib8"
+      - "/usr/sbin/gcc-ranlib8"
+      - "/opt/puppetlabs/bin/gcc-ranlib8"
+      - "/var/lib/snapd/snap/bin/gcc-ranlib8"
+      - "/opt/software/bin/gcc-ranlib8"
+      - "/opt/clion/2026.1.5.2/bin/ninja/linux/x64/gcc-ranlib8"
+    found: "/usr/bin/gcc-ranlib"
+    search_context:
+      ENV{PATH}:
+        - "/home/my24052/bin"
+        - "/usr/local/cuda-13.0/bin"
+        - "/home/my24052/bin"
+        - "/usr/share/Modules/bin"
+        - "/usr/local/cuda-13.0/bin"
+        - "/usr/local/bin"
+        - "/usr/local/sbin"
+        - "/usr/bin"
+        - "/usr/sbin"
+        - "/opt/puppetlabs/bin"
+        - "/var/lib/snapd/snap/bin"
+        - "/opt/software/bin"
+        - "/opt/clion/2026.1.5.2/bin/ninja/linux/x64"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeDetermineCompiler.cmake:54 (find_program)"
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeDetermineCXXCompiler.cmake:69 (_cmake_find_compiler)"
+      - "CMakeLists.txt:15 (project)"
+    mode: "program"
+    variable: "CMAKE_CXX_COMPILER"
+    description: "CXX compiler"
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "c++"
+      - "CC"
+      - "g++"
+      - "aCC"
+      - "cl"
+      - "bcc"
+      - "xlC"
+      - "icpx"
+      - "icx"
+      - "clang++"
+    candidate_directories:
+      - "/usr/bin/"
+    found: "/usr/bin/c++"
+    search_context:
+      ENV{PATH}:
+        - "/home/my24052/bin"
+        - "/usr/local/cuda-13.0/bin"
+        - "/home/my24052/bin"
+        - "/usr/share/Modules/bin"
+        - "/usr/local/cuda-13.0/bin"
+        - "/usr/local/bin"
+        - "/usr/local/sbin"
+        - "/usr/bin"
+        - "/usr/sbin"
+        - "/opt/puppetlabs/bin"
+        - "/var/lib/snapd/snap/bin"
+        - "/opt/software/bin"
+        - "/opt/clion/2026.1.5.2/bin/ninja/linux/x64"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeDetermineCompilerId.cmake:462 (find_file)"
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeDetermineCompilerId.cmake:500 (CMAKE_DETERMINE_COMPILER_ID_WRITE)"
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeDetermineCompilerId.cmake:8 (CMAKE_DETERMINE_COMPILER_ID_BUILD)"
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:15 (project)"
+    mode: "file"
+    variable: "src_in"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "CMakeCXXCompilerId.cpp.in"
+    candidate_directories:
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/"
+    found: "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeCXXCompilerId.cpp.in"
+    search_context:
+      ENV{PATH}:
+        - "/home/my24052/bin"
+        - "/usr/local/cuda-13.0/bin"
+        - "/home/my24052/bin"
+        - "/usr/share/Modules/bin"
+        - "/usr/local/cuda-13.0/bin"
+        - "/usr/local/bin"
+        - "/usr/local/sbin"
+        - "/usr/bin"
+        - "/usr/sbin"
+        - "/opt/puppetlabs/bin"
+        - "/var/lib/snapd/snap/bin"
+        - "/opt/software/bin"
+        - "/opt/clion/2026.1.5.2/bin/ninja/linux/x64"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:15 (project)"
+    message: |
+      Compiling the CXX compiler identification source file "CMakeCXXCompilerId.cpp" succeeded.
+      Compiler: /usr/bin/c++ 
+      Build flags: 
+      Id flags:  
+      
+      The output was:
+      0
+      
+      
+      Compilation of the CXX compiler identification source "CMakeCXXCompilerId.cpp" produced "a.out"
+      
+      The CXX compiler identification is GNU, found in:
+        /home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/cmake-build-release/CMakeFiles/4.2.2/CompilerIdCXX/a.out
+      
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/Compiler/GNU-FindBinUtils.cmake:18 (find_program)"
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeDetermineCXXCompiler.cmake:207 (include)"
+      - "CMakeLists.txt:15 (project)"
+    mode: "program"
+    variable: "CMAKE_CXX_COMPILER_AR"
+    description: "A wrapper around 'ar' adding the appropriate '--plugin' option for the GCC compiler"
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "gcc-ar-8.5"
+      - "gcc-ar-8"
+      - "gcc-ar8"
+      - "gcc-ar"
+    candidate_directories:
+      - "/usr/bin/"
+      - "/home/my24052/bin/"
+      - "/usr/local/cuda-13.0/bin/"
+      - "/usr/share/Modules/bin/"
+      - "/usr/local/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/sbin/"
+      - "/opt/puppetlabs/bin/"
+      - "/var/lib/snapd/snap/bin/"
+      - "/opt/software/bin/"
+      - "/opt/clion/2026.1.5.2/bin/ninja/linux/x64/"
+    searched_directories:
+      - "/usr/bin/gcc-ar-8.5"
+      - "/home/my24052/bin/gcc-ar-8.5"
+      - "/usr/local/cuda-13.0/bin/gcc-ar-8.5"
+      - "/usr/share/Modules/bin/gcc-ar-8.5"
+      - "/usr/local/bin/gcc-ar-8.5"
+      - "/usr/local/sbin/gcc-ar-8.5"
+      - "/usr/sbin/gcc-ar-8.5"
+      - "/opt/puppetlabs/bin/gcc-ar-8.5"
+      - "/var/lib/snapd/snap/bin/gcc-ar-8.5"
+      - "/opt/software/bin/gcc-ar-8.5"
+      - "/opt/clion/2026.1.5.2/bin/ninja/linux/x64/gcc-ar-8.5"
+      - "/usr/bin/gcc-ar-8"
+      - "/home/my24052/bin/gcc-ar-8"
+      - "/usr/local/cuda-13.0/bin/gcc-ar-8"
+      - "/usr/share/Modules/bin/gcc-ar-8"
+      - "/usr/local/bin/gcc-ar-8"
+      - "/usr/local/sbin/gcc-ar-8"
+      - "/usr/sbin/gcc-ar-8"
+      - "/opt/puppetlabs/bin/gcc-ar-8"
+      - "/var/lib/snapd/snap/bin/gcc-ar-8"
+      - "/opt/software/bin/gcc-ar-8"
+      - "/opt/clion/2026.1.5.2/bin/ninja/linux/x64/gcc-ar-8"
+      - "/usr/bin/gcc-ar8"
+      - "/home/my24052/bin/gcc-ar8"
+      - "/usr/local/cuda-13.0/bin/gcc-ar8"
+      - "/usr/share/Modules/bin/gcc-ar8"
+      - "/usr/local/bin/gcc-ar8"
+      - "/usr/local/sbin/gcc-ar8"
+      - "/usr/sbin/gcc-ar8"
+      - "/opt/puppetlabs/bin/gcc-ar8"
+      - "/var/lib/snapd/snap/bin/gcc-ar8"
+      - "/opt/software/bin/gcc-ar8"
+      - "/opt/clion/2026.1.5.2/bin/ninja/linux/x64/gcc-ar8"
+    found: "/usr/bin/gcc-ar"
+    search_context:
+      ENV{PATH}:
+        - "/home/my24052/bin"
+        - "/usr/local/cuda-13.0/bin"
+        - "/home/my24052/bin"
+        - "/usr/share/Modules/bin"
+        - "/usr/local/cuda-13.0/bin"
+        - "/usr/local/bin"
+        - "/usr/local/sbin"
+        - "/usr/bin"
+        - "/usr/sbin"
+        - "/opt/puppetlabs/bin"
+        - "/var/lib/snapd/snap/bin"
+        - "/opt/software/bin"
+        - "/opt/clion/2026.1.5.2/bin/ninja/linux/x64"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/Compiler/GNU-FindBinUtils.cmake:30 (find_program)"
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeDetermineCXXCompiler.cmake:207 (include)"
+      - "CMakeLists.txt:15 (project)"
+    mode: "program"
+    variable: "CMAKE_CXX_COMPILER_RANLIB"
+    description: "A wrapper around 'ranlib' adding the appropriate '--plugin' option for the GCC compiler"
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "gcc-ranlib-8.5"
+      - "gcc-ranlib-8"
+      - "gcc-ranlib8"
+      - "gcc-ranlib"
+    candidate_directories:
+      - "/usr/bin/"
+      - "/home/my24052/bin/"
+      - "/usr/local/cuda-13.0/bin/"
+      - "/usr/share/Modules/bin/"
+      - "/usr/local/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/sbin/"
+      - "/opt/puppetlabs/bin/"
+      - "/var/lib/snapd/snap/bin/"
+      - "/opt/software/bin/"
+      - "/opt/clion/2026.1.5.2/bin/ninja/linux/x64/"
+    searched_directories:
+      - "/usr/bin/gcc-ranlib-8.5"
+      - "/home/my24052/bin/gcc-ranlib-8.5"
+      - "/usr/local/cuda-13.0/bin/gcc-ranlib-8.5"
+      - "/usr/share/Modules/bin/gcc-ranlib-8.5"
+      - "/usr/local/bin/gcc-ranlib-8.5"
+      - "/usr/local/sbin/gcc-ranlib-8.5"
+      - "/usr/sbin/gcc-ranlib-8.5"
+      - "/opt/puppetlabs/bin/gcc-ranlib-8.5"
+      - "/var/lib/snapd/snap/bin/gcc-ranlib-8.5"
+      - "/opt/software/bin/gcc-ranlib-8.5"
+      - "/opt/clion/2026.1.5.2/bin/ninja/linux/x64/gcc-ranlib-8.5"
+      - "/usr/bin/gcc-ranlib-8"
+      - "/home/my24052/bin/gcc-ranlib-8"
+      - "/usr/local/cuda-13.0/bin/gcc-ranlib-8"
+      - "/usr/share/Modules/bin/gcc-ranlib-8"
+      - "/usr/local/bin/gcc-ranlib-8"
+      - "/usr/local/sbin/gcc-ranlib-8"
+      - "/usr/sbin/gcc-ranlib-8"
+      - "/opt/puppetlabs/bin/gcc-ranlib-8"
+      - "/var/lib/snapd/snap/bin/gcc-ranlib-8"
+      - "/opt/software/bin/gcc-ranlib-8"
+      - "/opt/clion/2026.1.5.2/bin/ninja/linux/x64/gcc-ranlib-8"
+      - "/usr/bin/gcc-ranlib8"
+      - "/home/my24052/bin/gcc-ranlib8"
+      - "/usr/local/cuda-13.0/bin/gcc-ranlib8"
+      - "/usr/share/Modules/bin/gcc-ranlib8"
+      - "/usr/local/bin/gcc-ranlib8"
+      - "/usr/local/sbin/gcc-ranlib8"
+      - "/usr/sbin/gcc-ranlib8"
+      - "/opt/puppetlabs/bin/gcc-ranlib8"
+      - "/var/lib/snapd/snap/bin/gcc-ranlib8"
+      - "/opt/software/bin/gcc-ranlib8"
+      - "/opt/clion/2026.1.5.2/bin/ninja/linux/x64/gcc-ranlib8"
+    found: "/usr/bin/gcc-ranlib"
+    search_context:
+      ENV{PATH}:
+        - "/home/my24052/bin"
+        - "/usr/local/cuda-13.0/bin"
+        - "/home/my24052/bin"
+        - "/usr/share/Modules/bin"
+        - "/usr/local/cuda-13.0/bin"
+        - "/usr/local/bin"
+        - "/usr/local/sbin"
+        - "/usr/bin"
+        - "/usr/sbin"
+        - "/opt/puppetlabs/bin"
+        - "/var/lib/snapd/snap/bin"
+        - "/opt/software/bin"
+        - "/opt/clion/2026.1.5.2/bin/ninja/linux/x64"
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeDetermineCompilerABI.cmake:83 (try_compile)"
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:15 (project)"
+    checks:
+      - "Detecting C compiler ABI info"
+    directories:
+      source: "/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/cmake-build-release/CMakeFiles/CMakeScratch/TryCompile-AQyk02"
+      binary: "/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/cmake-build-release/CMakeFiles/CMakeScratch/TryCompile-AQyk02"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+    buildResult:
+      variable: "CMAKE_C_ABI_COMPILED"
+      cached: true
+      stdout: |
+        Change Dir: '/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/cmake-build-release/CMakeFiles/CMakeScratch/TryCompile-AQyk02'
+        
+        Run Build Command(s): /opt/clion/2026.1.5.2/bin/cmake/linux/x64/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_3f043/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_3f043.dir/build.make CMakeFiles/cmTC_3f043.dir/build
+        gmake[1]: Entering directory '/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/cmake-build-release/CMakeFiles/CMakeScratch/TryCompile-AQyk02'
+        Building C object CMakeFiles/cmTC_3f043.dir/CMakeCCompilerABI.c.o
+        /usr/bin/cc   -fdiagnostics-color=always   -v -o CMakeFiles/cmTC_3f043.dir/CMakeCCompilerABI.c.o -c /opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeCCompilerABI.c
+        Using built-in specs.
+        COLLECT_GCC=/usr/bin/cc
+        OFFLOAD_TARGET_NAMES=nvptx-none
+        OFFLOAD_TARGET_DEFAULT=1
+        Target: x86_64-redhat-linux
+        Configured with: ../configure --enable-bootstrap --enable-languages=c,c++,fortran,lto --prefix=/usr --mandir=/usr/share/man --infodir=/usr/share/info --with-bugurl=https://bugs.rockylinux.org/ --enable-shared --enable-threads=posix --enable-checking=release --enable-multilib --with-system-zlib --enable-__cxa_atexit --disable-libunwind-exceptions --enable-gnu-unique-object --enable-linker-build-id --with-gcc-major-version-only --with-linker-hash-style=gnu --enable-plugin --enable-initfini-array --with-isl --disable-libmpx --enable-offload-targets=nvptx-none --without-cuda-driver --enable-gnu-indirect-function --enable-cet --with-tune=generic --with-arch_32=x86-64 --build=x86_64-redhat-linux
+        Thread model: posix
+        gcc version 8.5.0 20210514 (Red Hat 8.5.0-30) (GCC) 
+        COLLECT_GCC_OPTIONS='-fdiagnostics-color=always' '-v' '-o' 'CMakeFiles/cmTC_3f043.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64'
+         /usr/libexec/gcc/x86_64-redhat-linux/8/cc1 -quiet -v /opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeCCompilerABI.c -quiet -dumpbase CMakeCCompilerABI.c -mtune=generic -march=x86-64 -auxbase-strip CMakeFiles/cmTC_3f043.dir/CMakeCCompilerABI.c.o -version -fdiagnostics-color=always -o /tmp/cc0poF6y.s
+        GNU C17 (GCC) version 8.5.0 20210514 (Red Hat 8.5.0-30) (x86_64-redhat-linux)
+        	compiled by GNU C version 8.5.0 20210514 (Red Hat 8.5.0-30), GMP version 6.1.2, MPFR version 3.1.6-p2, MPC version 1.1.0, isl version isl-0.16.1-GMP
+        
+        GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072
+        ignoring nonexistent directory "/usr/lib/gcc/x86_64-redhat-linux/8/include-fixed"
+        ignoring nonexistent directory "/usr/lib/gcc/x86_64-redhat-linux/8/../../../../x86_64-redhat-linux/include"
+        #include "..." search starts here:
+        #include <...> search starts here:
+         /usr/lib/gcc/x86_64-redhat-linux/8/include
+         /usr/local/include
+         /usr/include
+        End of search list.
+        GNU C17 (GCC) version 8.5.0 20210514 (Red Hat 8.5.0-30) (x86_64-redhat-linux)
+        	compiled by GNU C version 8.5.0 20210514 (Red Hat 8.5.0-30), GMP version 6.1.2, MPFR version 3.1.6-p2, MPC version 1.1.0, isl version isl-0.16.1-GMP
+        
+        GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072
+        Compiler executable checksum: c2642542794be0988f6ca11c0e4dec1c
+        COLLECT_GCC_OPTIONS='-fdiagnostics-color=always' '-v' '-o' 'CMakeFiles/cmTC_3f043.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64'
+         as -v --64 -o CMakeFiles/cmTC_3f043.dir/CMakeCCompilerABI.c.o /tmp/cc0poF6y.s
+        GNU assembler version 2.30 (x86_64-redhat-linux) using BFD version version 2.30-128.el8_10
+        COMPILER_PATH=/usr/libexec/gcc/x86_64-redhat-linux/8/:/usr/libexec/gcc/x86_64-redhat-linux/8/:/usr/libexec/gcc/x86_64-redhat-linux/:/usr/lib/gcc/x86_64-redhat-linux/8/:/usr/lib/gcc/x86_64-redhat-linux/
+        LIBRARY_PATH=/usr/lib/gcc/x86_64-redhat-linux/8/:/usr/lib/gcc/x86_64-redhat-linux/8/../../../../lib64/:/lib/../lib64/:/usr/lib/../lib64/:/usr/lib/gcc/x86_64-redhat-linux/8/../../../:/lib/:/usr/lib/
+        COLLECT_GCC_OPTIONS='-fdiagnostics-color=always' '-v' '-o' 'CMakeFiles/cmTC_3f043.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64'
+        Linking C executable cmTC_3f043
+        /opt/clion/2026.1.5.2/bin/cmake/linux/x64/bin/cmake -E cmake_link_script CMakeFiles/cmTC_3f043.dir/link.txt --verbose=1
+        Using built-in specs.
+        COLLECT_GCC=/usr/bin/cc
+        COLLECT_LTO_WRAPPER=/usr/libexec/gcc/x86_64-redhat-linux/8/lto-wrapper
+        OFFLOAD_TARGET_NAMES=nvptx-none
+        OFFLOAD_TARGET_DEFAULT=1
+        Target: x86_64-redhat-linux
+        Configured with: ../configure --enable-bootstrap --enable-languages=c,c++,fortran,lto --prefix=/usr --mandir=/usr/share/man --infodir=/usr/share/info --with-bugurl=https://bugs.rockylinux.org/ --enable-shared --enable-threads=posix --enable-checking=release --enable-multilib --with-system-zlib --enable-__cxa_atexit --disable-libunwind-exceptions --enable-gnu-unique-object --enable-linker-build-id --with-gcc-major-version-only --with-linker-hash-style=gnu --enable-plugin --enable-initfini-array --with-isl --disable-libmpx --enable-offload-targets=nvptx-none --without-cuda-driver --enable-gnu-indirect-function --enable-cet --with-tune=generic --with-arch_32=x86-64 --build=x86_64-redhat-linux
+        Thread model: posix
+        gcc version 8.5.0 20210514 (Red Hat 8.5.0-30) (GCC) 
+        COMPILER_PATH=/usr/libexec/gcc/x86_64-redhat-linux/8/:/usr/libexec/gcc/x86_64-redhat-linux/8/:/usr/libexec/gcc/x86_64-redhat-linux/:/usr/lib/gcc/x86_64-redhat-linux/8/:/usr/lib/gcc/x86_64-redhat-linux/
+        LIBRARY_PATH=/usr/lib/gcc/x86_64-redhat-linux/8/:/usr/lib/gcc/x86_64-redhat-linux/8/../../../../lib64/:/lib/../lib64/:/usr/lib/../lib64/:/usr/lib/gcc/x86_64-redhat-linux/8/../../../:/lib/:/usr/lib/
+        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_3f043' '-mtune=generic' '-march=x86-64'
+         /usr/libexec/gcc/x86_64-redhat-linux/8/collect2 -plugin /usr/libexec/gcc/x86_64-redhat-linux/8/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-redhat-linux/8/lto-wrapper -plugin-opt=-fresolution=/tmp/ccWw7eHb.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s --build-id --no-add-needed --eh-frame-hdr --hash-style=gnu -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -o cmTC_3f043 /usr/lib/gcc/x86_64-redhat-linux/8/../../../../lib64/crt1.o /usr/lib/gcc/x86_64-redhat-linux/8/../../../../lib64/crti.o /usr/lib/gcc/x86_64-redhat-linux/8/crtbegin.o -L/usr/lib/gcc/x86_64-redhat-linux/8 -L/usr/lib/gcc/x86_64-redhat-linux/8/../../../../lib64 -L/lib/../lib64 -L/usr/lib/../lib64 -L/usr/lib/gcc/x86_64-redhat-linux/8/../../.. -v CMakeFiles/cmTC_3f043.dir/CMakeCCompilerABI.c.o -lgcc --as-needed -lgcc_s --no-as-needed -lc -lgcc --as-needed -lgcc_s --no-as-needed /usr/lib/gcc/x86_64-redhat-linux/8/crtend.o /usr/lib/gcc/x86_64-redhat-linux/8/../../../../lib64/crtn.o
+        collect2 version 8.5.0 20210514 (Red Hat 8.5.0-30)
+        /usr/bin/ld -plugin /usr/libexec/gcc/x86_64-redhat-linux/8/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-redhat-linux/8/lto-wrapper -plugin-opt=-fresolution=/tmp/ccWw7eHb.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s --build-id --no-add-needed --eh-frame-hdr --hash-style=gnu -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -o cmTC_3f043 /usr/lib/gcc/x86_64-redhat-linux/8/../../../../lib64/crt1.o /usr/lib/gcc/x86_64-redhat-linux/8/../../../../lib64/crti.o /usr/lib/gcc/x86_64-redhat-linux/8/crtbegin.o -L/usr/lib/gcc/x86_64-redhat-linux/8 -L/usr/lib/gcc/x86_64-redhat-linux/8/../../../../lib64 -L/lib/../lib64 -L/usr/lib/../lib64 -L/usr/lib/gcc/x86_64-redhat-linux/8/../../.. -v CMakeFiles/cmTC_3f043.dir/CMakeCCompilerABI.c.o -lgcc --as-needed -lgcc_s --no-as-needed -lc -lgcc --as-needed -lgcc_s --no-as-needed /usr/lib/gcc/x86_64-redhat-linux/8/crtend.o /usr/lib/gcc/x86_64-redhat-linux/8/../../../../lib64/crtn.o
+        GNU ld version 2.30-128.el8_10
+        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_3f043' '-mtune=generic' '-march=x86-64'
+        /usr/bin/cc  -v -Wl,-v CMakeFiles/cmTC_3f043.dir/CMakeCCompilerABI.c.o -o cmTC_3f043
+        gmake[1]: Leaving directory '/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/cmake-build-release/CMakeFiles/CMakeScratch/TryCompile-AQyk02'
+        
+      exitCode: 0
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeDetermineCompilerABI.cmake:217 (message)"
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:15 (project)"
+    message: |
+      Parsed C implicit include dir info: rv=done
+        found start of include info
+        found start of implicit include info
+          add: [/usr/lib/gcc/x86_64-redhat-linux/8/include]
+          add: [/usr/local/include]
+          add: [/usr/include]
+        end of search list found
+        collapse include dir [/usr/lib/gcc/x86_64-redhat-linux/8/include] ==> [/usr/lib/gcc/x86_64-redhat-linux/8/include]
+        collapse include dir [/usr/local/include] ==> [/usr/local/include]
+        collapse include dir [/usr/include] ==> [/usr/include]
+        implicit include dirs: [/usr/lib/gcc/x86_64-redhat-linux/8/include;/usr/local/include;/usr/include]
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeDetermineCompilerABI.cmake:253 (message)"
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:15 (project)"
+    message: |
+      Parsed C implicit link information:
+        link line regex: [^( *|.*[/\\])(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
+        linker tool regex: [^[ 	]*(->|"|[0-9]+>[ 	-]*Build:[ 	0-9]+ ms[ 	]*)?[ 	]*(([^"]*[/\\])?(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)))("|,| |$)]
+        ignore line: [Change Dir: '/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/cmake-build-release/CMakeFiles/CMakeScratch/TryCompile-AQyk02']
+        ignore line: []
+        ignore line: [Run Build Command(s): /opt/clion/2026.1.5.2/bin/cmake/linux/x64/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_3f043/fast]
+        ignore line: [/usr/bin/gmake  -f CMakeFiles/cmTC_3f043.dir/build.make CMakeFiles/cmTC_3f043.dir/build]
+        ignore line: [gmake[1]: Entering directory '/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/cmake-build-release/CMakeFiles/CMakeScratch/TryCompile-AQyk02']
+        ignore line: [Building C object CMakeFiles/cmTC_3f043.dir/CMakeCCompilerABI.c.o]
+        ignore line: [/usr/bin/cc   -fdiagnostics-color=always   -v -o CMakeFiles/cmTC_3f043.dir/CMakeCCompilerABI.c.o -c /opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeCCompilerABI.c]
+        ignore line: [Using built-in specs.]
+        ignore line: [COLLECT_GCC=/usr/bin/cc]
+        ignore line: [OFFLOAD_TARGET_NAMES=nvptx-none]
+        ignore line: [OFFLOAD_TARGET_DEFAULT=1]
+        ignore line: [Target: x86_64-redhat-linux]
+        ignore line: [Configured with: ../configure --enable-bootstrap --enable-languages=c c++ fortran lto --prefix=/usr --mandir=/usr/share/man --infodir=/usr/share/info --with-bugurl=https://bugs.rockylinux.org/ --enable-shared --enable-threads=posix --enable-checking=release --enable-multilib --with-system-zlib --enable-__cxa_atexit --disable-libunwind-exceptions --enable-gnu-unique-object --enable-linker-build-id --with-gcc-major-version-only --with-linker-hash-style=gnu --enable-plugin --enable-initfini-array --with-isl --disable-libmpx --enable-offload-targets=nvptx-none --without-cuda-driver --enable-gnu-indirect-function --enable-cet --with-tune=generic --with-arch_32=x86-64 --build=x86_64-redhat-linux]
+        ignore line: [Thread model: posix]
+        ignore line: [gcc version 8.5.0 20210514 (Red Hat 8.5.0-30) (GCC) ]
+        ignore line: [COLLECT_GCC_OPTIONS='-fdiagnostics-color=always' '-v' '-o' 'CMakeFiles/cmTC_3f043.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64']
+        ignore line: [ /usr/libexec/gcc/x86_64-redhat-linux/8/cc1 -quiet -v /opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeCCompilerABI.c -quiet -dumpbase CMakeCCompilerABI.c -mtune=generic -march=x86-64 -auxbase-strip CMakeFiles/cmTC_3f043.dir/CMakeCCompilerABI.c.o -version -fdiagnostics-color=always -o /tmp/cc0poF6y.s]
+        ignore line: [GNU C17 (GCC) version 8.5.0 20210514 (Red Hat 8.5.0-30) (x86_64-redhat-linux)]
+        ignore line: [	compiled by GNU C version 8.5.0 20210514 (Red Hat 8.5.0-30)  GMP version 6.1.2  MPFR version 3.1.6-p2  MPC version 1.1.0  isl version isl-0.16.1-GMP]
+        ignore line: []
+        ignore line: [GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072]
+        ignore line: [ignoring nonexistent directory "/usr/lib/gcc/x86_64-redhat-linux/8/include-fixed"]
+        ignore line: [ignoring nonexistent directory "/usr/lib/gcc/x86_64-redhat-linux/8/../../../../x86_64-redhat-linux/include"]
+        ignore line: [#include "..." search starts here:]
+        ignore line: [#include <...> search starts here:]
+        ignore line: [ /usr/lib/gcc/x86_64-redhat-linux/8/include]
+        ignore line: [ /usr/local/include]
+        ignore line: [ /usr/include]
+        ignore line: [End of search list.]
+        ignore line: [GNU C17 (GCC) version 8.5.0 20210514 (Red Hat 8.5.0-30) (x86_64-redhat-linux)]
+        ignore line: [	compiled by GNU C version 8.5.0 20210514 (Red Hat 8.5.0-30)  GMP version 6.1.2  MPFR version 3.1.6-p2  MPC version 1.1.0  isl version isl-0.16.1-GMP]
+        ignore line: []
+        ignore line: [GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072]
+        ignore line: [Compiler executable checksum: c2642542794be0988f6ca11c0e4dec1c]
+        ignore line: [COLLECT_GCC_OPTIONS='-fdiagnostics-color=always' '-v' '-o' 'CMakeFiles/cmTC_3f043.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64']
+        ignore line: [ as -v --64 -o CMakeFiles/cmTC_3f043.dir/CMakeCCompilerABI.c.o /tmp/cc0poF6y.s]
+        ignore line: [GNU assembler version 2.30 (x86_64-redhat-linux) using BFD version version 2.30-128.el8_10]
+        ignore line: [COMPILER_PATH=/usr/libexec/gcc/x86_64-redhat-linux/8/:/usr/libexec/gcc/x86_64-redhat-linux/8/:/usr/libexec/gcc/x86_64-redhat-linux/:/usr/lib/gcc/x86_64-redhat-linux/8/:/usr/lib/gcc/x86_64-redhat-linux/]
+        ignore line: [LIBRARY_PATH=/usr/lib/gcc/x86_64-redhat-linux/8/:/usr/lib/gcc/x86_64-redhat-linux/8/../../../../lib64/:/lib/../lib64/:/usr/lib/../lib64/:/usr/lib/gcc/x86_64-redhat-linux/8/../../../:/lib/:/usr/lib/]
+        ignore line: [COLLECT_GCC_OPTIONS='-fdiagnostics-color=always' '-v' '-o' 'CMakeFiles/cmTC_3f043.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64']
+        ignore line: [Linking C executable cmTC_3f043]
+        ignore line: [/opt/clion/2026.1.5.2/bin/cmake/linux/x64/bin/cmake -E cmake_link_script CMakeFiles/cmTC_3f043.dir/link.txt --verbose=1]
+        ignore line: [Using built-in specs.]
+        ignore line: [COLLECT_GCC=/usr/bin/cc]
+        ignore line: [COLLECT_LTO_WRAPPER=/usr/libexec/gcc/x86_64-redhat-linux/8/lto-wrapper]
+        ignore line: [OFFLOAD_TARGET_NAMES=nvptx-none]
+        ignore line: [OFFLOAD_TARGET_DEFAULT=1]
+        ignore line: [Target: x86_64-redhat-linux]
+        ignore line: [Configured with: ../configure --enable-bootstrap --enable-languages=c c++ fortran lto --prefix=/usr --mandir=/usr/share/man --infodir=/usr/share/info --with-bugurl=https://bugs.rockylinux.org/ --enable-shared --enable-threads=posix --enable-checking=release --enable-multilib --with-system-zlib --enable-__cxa_atexit --disable-libunwind-exceptions --enable-gnu-unique-object --enable-linker-build-id --with-gcc-major-version-only --with-linker-hash-style=gnu --enable-plugin --enable-initfini-array --with-isl --disable-libmpx --enable-offload-targets=nvptx-none --without-cuda-driver --enable-gnu-indirect-function --enable-cet --with-tune=generic --with-arch_32=x86-64 --build=x86_64-redhat-linux]
+        ignore line: [Thread model: posix]
+        ignore line: [gcc version 8.5.0 20210514 (Red Hat 8.5.0-30) (GCC) ]
+        ignore line: [COMPILER_PATH=/usr/libexec/gcc/x86_64-redhat-linux/8/:/usr/libexec/gcc/x86_64-redhat-linux/8/:/usr/libexec/gcc/x86_64-redhat-linux/:/usr/lib/gcc/x86_64-redhat-linux/8/:/usr/lib/gcc/x86_64-redhat-linux/]
+        ignore line: [LIBRARY_PATH=/usr/lib/gcc/x86_64-redhat-linux/8/:/usr/lib/gcc/x86_64-redhat-linux/8/../../../../lib64/:/lib/../lib64/:/usr/lib/../lib64/:/usr/lib/gcc/x86_64-redhat-linux/8/../../../:/lib/:/usr/lib/]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_3f043' '-mtune=generic' '-march=x86-64']
+        link line: [ /usr/libexec/gcc/x86_64-redhat-linux/8/collect2 -plugin /usr/libexec/gcc/x86_64-redhat-linux/8/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-redhat-linux/8/lto-wrapper -plugin-opt=-fresolution=/tmp/ccWw7eHb.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s --build-id --no-add-needed --eh-frame-hdr --hash-style=gnu -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -o cmTC_3f043 /usr/lib/gcc/x86_64-redhat-linux/8/../../../../lib64/crt1.o /usr/lib/gcc/x86_64-redhat-linux/8/../../../../lib64/crti.o /usr/lib/gcc/x86_64-redhat-linux/8/crtbegin.o -L/usr/lib/gcc/x86_64-redhat-linux/8 -L/usr/lib/gcc/x86_64-redhat-linux/8/../../../../lib64 -L/lib/../lib64 -L/usr/lib/../lib64 -L/usr/lib/gcc/x86_64-redhat-linux/8/../../.. -v CMakeFiles/cmTC_3f043.dir/CMakeCCompilerABI.c.o -lgcc --as-needed -lgcc_s --no-as-needed -lc -lgcc --as-needed -lgcc_s --no-as-needed /usr/lib/gcc/x86_64-redhat-linux/8/crtend.o /usr/lib/gcc/x86_64-redhat-linux/8/../../../../lib64/crtn.o]
+          arg [/usr/libexec/gcc/x86_64-redhat-linux/8/collect2] ==> ignore
+          arg [-plugin] ==> ignore
+          arg [/usr/libexec/gcc/x86_64-redhat-linux/8/liblto_plugin.so] ==> ignore
+          arg [-plugin-opt=/usr/libexec/gcc/x86_64-redhat-linux/8/lto-wrapper] ==> ignore
+          arg [-plugin-opt=-fresolution=/tmp/ccWw7eHb.res] ==> ignore
+          arg [-plugin-opt=-pass-through=-lgcc] ==> ignore
+          arg [-plugin-opt=-pass-through=-lgcc_s] ==> ignore
+          arg [-plugin-opt=-pass-through=-lc] ==> ignore
+          arg [-plugin-opt=-pass-through=-lgcc] ==> ignore
+          arg [-plugin-opt=-pass-through=-lgcc_s] ==> ignore
+          arg [--build-id] ==> ignore
+          arg [--no-add-needed] ==> ignore
+          arg [--eh-frame-hdr] ==> ignore
+          arg [--hash-style=gnu] ==> ignore
+          arg [-m] ==> ignore
+          arg [elf_x86_64] ==> ignore
+          arg [-dynamic-linker] ==> ignore
+          arg [/lib64/ld-linux-x86-64.so.2] ==> ignore
+          arg [-o] ==> ignore
+          arg [cmTC_3f043] ==> ignore
+          arg [/usr/lib/gcc/x86_64-redhat-linux/8/../../../../lib64/crt1.o] ==> obj [/usr/lib/gcc/x86_64-redhat-linux/8/../../../../lib64/crt1.o]
+          arg [/usr/lib/gcc/x86_64-redhat-linux/8/../../../../lib64/crti.o] ==> obj [/usr/lib/gcc/x86_64-redhat-linux/8/../../../../lib64/crti.o]
+          arg [/usr/lib/gcc/x86_64-redhat-linux/8/crtbegin.o] ==> obj [/usr/lib/gcc/x86_64-redhat-linux/8/crtbegin.o]
+          arg [-L/usr/lib/gcc/x86_64-redhat-linux/8] ==> dir [/usr/lib/gcc/x86_64-redhat-linux/8]
+          arg [-L/usr/lib/gcc/x86_64-redhat-linux/8/../../../../lib64] ==> dir [/usr/lib/gcc/x86_64-redhat-linux/8/../../../../lib64]
+          arg [-L/lib/../lib64] ==> dir [/lib/../lib64]
+          arg [-L/usr/lib/../lib64] ==> dir [/usr/lib/../lib64]
+          arg [-L/usr/lib/gcc/x86_64-redhat-linux/8/../../..] ==> dir [/usr/lib/gcc/x86_64-redhat-linux/8/../../..]
+          arg [-v] ==> ignore
+          arg [CMakeFiles/cmTC_3f043.dir/CMakeCCompilerABI.c.o] ==> ignore
+          arg [-lgcc] ==> lib [gcc]
+          arg [--as-needed] ==> ignore
+          arg [-lgcc_s] ==> lib [gcc_s]
+          arg [--no-as-needed] ==> ignore
+          arg [-lc] ==> lib [c]
+          arg [-lgcc] ==> lib [gcc]
+          arg [--as-needed] ==> ignore
+          arg [-lgcc_s] ==> lib [gcc_s]
+          arg [--no-as-needed] ==> ignore
+          arg [/usr/lib/gcc/x86_64-redhat-linux/8/crtend.o] ==> obj [/usr/lib/gcc/x86_64-redhat-linux/8/crtend.o]
+          arg [/usr/lib/gcc/x86_64-redhat-linux/8/../../../../lib64/crtn.o] ==> obj [/usr/lib/gcc/x86_64-redhat-linux/8/../../../../lib64/crtn.o]
+        ignore line: [collect2 version 8.5.0 20210514 (Red Hat 8.5.0-30)]
+        ignore line: [/usr/bin/ld -plugin /usr/libexec/gcc/x86_64-redhat-linux/8/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-redhat-linux/8/lto-wrapper -plugin-opt=-fresolution=/tmp/ccWw7eHb.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s --build-id --no-add-needed --eh-frame-hdr --hash-style=gnu -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -o cmTC_3f043 /usr/lib/gcc/x86_64-redhat-linux/8/../../../../lib64/crt1.o /usr/lib/gcc/x86_64-redhat-linux/8/../../../../lib64/crti.o /usr/lib/gcc/x86_64-redhat-linux/8/crtbegin.o -L/usr/lib/gcc/x86_64-redhat-linux/8 -L/usr/lib/gcc/x86_64-redhat-linux/8/../../../../lib64 -L/lib/../lib64 -L/usr/lib/../lib64 -L/usr/lib/gcc/x86_64-redhat-linux/8/../../.. -v CMakeFiles/cmTC_3f043.dir/CMakeCCompilerABI.c.o -lgcc --as-needed -lgcc_s --no-as-needed -lc -lgcc --as-needed -lgcc_s --no-as-needed /usr/lib/gcc/x86_64-redhat-linux/8/crtend.o /usr/lib/gcc/x86_64-redhat-linux/8/../../../../lib64/crtn.o]
+        linker tool for 'C': /usr/bin/ld
+        collapse obj [/usr/lib/gcc/x86_64-redhat-linux/8/../../../../lib64/crt1.o] ==> [/usr/lib64/crt1.o]
+        collapse obj [/usr/lib/gcc/x86_64-redhat-linux/8/../../../../lib64/crti.o] ==> [/usr/lib64/crti.o]
+        collapse obj [/usr/lib/gcc/x86_64-redhat-linux/8/../../../../lib64/crtn.o] ==> [/usr/lib64/crtn.o]
+        collapse library dir [/usr/lib/gcc/x86_64-redhat-linux/8] ==> [/usr/lib/gcc/x86_64-redhat-linux/8]
+        collapse library dir [/usr/lib/gcc/x86_64-redhat-linux/8/../../../../lib64] ==> [/usr/lib64]
+        collapse library dir [/lib/../lib64] ==> [/lib64]
+        collapse library dir [/usr/lib/../lib64] ==> [/usr/lib64]
+        collapse library dir [/usr/lib/gcc/x86_64-redhat-linux/8/../../..] ==> [/usr/lib]
+        implicit libs: [gcc;gcc_s;c;gcc;gcc_s]
+        implicit objs: [/usr/lib64/crt1.o;/usr/lib64/crti.o;/usr/lib/gcc/x86_64-redhat-linux/8/crtbegin.o;/usr/lib/gcc/x86_64-redhat-linux/8/crtend.o;/usr/lib64/crtn.o]
+        implicit dirs: [/usr/lib/gcc/x86_64-redhat-linux/8;/usr/lib64;/lib64;/usr/lib]
+        implicit fwks: []
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/Internal/CMakeDetermineLinkerId.cmake:38 (message)"
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeDetermineCompilerABI.cmake:299 (cmake_determine_linker_id)"
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:15 (project)"
+    message: |
+      Running the C compiler's linker: "/usr/bin/ld" "-v"
+      GNU ld version 2.30-128.el8_10
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeDetermineCompilerABI.cmake:83 (try_compile)"
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:15 (project)"
+    checks:
+      - "Detecting CXX compiler ABI info"
+    directories:
+      source: "/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/cmake-build-release/CMakeFiles/CMakeScratch/TryCompile-srLQEi"
+      binary: "/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/cmake-build-release/CMakeFiles/CMakeScratch/TryCompile-srLQEi"
+    cmakeVariables:
+      CMAKE_CXX_FLAGS: ""
+      CMAKE_CXX_FLAGS_DEBUG: "-g"
+      CMAKE_CXX_SCAN_FOR_MODULES: "OFF"
+      CMAKE_EXE_LINKER_FLAGS: ""
+    buildResult:
+      variable: "CMAKE_CXX_ABI_COMPILED"
+      cached: true
+      stdout: |
+        Change Dir: '/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/cmake-build-release/CMakeFiles/CMakeScratch/TryCompile-srLQEi'
+        
+        Run Build Command(s): /opt/clion/2026.1.5.2/bin/cmake/linux/x64/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_1d31c/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_1d31c.dir/build.make CMakeFiles/cmTC_1d31c.dir/build
+        gmake[1]: Entering directory '/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/cmake-build-release/CMakeFiles/CMakeScratch/TryCompile-srLQEi'
+        Building CXX object CMakeFiles/cmTC_1d31c.dir/CMakeCXXCompilerABI.cpp.o
+        /usr/bin/c++   -fdiagnostics-color=always   -v -o CMakeFiles/cmTC_1d31c.dir/CMakeCXXCompilerABI.cpp.o -c /opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeCXXCompilerABI.cpp
+        Using built-in specs.
+        COLLECT_GCC=/usr/bin/c++
+        OFFLOAD_TARGET_NAMES=nvptx-none
+        OFFLOAD_TARGET_DEFAULT=1
+        Target: x86_64-redhat-linux
+        Configured with: ../configure --enable-bootstrap --enable-languages=c,c++,fortran,lto --prefix=/usr --mandir=/usr/share/man --infodir=/usr/share/info --with-bugurl=https://bugs.rockylinux.org/ --enable-shared --enable-threads=posix --enable-checking=release --enable-multilib --with-system-zlib --enable-__cxa_atexit --disable-libunwind-exceptions --enable-gnu-unique-object --enable-linker-build-id --with-gcc-major-version-only --with-linker-hash-style=gnu --enable-plugin --enable-initfini-array --with-isl --disable-libmpx --enable-offload-targets=nvptx-none --without-cuda-driver --enable-gnu-indirect-function --enable-cet --with-tune=generic --with-arch_32=x86-64 --build=x86_64-redhat-linux
+        Thread model: posix
+        gcc version 8.5.0 20210514 (Red Hat 8.5.0-30) (GCC) 
+        COLLECT_GCC_OPTIONS='-fdiagnostics-color=always' '-v' '-o' 'CMakeFiles/cmTC_1d31c.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64'
+         /usr/libexec/gcc/x86_64-redhat-linux/8/cc1plus -quiet -v -D_GNU_SOURCE /opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpbase CMakeCXXCompilerABI.cpp -mtune=generic -march=x86-64 -auxbase-strip CMakeFiles/cmTC_1d31c.dir/CMakeCXXCompilerABI.cpp.o -version -fdiagnostics-color=always -o /tmp/ccfI2UKP.s
+        GNU C++14 (GCC) version 8.5.0 20210514 (Red Hat 8.5.0-30) (x86_64-redhat-linux)
+        	compiled by GNU C version 8.5.0 20210514 (Red Hat 8.5.0-30), GMP version 6.1.2, MPFR version 3.1.6-p2, MPC version 1.1.0, isl version isl-0.16.1-GMP
+        
+        GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072
+        ignoring nonexistent directory "/usr/lib/gcc/x86_64-redhat-linux/8/include-fixed"
+        ignoring nonexistent directory "/usr/lib/gcc/x86_64-redhat-linux/8/../../../../x86_64-redhat-linux/include"
+        #include "..." search starts here:
+        #include <...> search starts here:
+         /usr/lib/gcc/x86_64-redhat-linux/8/../../../../include/c++/8
+         /usr/lib/gcc/x86_64-redhat-linux/8/../../../../include/c++/8/x86_64-redhat-linux
+         /usr/lib/gcc/x86_64-redhat-linux/8/../../../../include/c++/8/backward
+         /usr/lib/gcc/x86_64-redhat-linux/8/include
+         /usr/local/include
+         /usr/include
+        End of search list.
+        GNU C++14 (GCC) version 8.5.0 20210514 (Red Hat 8.5.0-30) (x86_64-redhat-linux)
+        	compiled by GNU C version 8.5.0 20210514 (Red Hat 8.5.0-30), GMP version 6.1.2, MPFR version 3.1.6-p2, MPC version 1.1.0, isl version isl-0.16.1-GMP
+        
+        GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072
+        Compiler executable checksum: ea5740393d0b70caa58dd99a06c18e5a
+        COLLECT_GCC_OPTIONS='-fdiagnostics-color=always' '-v' '-o' 'CMakeFiles/cmTC_1d31c.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64'
+         as -v --64 -o CMakeFiles/cmTC_1d31c.dir/CMakeCXXCompilerABI.cpp.o /tmp/ccfI2UKP.s
+        GNU assembler version 2.30 (x86_64-redhat-linux) using BFD version version 2.30-128.el8_10
+        COMPILER_PATH=/usr/libexec/gcc/x86_64-redhat-linux/8/:/usr/libexec/gcc/x86_64-redhat-linux/8/:/usr/libexec/gcc/x86_64-redhat-linux/:/usr/lib/gcc/x86_64-redhat-linux/8/:/usr/lib/gcc/x86_64-redhat-linux/
+        LIBRARY_PATH=/usr/lib/gcc/x86_64-redhat-linux/8/:/usr/lib/gcc/x86_64-redhat-linux/8/../../../../lib64/:/lib/../lib64/:/usr/lib/../lib64/:/usr/lib/gcc/x86_64-redhat-linux/8/../../../:/lib/:/usr/lib/
+        COLLECT_GCC_OPTIONS='-fdiagnostics-color=always' '-v' '-o' 'CMakeFiles/cmTC_1d31c.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64'
+        Linking CXX executable cmTC_1d31c
+        /opt/clion/2026.1.5.2/bin/cmake/linux/x64/bin/cmake -E cmake_link_script CMakeFiles/cmTC_1d31c.dir/link.txt --verbose=1
+        Using built-in specs.
+        COLLECT_GCC=/usr/bin/c++
+        COLLECT_LTO_WRAPPER=/usr/libexec/gcc/x86_64-redhat-linux/8/lto-wrapper
+        OFFLOAD_TARGET_NAMES=nvptx-none
+        OFFLOAD_TARGET_DEFAULT=1
+        Target: x86_64-redhat-linux
+        Configured with: ../configure --enable-bootstrap --enable-languages=c,c++,fortran,lto --prefix=/usr --mandir=/usr/share/man --infodir=/usr/share/info --with-bugurl=https://bugs.rockylinux.org/ --enable-shared --enable-threads=posix --enable-checking=release --enable-multilib --with-system-zlib --enable-__cxa_atexit --disable-libunwind-exceptions --enable-gnu-unique-object --enable-linker-build-id --with-gcc-major-version-only --with-linker-hash-style=gnu --enable-plugin --enable-initfini-array --with-isl --disable-libmpx --enable-offload-targets=nvptx-none --without-cuda-driver --enable-gnu-indirect-function --enable-cet --with-tune=generic --with-arch_32=x86-64 --build=x86_64-redhat-linux
+        Thread model: posix
+        gcc version 8.5.0 20210514 (Red Hat 8.5.0-30) (GCC) 
+        COMPILER_PATH=/usr/libexec/gcc/x86_64-redhat-linux/8/:/usr/libexec/gcc/x86_64-redhat-linux/8/:/usr/libexec/gcc/x86_64-redhat-linux/:/usr/lib/gcc/x86_64-redhat-linux/8/:/usr/lib/gcc/x86_64-redhat-linux/
+        LIBRARY_PATH=/usr/lib/gcc/x86_64-redhat-linux/8/:/usr/lib/gcc/x86_64-redhat-linux/8/../../../../lib64/:/lib/../lib64/:/usr/lib/../lib64/:/usr/lib/gcc/x86_64-redhat-linux/8/../../../:/lib/:/usr/lib/
+        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_1d31c' '-shared-libgcc' '-mtune=generic' '-march=x86-64'
+         /usr/libexec/gcc/x86_64-redhat-linux/8/collect2 -plugin /usr/libexec/gcc/x86_64-redhat-linux/8/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-redhat-linux/8/lto-wrapper -plugin-opt=-fresolution=/tmp/cc169tc1.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --no-add-needed --eh-frame-hdr --hash-style=gnu -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -o cmTC_1d31c /usr/lib/gcc/x86_64-redhat-linux/8/../../../../lib64/crt1.o /usr/lib/gcc/x86_64-redhat-linux/8/../../../../lib64/crti.o /usr/lib/gcc/x86_64-redhat-linux/8/crtbegin.o -L/usr/lib/gcc/x86_64-redhat-linux/8 -L/usr/lib/gcc/x86_64-redhat-linux/8/../../../../lib64 -L/lib/../lib64 -L/usr/lib/../lib64 -L/usr/lib/gcc/x86_64-redhat-linux/8/../../.. -v CMakeFiles/cmTC_1d31c.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-redhat-linux/8/crtend.o /usr/lib/gcc/x86_64-redhat-linux/8/../../../../lib64/crtn.o
+        collect2 version 8.5.0 20210514 (Red Hat 8.5.0-30)
+        /usr/bin/ld -plugin /usr/libexec/gcc/x86_64-redhat-linux/8/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-redhat-linux/8/lto-wrapper -plugin-opt=-fresolution=/tmp/cc169tc1.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --no-add-needed --eh-frame-hdr --hash-style=gnu -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -o cmTC_1d31c /usr/lib/gcc/x86_64-redhat-linux/8/../../../../lib64/crt1.o /usr/lib/gcc/x86_64-redhat-linux/8/../../../../lib64/crti.o /usr/lib/gcc/x86_64-redhat-linux/8/crtbegin.o -L/usr/lib/gcc/x86_64-redhat-linux/8 -L/usr/lib/gcc/x86_64-redhat-linux/8/../../../../lib64 -L/lib/../lib64 -L/usr/lib/../lib64 -L/usr/lib/gcc/x86_64-redhat-linux/8/../../.. -v CMakeFiles/cmTC_1d31c.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-redhat-linux/8/crtend.o /usr/lib/gcc/x86_64-redhat-linux/8/../../../../lib64/crtn.o
+        GNU ld version 2.30-128.el8_10
+        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_1d31c' '-shared-libgcc' '-mtune=generic' '-march=x86-64'
+        /usr/bin/c++  -v -Wl,-v CMakeFiles/cmTC_1d31c.dir/CMakeCXXCompilerABI.cpp.o -o cmTC_1d31c
+        gmake[1]: Leaving directory '/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/cmake-build-release/CMakeFiles/CMakeScratch/TryCompile-srLQEi'
+        
+      exitCode: 0
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeDetermineCompilerABI.cmake:217 (message)"
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:15 (project)"
+    message: |
+      Parsed CXX implicit include dir info: rv=done
+        found start of include info
+        found start of implicit include info
+          add: [/usr/lib/gcc/x86_64-redhat-linux/8/../../../../include/c++/8]
+          add: [/usr/lib/gcc/x86_64-redhat-linux/8/../../../../include/c++/8/x86_64-redhat-linux]
+          add: [/usr/lib/gcc/x86_64-redhat-linux/8/../../../../include/c++/8/backward]
+          add: [/usr/lib/gcc/x86_64-redhat-linux/8/include]
+          add: [/usr/local/include]
+          add: [/usr/include]
+        end of search list found
+        collapse include dir [/usr/lib/gcc/x86_64-redhat-linux/8/../../../../include/c++/8] ==> [/usr/include/c++/8]
+        collapse include dir [/usr/lib/gcc/x86_64-redhat-linux/8/../../../../include/c++/8/x86_64-redhat-linux] ==> [/usr/include/c++/8/x86_64-redhat-linux]
+        collapse include dir [/usr/lib/gcc/x86_64-redhat-linux/8/../../../../include/c++/8/backward] ==> [/usr/include/c++/8/backward]
+        collapse include dir [/usr/lib/gcc/x86_64-redhat-linux/8/include] ==> [/usr/lib/gcc/x86_64-redhat-linux/8/include]
+        collapse include dir [/usr/local/include] ==> [/usr/local/include]
+        collapse include dir [/usr/include] ==> [/usr/include]
+        implicit include dirs: [/usr/include/c++/8;/usr/include/c++/8/x86_64-redhat-linux;/usr/include/c++/8/backward;/usr/lib/gcc/x86_64-redhat-linux/8/include;/usr/local/include;/usr/include]
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeDetermineCompilerABI.cmake:253 (message)"
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:15 (project)"
+    message: |
+      Parsed CXX implicit link information:
+        link line regex: [^( *|.*[/\\])(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
+        linker tool regex: [^[ 	]*(->|"|[0-9]+>[ 	-]*Build:[ 	0-9]+ ms[ 	]*)?[ 	]*(([^"]*[/\\])?(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)))("|,| |$)]
+        ignore line: [Change Dir: '/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/cmake-build-release/CMakeFiles/CMakeScratch/TryCompile-srLQEi']
+        ignore line: []
+        ignore line: [Run Build Command(s): /opt/clion/2026.1.5.2/bin/cmake/linux/x64/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_1d31c/fast]
+        ignore line: [/usr/bin/gmake  -f CMakeFiles/cmTC_1d31c.dir/build.make CMakeFiles/cmTC_1d31c.dir/build]
+        ignore line: [gmake[1]: Entering directory '/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/cmake-build-release/CMakeFiles/CMakeScratch/TryCompile-srLQEi']
+        ignore line: [Building CXX object CMakeFiles/cmTC_1d31c.dir/CMakeCXXCompilerABI.cpp.o]
+        ignore line: [/usr/bin/c++   -fdiagnostics-color=always   -v -o CMakeFiles/cmTC_1d31c.dir/CMakeCXXCompilerABI.cpp.o -c /opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeCXXCompilerABI.cpp]
+        ignore line: [Using built-in specs.]
+        ignore line: [COLLECT_GCC=/usr/bin/c++]
+        ignore line: [OFFLOAD_TARGET_NAMES=nvptx-none]
+        ignore line: [OFFLOAD_TARGET_DEFAULT=1]
+        ignore line: [Target: x86_64-redhat-linux]
+        ignore line: [Configured with: ../configure --enable-bootstrap --enable-languages=c c++ fortran lto --prefix=/usr --mandir=/usr/share/man --infodir=/usr/share/info --with-bugurl=https://bugs.rockylinux.org/ --enable-shared --enable-threads=posix --enable-checking=release --enable-multilib --with-system-zlib --enable-__cxa_atexit --disable-libunwind-exceptions --enable-gnu-unique-object --enable-linker-build-id --with-gcc-major-version-only --with-linker-hash-style=gnu --enable-plugin --enable-initfini-array --with-isl --disable-libmpx --enable-offload-targets=nvptx-none --without-cuda-driver --enable-gnu-indirect-function --enable-cet --with-tune=generic --with-arch_32=x86-64 --build=x86_64-redhat-linux]
+        ignore line: [Thread model: posix]
+        ignore line: [gcc version 8.5.0 20210514 (Red Hat 8.5.0-30) (GCC) ]
+        ignore line: [COLLECT_GCC_OPTIONS='-fdiagnostics-color=always' '-v' '-o' 'CMakeFiles/cmTC_1d31c.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64']
+        ignore line: [ /usr/libexec/gcc/x86_64-redhat-linux/8/cc1plus -quiet -v -D_GNU_SOURCE /opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpbase CMakeCXXCompilerABI.cpp -mtune=generic -march=x86-64 -auxbase-strip CMakeFiles/cmTC_1d31c.dir/CMakeCXXCompilerABI.cpp.o -version -fdiagnostics-color=always -o /tmp/ccfI2UKP.s]
+        ignore line: [GNU C++14 (GCC) version 8.5.0 20210514 (Red Hat 8.5.0-30) (x86_64-redhat-linux)]
+        ignore line: [	compiled by GNU C version 8.5.0 20210514 (Red Hat 8.5.0-30)  GMP version 6.1.2  MPFR version 3.1.6-p2  MPC version 1.1.0  isl version isl-0.16.1-GMP]
+        ignore line: []
+        ignore line: [GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072]
+        ignore line: [ignoring nonexistent directory "/usr/lib/gcc/x86_64-redhat-linux/8/include-fixed"]
+        ignore line: [ignoring nonexistent directory "/usr/lib/gcc/x86_64-redhat-linux/8/../../../../x86_64-redhat-linux/include"]
+        ignore line: [#include "..." search starts here:]
+        ignore line: [#include <...> search starts here:]
+        ignore line: [ /usr/lib/gcc/x86_64-redhat-linux/8/../../../../include/c++/8]
+        ignore line: [ /usr/lib/gcc/x86_64-redhat-linux/8/../../../../include/c++/8/x86_64-redhat-linux]
+        ignore line: [ /usr/lib/gcc/x86_64-redhat-linux/8/../../../../include/c++/8/backward]
+        ignore line: [ /usr/lib/gcc/x86_64-redhat-linux/8/include]
+        ignore line: [ /usr/local/include]
+        ignore line: [ /usr/include]
+        ignore line: [End of search list.]
+        ignore line: [GNU C++14 (GCC) version 8.5.0 20210514 (Red Hat 8.5.0-30) (x86_64-redhat-linux)]
+        ignore line: [	compiled by GNU C version 8.5.0 20210514 (Red Hat 8.5.0-30)  GMP version 6.1.2  MPFR version 3.1.6-p2  MPC version 1.1.0  isl version isl-0.16.1-GMP]
+        ignore line: []
+        ignore line: [GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072]
+        ignore line: [Compiler executable checksum: ea5740393d0b70caa58dd99a06c18e5a]
+        ignore line: [COLLECT_GCC_OPTIONS='-fdiagnostics-color=always' '-v' '-o' 'CMakeFiles/cmTC_1d31c.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64']
+        ignore line: [ as -v --64 -o CMakeFiles/cmTC_1d31c.dir/CMakeCXXCompilerABI.cpp.o /tmp/ccfI2UKP.s]
+        ignore line: [GNU assembler version 2.30 (x86_64-redhat-linux) using BFD version version 2.30-128.el8_10]
+        ignore line: [COMPILER_PATH=/usr/libexec/gcc/x86_64-redhat-linux/8/:/usr/libexec/gcc/x86_64-redhat-linux/8/:/usr/libexec/gcc/x86_64-redhat-linux/:/usr/lib/gcc/x86_64-redhat-linux/8/:/usr/lib/gcc/x86_64-redhat-linux/]
+        ignore line: [LIBRARY_PATH=/usr/lib/gcc/x86_64-redhat-linux/8/:/usr/lib/gcc/x86_64-redhat-linux/8/../../../../lib64/:/lib/../lib64/:/usr/lib/../lib64/:/usr/lib/gcc/x86_64-redhat-linux/8/../../../:/lib/:/usr/lib/]
+        ignore line: [COLLECT_GCC_OPTIONS='-fdiagnostics-color=always' '-v' '-o' 'CMakeFiles/cmTC_1d31c.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64']
+        ignore line: [Linking CXX executable cmTC_1d31c]
+        ignore line: [/opt/clion/2026.1.5.2/bin/cmake/linux/x64/bin/cmake -E cmake_link_script CMakeFiles/cmTC_1d31c.dir/link.txt --verbose=1]
+        ignore line: [Using built-in specs.]
+        ignore line: [COLLECT_GCC=/usr/bin/c++]
+        ignore line: [COLLECT_LTO_WRAPPER=/usr/libexec/gcc/x86_64-redhat-linux/8/lto-wrapper]
+        ignore line: [OFFLOAD_TARGET_NAMES=nvptx-none]
+        ignore line: [OFFLOAD_TARGET_DEFAULT=1]
+        ignore line: [Target: x86_64-redhat-linux]
+        ignore line: [Configured with: ../configure --enable-bootstrap --enable-languages=c c++ fortran lto --prefix=/usr --mandir=/usr/share/man --infodir=/usr/share/info --with-bugurl=https://bugs.rockylinux.org/ --enable-shared --enable-threads=posix --enable-checking=release --enable-multilib --with-system-zlib --enable-__cxa_atexit --disable-libunwind-exceptions --enable-gnu-unique-object --enable-linker-build-id --with-gcc-major-version-only --with-linker-hash-style=gnu --enable-plugin --enable-initfini-array --with-isl --disable-libmpx --enable-offload-targets=nvptx-none --without-cuda-driver --enable-gnu-indirect-function --enable-cet --with-tune=generic --with-arch_32=x86-64 --build=x86_64-redhat-linux]
+        ignore line: [Thread model: posix]
+        ignore line: [gcc version 8.5.0 20210514 (Red Hat 8.5.0-30) (GCC) ]
+        ignore line: [COMPILER_PATH=/usr/libexec/gcc/x86_64-redhat-linux/8/:/usr/libexec/gcc/x86_64-redhat-linux/8/:/usr/libexec/gcc/x86_64-redhat-linux/:/usr/lib/gcc/x86_64-redhat-linux/8/:/usr/lib/gcc/x86_64-redhat-linux/]
+        ignore line: [LIBRARY_PATH=/usr/lib/gcc/x86_64-redhat-linux/8/:/usr/lib/gcc/x86_64-redhat-linux/8/../../../../lib64/:/lib/../lib64/:/usr/lib/../lib64/:/usr/lib/gcc/x86_64-redhat-linux/8/../../../:/lib/:/usr/lib/]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_1d31c' '-shared-libgcc' '-mtune=generic' '-march=x86-64']
+        link line: [ /usr/libexec/gcc/x86_64-redhat-linux/8/collect2 -plugin /usr/libexec/gcc/x86_64-redhat-linux/8/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-redhat-linux/8/lto-wrapper -plugin-opt=-fresolution=/tmp/cc169tc1.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --no-add-needed --eh-frame-hdr --hash-style=gnu -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -o cmTC_1d31c /usr/lib/gcc/x86_64-redhat-linux/8/../../../../lib64/crt1.o /usr/lib/gcc/x86_64-redhat-linux/8/../../../../lib64/crti.o /usr/lib/gcc/x86_64-redhat-linux/8/crtbegin.o -L/usr/lib/gcc/x86_64-redhat-linux/8 -L/usr/lib/gcc/x86_64-redhat-linux/8/../../../../lib64 -L/lib/../lib64 -L/usr/lib/../lib64 -L/usr/lib/gcc/x86_64-redhat-linux/8/../../.. -v CMakeFiles/cmTC_1d31c.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-redhat-linux/8/crtend.o /usr/lib/gcc/x86_64-redhat-linux/8/../../../../lib64/crtn.o]
+          arg [/usr/libexec/gcc/x86_64-redhat-linux/8/collect2] ==> ignore
+          arg [-plugin] ==> ignore
+          arg [/usr/libexec/gcc/x86_64-redhat-linux/8/liblto_plugin.so] ==> ignore
+          arg [-plugin-opt=/usr/libexec/gcc/x86_64-redhat-linux/8/lto-wrapper] ==> ignore
+          arg [-plugin-opt=-fresolution=/tmp/cc169tc1.res] ==> ignore
+          arg [-plugin-opt=-pass-through=-lgcc_s] ==> ignore
+          arg [-plugin-opt=-pass-through=-lgcc] ==> ignore
+          arg [-plugin-opt=-pass-through=-lc] ==> ignore
+          arg [-plugin-opt=-pass-through=-lgcc_s] ==> ignore
+          arg [-plugin-opt=-pass-through=-lgcc] ==> ignore
+          arg [--build-id] ==> ignore
+          arg [--no-add-needed] ==> ignore
+          arg [--eh-frame-hdr] ==> ignore
+          arg [--hash-style=gnu] ==> ignore
+          arg [-m] ==> ignore
+          arg [elf_x86_64] ==> ignore
+          arg [-dynamic-linker] ==> ignore
+          arg [/lib64/ld-linux-x86-64.so.2] ==> ignore
+          arg [-o] ==> ignore
+          arg [cmTC_1d31c] ==> ignore
+          arg [/usr/lib/gcc/x86_64-redhat-linux/8/../../../../lib64/crt1.o] ==> obj [/usr/lib/gcc/x86_64-redhat-linux/8/../../../../lib64/crt1.o]
+          arg [/usr/lib/gcc/x86_64-redhat-linux/8/../../../../lib64/crti.o] ==> obj [/usr/lib/gcc/x86_64-redhat-linux/8/../../../../lib64/crti.o]
+          arg [/usr/lib/gcc/x86_64-redhat-linux/8/crtbegin.o] ==> obj [/usr/lib/gcc/x86_64-redhat-linux/8/crtbegin.o]
+          arg [-L/usr/lib/gcc/x86_64-redhat-linux/8] ==> dir [/usr/lib/gcc/x86_64-redhat-linux/8]
+          arg [-L/usr/lib/gcc/x86_64-redhat-linux/8/../../../../lib64] ==> dir [/usr/lib/gcc/x86_64-redhat-linux/8/../../../../lib64]
+          arg [-L/lib/../lib64] ==> dir [/lib/../lib64]
+          arg [-L/usr/lib/../lib64] ==> dir [/usr/lib/../lib64]
+          arg [-L/usr/lib/gcc/x86_64-redhat-linux/8/../../..] ==> dir [/usr/lib/gcc/x86_64-redhat-linux/8/../../..]
+          arg [-v] ==> ignore
+          arg [CMakeFiles/cmTC_1d31c.dir/CMakeCXXCompilerABI.cpp.o] ==> ignore
+          arg [-lstdc++] ==> lib [stdc++]
+          arg [-lm] ==> lib [m]
+          arg [-lgcc_s] ==> lib [gcc_s]
+          arg [-lgcc] ==> lib [gcc]
+          arg [-lc] ==> lib [c]
+          arg [-lgcc_s] ==> lib [gcc_s]
+          arg [-lgcc] ==> lib [gcc]
+          arg [/usr/lib/gcc/x86_64-redhat-linux/8/crtend.o] ==> obj [/usr/lib/gcc/x86_64-redhat-linux/8/crtend.o]
+          arg [/usr/lib/gcc/x86_64-redhat-linux/8/../../../../lib64/crtn.o] ==> obj [/usr/lib/gcc/x86_64-redhat-linux/8/../../../../lib64/crtn.o]
+        ignore line: [collect2 version 8.5.0 20210514 (Red Hat 8.5.0-30)]
+        ignore line: [/usr/bin/ld -plugin /usr/libexec/gcc/x86_64-redhat-linux/8/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-redhat-linux/8/lto-wrapper -plugin-opt=-fresolution=/tmp/cc169tc1.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --no-add-needed --eh-frame-hdr --hash-style=gnu -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -o cmTC_1d31c /usr/lib/gcc/x86_64-redhat-linux/8/../../../../lib64/crt1.o /usr/lib/gcc/x86_64-redhat-linux/8/../../../../lib64/crti.o /usr/lib/gcc/x86_64-redhat-linux/8/crtbegin.o -L/usr/lib/gcc/x86_64-redhat-linux/8 -L/usr/lib/gcc/x86_64-redhat-linux/8/../../../../lib64 -L/lib/../lib64 -L/usr/lib/../lib64 -L/usr/lib/gcc/x86_64-redhat-linux/8/../../.. -v CMakeFiles/cmTC_1d31c.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-redhat-linux/8/crtend.o /usr/lib/gcc/x86_64-redhat-linux/8/../../../../lib64/crtn.o]
+        linker tool for 'CXX': /usr/bin/ld
+        collapse obj [/usr/lib/gcc/x86_64-redhat-linux/8/../../../../lib64/crt1.o] ==> [/usr/lib64/crt1.o]
+        collapse obj [/usr/lib/gcc/x86_64-redhat-linux/8/../../../../lib64/crti.o] ==> [/usr/lib64/crti.o]
+        collapse obj [/usr/lib/gcc/x86_64-redhat-linux/8/../../../../lib64/crtn.o] ==> [/usr/lib64/crtn.o]
+        collapse library dir [/usr/lib/gcc/x86_64-redhat-linux/8] ==> [/usr/lib/gcc/x86_64-redhat-linux/8]
+        collapse library dir [/usr/lib/gcc/x86_64-redhat-linux/8/../../../../lib64] ==> [/usr/lib64]
+        collapse library dir [/lib/../lib64] ==> [/lib64]
+        collapse library dir [/usr/lib/../lib64] ==> [/usr/lib64]
+        collapse library dir [/usr/lib/gcc/x86_64-redhat-linux/8/../../..] ==> [/usr/lib]
+        implicit libs: [stdc++;m;gcc_s;gcc;c;gcc_s;gcc]
+        implicit objs: [/usr/lib64/crt1.o;/usr/lib64/crti.o;/usr/lib/gcc/x86_64-redhat-linux/8/crtbegin.o;/usr/lib/gcc/x86_64-redhat-linux/8/crtend.o;/usr/lib64/crtn.o]
+        implicit dirs: [/usr/lib/gcc/x86_64-redhat-linux/8;/usr/lib64;/lib64;/usr/lib]
+        implicit fwks: []
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/Internal/CMakeDetermineLinkerId.cmake:38 (message)"
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeDetermineCompilerABI.cmake:299 (cmake_determine_linker_id)"
+      - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64/share/cmake-4.2/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:15 (project)"
+    message: |
+      Running the CXX compiler's linker: "/usr/bin/ld" "-v"
+      GNU ld version 2.30-128.el8_10
+  -
+    kind: "find_package-v1"
+    backtrace:
+      - "CMakeLists.txt:24 (find_package)"
+    name: "SDL2"
+    configs:
+      -
+        filename: "SDL2Config.cmake"
+        kind: "cmake"
+      -
+        filename: "sdl2-config.cmake"
+        kind: "cmake"
+    version_request:
+      exact: false
+    settings:
+      required: "required_explicit"
+      quiet: false
+      global: false
+      policy_scope: true
+      bypass_provider: false
+      names:
+        - "SDL2"
+      path_suffixes:
+        - ""
+      paths:
+        CMAKE_FIND_USE_CMAKE_PATH: true
+        CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+        CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+        CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+        CMAKE_FIND_USE_INSTALL_PREFIX: true
+        CMAKE_FIND_USE_PACKAGE_ROOT_PATH: true
+        CMAKE_FIND_USE_CMAKE_PACKAGE_REGISTRY: true
+        CMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY: true
+        CMAKE_FIND_ROOT_PATH_MODE: "BOTH"
+    candidates:
+      -
+        path: "/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/C:/Users/azale/Documents/SDL2-2.32.10/x86_64-w64-mingw32/lib/cmake/SDL2/SDL2Config.cmake"
+        mode: "none?"
+        reason: "no_exist"
+      -
+        path: "/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/C:/Users/azale/Documents/SDL2-2.32.10/x86_64-w64-mingw32/lib/cmake/SDL2/sdl2-config.cmake"
+        mode: "none?"
+        reason: "no_exist"
+      -
+        path: "/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/cmake-build-release/CMakeFiles/pkgRedirects/SDL2Config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/cmake-build-release/CMakeFiles/pkgRedirects/sdl2-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/my24052/SDL2Config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/my24052/sdl2-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/local/cuda-13.0/SDL2Config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/local/cuda-13.0/sdl2-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/share/Modules/SDL2Config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/share/Modules/sdl2-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/local/SDL2Config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/local/sdl2-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/SDL2Config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/sdl2-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/lib64/cmake/SDL2/SDL2Config.cmake"
+        mode: "config"
+        reason: "no_exist"
+    found:
+      path: "/usr/lib64/cmake/SDL2/sdl2-config.cmake"
+      mode: "config"
+      version: ""
+    search_context:
+      ENV{PATH}:
+        - "/home/my24052/bin"
+        - "/usr/local/cuda-13.0/bin"
+        - "/home/my24052/bin"
+        - "/usr/share/Modules/bin"
+        - "/usr/local/cuda-13.0/bin"
+        - "/usr/local/bin"
+        - "/usr/local/sbin"
+        - "/usr/bin"
+        - "/usr/sbin"
+        - "/opt/puppetlabs/bin"
+        - "/var/lib/snapd/snap/bin"
+        - "/opt/software/bin"
+        - "/opt/clion/2026.1.5.2/bin/ninja/linux/x64"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/opt/clion/2026.1.5.2/bin/cmake/linux/x64"
+        - "/usr/local"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+...

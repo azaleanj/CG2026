@@ -1,0 +1,4 @@
+Cannot generate into /home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/cmake-build-windows-debug
+It is already used for project C:/Users/azale/Documents/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject
+
+Please either delete it manually or select another generation directory

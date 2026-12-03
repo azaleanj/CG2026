@@ -1,0 +1,110 @@
+[
+{
+  "directory": "/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/cmake-build-release",
+  "command": "/usr/bin/c++  -I/usr/include/SDL2 -I\"/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/libs/glm-0.9.7.2\" -I\"/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/libs/sdw\" -O3 -DNDEBUG -std=gnu++11 -fdiagnostics-color=always -Wall -Wextra -Wcast-align -Wfatal-errors -Werror=return-type -Wno-unused-parameter -Wno-unused-variable -Wno-ignored-attributes -O3 -march=native -mtune=native -o CMakeFiles/RenderProject.dir/libs/sdw/CanvasPoint.cpp.o -c \"/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/libs/sdw/CanvasPoint.cpp\"",
+  "file": "/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/libs/sdw/CanvasPoint.cpp",
+  "output": "CMakeFiles/RenderProject.dir/libs/sdw/CanvasPoint.cpp.o"
+},
+{
+  "directory": "/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/cmake-build-release",
+  "command": "/usr/bin/c++  -I/usr/include/SDL2 -I\"/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/libs/glm-0.9.7.2\" -I\"/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/libs/sdw\" -O3 -DNDEBUG -std=gnu++11 -fdiagnostics-color=always -Wall -Wextra -Wcast-align -Wfatal-errors -Werror=return-type -Wno-unused-parameter -Wno-unused-variable -Wno-ignored-attributes -O3 -march=native -mtune=native -o CMakeFiles/RenderProject.dir/libs/sdw/CanvasTriangle.cpp.o -c \"/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/libs/sdw/CanvasTriangle.cpp\"",
+  "file": "/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/libs/sdw/CanvasTriangle.cpp",
+  "output": "CMakeFiles/RenderProject.dir/libs/sdw/CanvasTriangle.cpp.o"
+},
+{
+  "directory": "/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/cmake-build-release",
+  "command": "/usr/bin/c++  -I/usr/include/SDL2 -I\"/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/libs/glm-0.9.7.2\" -I\"/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/libs/sdw\" -O3 -DNDEBUG -std=gnu++11 -fdiagnostics-color=always -Wall -Wextra -Wcast-align -Wfatal-errors -Werror=return-type -Wno-unused-parameter -Wno-unused-variable -Wno-ignored-attributes -O3 -march=native -mtune=native -o CMakeFiles/RenderProject.dir/libs/sdw/Colour.cpp.o -c \"/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/libs/sdw/Colour.cpp\"",
+  "file": "/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/libs/sdw/Colour.cpp",
+  "output": "CMakeFiles/RenderProject.dir/libs/sdw/Colour.cpp.o"
+},
+{
+  "directory": "/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/cmake-build-release",
+  "command": "/usr/bin/c++  -I/usr/include/SDL2 -I\"/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/libs/glm-0.9.7.2\" -I\"/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/libs/sdw\" -O3 -DNDEBUG -std=gnu++11 -fdiagnostics-color=always -Wall -Wextra -Wcast-align -Wfatal-errors -Werror=return-type -Wno-unused-parameter -Wno-unused-variable -Wno-ignored-attributes -O3 -march=native -mtune=native -o CMakeFiles/RenderProject.dir/libs/sdw/DrawingWindow.cpp.o -c \"/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/libs/sdw/DrawingWindow.cpp\"",
+  "file": "/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/libs/sdw/DrawingWindow.cpp",
+  "output": "CMakeFiles/RenderProject.dir/libs/sdw/DrawingWindow.cpp.o"
+},
+{
+  "directory": "/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/cmake-build-release",
+  "command": "/usr/bin/c++  -I/usr/include/SDL2 -I\"/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/libs/glm-0.9.7.2\" -I\"/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/libs/sdw\" -O3 -DNDEBUG -std=gnu++11 -fdiagnostics-color=always -Wall -Wextra -Wcast-align -Wfatal-errors -Werror=return-type -Wno-unused-parameter -Wno-unused-variable -Wno-ignored-attributes -O3 -march=native -mtune=native -o CMakeFiles/RenderProject.dir/libs/sdw/ModelTriangle.cpp.o -c \"/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/libs/sdw/ModelTriangle.cpp\"",
+  "file": "/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/libs/sdw/ModelTriangle.cpp",
+  "output": "CMakeFiles/RenderProject.dir/libs/sdw/ModelTriangle.cpp.o"
+},
+{
+  "directory": "/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/cmake-build-release",
+  "command": "/usr/bin/c++  -I/usr/include/SDL2 -I\"/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/libs/glm-0.9.7.2\" -I\"/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/libs/sdw\" -O3 -DNDEBUG -std=gnu++11 -fdiagnostics-color=always -Wall -Wextra -Wcast-align -Wfatal-errors -Werror=return-type -Wno-unused-parameter -Wno-unused-variable -Wno-ignored-attributes -O3 -march=native -mtune=native -o CMakeFiles/RenderProject.dir/libs/sdw/RayTriangleIntersection.cpp.o -c \"/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/libs/sdw/RayTriangleIntersection.cpp\"",
+  "file": "/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/libs/sdw/RayTriangleIntersection.cpp",
+  "output": "CMakeFiles/RenderProject.dir/libs/sdw/RayTriangleIntersection.cpp.o"
+},
+{
+  "directory": "/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/cmake-build-release",
+  "command": "/usr/bin/c++  -I/usr/include/SDL2 -I\"/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/libs/glm-0.9.7.2\" -I\"/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/libs/sdw\" -O3 -DNDEBUG -std=gnu++11 -fdiagnostics-color=always -Wall -Wextra -Wcast-align -Wfatal-errors -Werror=return-type -Wno-unused-parameter -Wno-unused-variable -Wno-ignored-attributes -O3 -march=native -mtune=native -o CMakeFiles/RenderProject.dir/libs/sdw/TextureMap.cpp.o -c \"/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/libs/sdw/TextureMap.cpp\"",
+  "file": "/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/libs/sdw/TextureMap.cpp",
+  "output": "CMakeFiles/RenderProject.dir/libs/sdw/TextureMap.cpp.o"
+},
+{
+  "directory": "/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/cmake-build-release",
+  "command": "/usr/bin/c++  -I/usr/include/SDL2 -I\"/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/libs/glm-0.9.7.2\" -I\"/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/libs/sdw\" -O3 -DNDEBUG -std=gnu++11 -fdiagnostics-color=always -Wall -Wextra -Wcast-align -Wfatal-errors -Werror=return-type -Wno-unused-parameter -Wno-unused-variable -Wno-ignored-attributes -O3 -march=native -mtune=native -o CMakeFiles/RenderProject.dir/libs/sdw/TexturePoint.cpp.o -c \"/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/libs/sdw/TexturePoint.cpp\"",
+  "file": "/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/libs/sdw/TexturePoint.cpp",
+  "output": "CMakeFiles/RenderProject.dir/libs/sdw/TexturePoint.cpp.o"
+},
+{
+  "directory": "/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/cmake-build-release",
+  "command": "/usr/bin/c++  -I/usr/include/SDL2 -I\"/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/libs/glm-0.9.7.2\" -I\"/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/libs/sdw\" -O3 -DNDEBUG -std=gnu++11 -fdiagnostics-color=always -Wall -Wextra -Wcast-align -Wfatal-errors -Werror=return-type -Wno-unused-parameter -Wno-unused-variable -Wno-ignored-attributes -O3 -march=native -mtune=native -o CMakeFiles/RenderProject.dir/libs/sdw/Utils.cpp.o -c \"/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/libs/sdw/Utils.cpp\"",
+  "file": "/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/libs/sdw/Utils.cpp",
+  "output": "CMakeFiles/RenderProject.dir/libs/sdw/Utils.cpp.o"
+},
+{
+  "directory": "/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/cmake-build-release",
+  "command": "/usr/bin/c++  -I/usr/include/SDL2 -I\"/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/libs/glm-0.9.7.2\" -I\"/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/libs/sdw\" -O3 -DNDEBUG -std=gnu++11 -fdiagnostics-color=always -Wall -Wextra -Wcast-align -Wfatal-errors -Werror=return-type -Wno-unused-parameter -Wno-unused-variable -Wno-ignored-attributes -O3 -march=native -mtune=native -o CMakeFiles/RenderProject.dir/src/BlueNoiseRenderer.cpp.o -c \"/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/src/BlueNoiseRenderer.cpp\"",
+  "file": "/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/src/BlueNoiseRenderer.cpp",
+  "output": "CMakeFiles/RenderProject.dir/src/BlueNoiseRenderer.cpp.o"
+},
+{
+  "directory": "/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/cmake-build-release",
+  "command": "/usr/bin/c++  -I/usr/include/SDL2 -I\"/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/libs/glm-0.9.7.2\" -I\"/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/libs/sdw\" -O3 -DNDEBUG -std=gnu++11 -fdiagnostics-color=always -Wall -Wextra -Wcast-align -Wfatal-errors -Werror=return-type -Wno-unused-parameter -Wno-unused-variable -Wno-ignored-attributes -O3 -march=native -mtune=native -o CMakeFiles/RenderProject.dir/src/ColourSpectrumRenderer.cpp.o -c \"/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/src/ColourSpectrumRenderer.cpp\"",
+  "file": "/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/src/ColourSpectrumRenderer.cpp",
+  "output": "CMakeFiles/RenderProject.dir/src/ColourSpectrumRenderer.cpp.o"
+},
+{
+  "directory": "/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/cmake-build-release",
+  "command": "/usr/bin/c++  -I/usr/include/SDL2 -I\"/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/libs/glm-0.9.7.2\" -I\"/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/libs/sdw\" -O3 -DNDEBUG -std=gnu++11 -fdiagnostics-color=always -Wall -Wextra -Wcast-align -Wfatal-errors -Werror=return-type -Wno-unused-parameter -Wno-unused-variable -Wno-ignored-attributes -O3 -march=native -mtune=native -o CMakeFiles/RenderProject.dir/src/FileLoader.cpp.o -c \"/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/src/FileLoader.cpp\"",
+  "file": "/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/src/FileLoader.cpp",
+  "output": "CMakeFiles/RenderProject.dir/src/FileLoader.cpp.o"
+},
+{
+  "directory": "/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/cmake-build-release",
+  "command": "/usr/bin/c++  -I/usr/include/SDL2 -I\"/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/libs/glm-0.9.7.2\" -I\"/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/libs/sdw\" -O3 -DNDEBUG -std=gnu++11 -fdiagnostics-color=always -Wall -Wextra -Wcast-align -Wfatal-errors -Werror=return-type -Wno-unused-parameter -Wno-unused-variable -Wno-ignored-attributes -O3 -march=native -mtune=native -o CMakeFiles/RenderProject.dir/src/MainApplication.cpp.o -c \"/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/src/MainApplication.cpp\"",
+  "file": "/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/src/MainApplication.cpp",
+  "output": "CMakeFiles/RenderProject.dir/src/MainApplication.cpp.o"
+},
+{
+  "directory": "/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/cmake-build-release",
+  "command": "/usr/bin/c++  -I/usr/include/SDL2 -I\"/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/libs/glm-0.9.7.2\" -I\"/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/libs/sdw\" -O3 -DNDEBUG -std=gnu++11 -fdiagnostics-color=always -Wall -Wextra -Wcast-align -Wfatal-errors -Werror=return-type -Wno-unused-parameter -Wno-unused-variable -Wno-ignored-attributes -O3 -march=native -mtune=native -o CMakeFiles/RenderProject.dir/src/RasterisedRenderer.cpp.o -c \"/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/src/RasterisedRenderer.cpp\"",
+  "file": "/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/src/RasterisedRenderer.cpp",
+  "output": "CMakeFiles/RenderProject.dir/src/RasterisedRenderer.cpp.o"
+},
+{
+  "directory": "/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/cmake-build-release",
+  "command": "/usr/bin/c++  -I/usr/include/SDL2 -I\"/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/libs/glm-0.9.7.2\" -I\"/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/libs/sdw\" -O3 -DNDEBUG -std=gnu++11 -fdiagnostics-color=always -Wall -Wextra -Wcast-align -Wfatal-errors -Werror=return-type -Wno-unused-parameter -Wno-unused-variable -Wno-ignored-attributes -O3 -march=native -mtune=native -o CMakeFiles/RenderProject.dir/src/RayTracedRenderer.cpp.o -c \"/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/src/RayTracedRenderer.cpp\"",
+  "file": "/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/src/RayTracedRenderer.cpp",
+  "output": "CMakeFiles/RenderProject.dir/src/RayTracedRenderer.cpp.o"
+},
+{
+  "directory": "/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/cmake-build-release",
+  "command": "/usr/bin/c++  -I/usr/include/SDL2 -I\"/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/libs/glm-0.9.7.2\" -I\"/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/libs/sdw\" -O3 -DNDEBUG -std=gnu++11 -fdiagnostics-color=always -Wall -Wextra -Wcast-align -Wfatal-errors -Werror=return-type -Wno-unused-parameter -Wno-unused-variable -Wno-ignored-attributes -O3 -march=native -mtune=native -o CMakeFiles/RenderProject.dir/src/RedNoiseRenderer.cpp.o -c \"/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/src/RedNoiseRenderer.cpp\"",
+  "file": "/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/src/RedNoiseRenderer.cpp",
+  "output": "CMakeFiles/RenderProject.dir/src/RedNoiseRenderer.cpp.o"
+},
+{
+  "directory": "/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/cmake-build-release",
+  "command": "/usr/bin/c++  -I/usr/include/SDL2 -I\"/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/libs/glm-0.9.7.2\" -I\"/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/libs/sdw\" -O3 -DNDEBUG -std=gnu++11 -fdiagnostics-color=always -Wall -Wextra -Wcast-align -Wfatal-errors -Werror=return-type -Wno-unused-parameter -Wno-unused-variable -Wno-ignored-attributes -O3 -march=native -mtune=native -o CMakeFiles/RenderProject.dir/src/Renderer.cpp.o -c \"/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/src/Renderer.cpp\"",
+  "file": "/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/src/Renderer.cpp",
+  "output": "CMakeFiles/RenderProject.dir/src/Renderer.cpp.o"
+},
+{
+  "directory": "/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/cmake-build-release",
+  "command": "/usr/bin/c++  -I/usr/include/SDL2 -I\"/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/libs/glm-0.9.7.2\" -I\"/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/libs/sdw\" -O3 -DNDEBUG -std=gnu++11 -fdiagnostics-color=always -Wall -Wextra -Wcast-align -Wfatal-errors -Werror=return-type -Wno-unused-parameter -Wno-unused-variable -Wno-ignored-attributes -O3 -march=native -mtune=native -o CMakeFiles/RenderProject.dir/src/WireframeRenderer.cpp.o -c \"/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/src/WireframeRenderer.cpp\"",
+  "file": "/home/my24052/CG2026/Weekly Workbooks/01 Introduction and Orientation/extras/RenderProject/src/WireframeRenderer.cpp",
+  "output": "CMakeFiles/RenderProject.dir/src/WireframeRenderer.cpp.o"
+}
+]
