@@ -154,7 +154,10 @@ void handleEvent(SDL_Event event, DrawingWindow &window) {
 		else if (event.key.keysym.sym == SDLK_p) lightPosition.z += 0.3;
 
 		else if (event.key.keysym.sym == SDLK_h) {raytraced.softShadows = !raytraced.softShadows;}
-		else if (event.key.keysym.sym == SDLK_b) {raytraced.depthOfField = !raytraced.depthOfField;}
+		else if (event.key.keysym.sym == SDLK_b) {
+			raytraced.depthOfField = !raytraced.depthOfField;
+			std::cout << "depth of field on"<<std::endl;
+		}
 		else if (event.key.keysym.sym == SDLK_n) {raytraced.apertureMask = (raytraced.apertureMask +1)% 2;}
 
 		else if (event.key.keysym.sym == SDLK_t) {
