@@ -419,7 +419,7 @@ uint32_t RayTracedRenderer::drawRay(glm::vec3 rayOrigin, glm::vec3 rayDirection)
     float ambient = 0.2f;
 
 
-if (validSphere) {
+if (validSphere && (mirrorReflections || triangle.colour.name != "Mirror")) {
     glm::vec3 reflectionNormal = glm::normalize(w * normalv0 + u * normalv1 + v * normalv2);
     glm::vec3 reflectionDirection = glm::normalize(calculateReflectionVector(rayDirection, reflectionNormal));
 
@@ -488,7 +488,9 @@ if (validSphere) {
     int baseBlue = (baseColour >> 0) & 0xFF;
 
     //sphere colour alrd reflected frm our helper
-    float outputBrightness = validSphere ? 1.0f : brightness;
+    const bool usesReflection = validSphere && (mirrorReflections || triangle.colour.name != "Mirror");
+
+    const float outputBrightness = usesReflection ? 1.0f : brightness;
 
     int red = glm::clamp(baseRed * outputBrightness, 0.0f, 255.0f);
     int green = glm::clamp(baseGreen * outputBrightness, 0.0f, 255.0f);
@@ -583,7 +585,13 @@ void RayTracedRenderer::draw (DrawingWindow &window){
                 for (glm::vec3& vertex : triangle.vertices) {
                     vertex += position;
                 }
-                triangle.colour = sphereMaterials[sphereIndex];
+                const Colour& finish = sphereMaterials[sphereIndex];
+
+                if (finish.name == "Mirror") {
+                    triangle.colour.name = finish.name;//mark as mirror
+                } else {
+                    triangle.colour = finish;
+                }
             }
 
             std::vector<std::array<int, 3>> placedIds = sphereIds;

@@ -20,6 +20,7 @@ public:
     bool loadScene = false;
     bool checkShadow(RayTriangleIntersection& surfacePoint);
     bool softShadows = false;
+    bool mirrorReflections = true;
 
     std::vector<std::array<int,3>> triangleVertexIndices;
     std::vector<glm::vec3> vertexNormals;
