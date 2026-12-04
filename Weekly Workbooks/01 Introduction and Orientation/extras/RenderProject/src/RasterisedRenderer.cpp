@@ -137,18 +137,52 @@ RasterisedRenderer::SplitTriangle RasterisedRenderer::makeSplitTriangle(CanvasTr
     return split;
 }
 
-void RasterisedRenderer::drawFilledTriangle(DrawingWindow &window, CanvasTriangle canvasTriangle, Colour triangleColour){
+void RasterisedRenderer::drawHorizontalSpan(DrawingWindow &window, CanvasPoint left, CanvasPoint right, uint32_t pixelColour) {//optimise
 
-    SplitTriangle split = makeSplitTriangle(canvasTriangle);
+    if (!std::isfinite(left.x) || !std::isfinite(right.x) || !std::isfinite(left.y)) {
+        return;
+        }
 
-    for (int i=0; i<=split.rowsAB; i++){
-        drawLine(window, split.leftUpperEdge[i],split.rightUpperEdge[i], triangleColour);
+    if (left.x > right.x) std::swap(left, right);
+    const float row = std::round(left.y);
+    if (row < 0.0f || row >= HEIGHT) return;
+
+    const int y = static_cast<int>(row);
+
+    const float first = std::max(0.0f, std::ceil(left.x));
+    const float last = std::min(static_cast<float>(WIDTH - 1), std::floor(right.x));
+
+    if (first > last) return;
+
+    const int firstX = static_cast<int>(first);
+    const int lastX = static_cast<int>(last);
+    const float spanWidth = right.x - left.x;
+    const float depthChange = right.depth - left.depth;
+
+    for (int x = firstX; x <= lastX; ++x) {
+        //use ori endpoints
+        const float t = spanWidth > 0.0f ? (x - left.x) / spanWidth : 0.0f;
+        const float depth = left.depth + t * depthChange;
+
+        if (depth > depthBuffer[y][x]) {
+            depthBuffer[y][x] = depth;
+            window.setPixelColour(x, y, pixelColour);
+        }
     }
-    for (int i=0; i<=split.rowsBC; i++){
-        drawLine(window, split.leftLowerEdge[i], split.rightLowerEdge[i], triangleColour);
+}
+
+void RasterisedRenderer::drawFilledTriangle(
+    DrawingWindow &window, CanvasTriangle canvasTriangle, Colour triangleColour) {
+
+    const uint32_t pixelColour = (static_cast<uint32_t>(triangleColour.red) << 16) + (static_cast<uint32_t>(triangleColour.green) << 8) + static_cast<uint32_t>(triangleColour.blue);
+    const SplitTriangle split = makeSplitTriangle(canvasTriangle);
+
+    for (int i = 0; i <= split.rowsAB; ++i) {
+        drawHorizontalSpan(window, split.leftUpperEdge[i], split.rightUpperEdge[i], pixelColour);
     }
-    Colour white("white", 255, 255, 255);
-    // drawTriangle(window, canvasTriangle, white);
+    for (int i = 0; i <= split.rowsBC; ++i) {
+        drawHorizontalSpan(window, split.leftLowerEdge[i], split.rightLowerEdge[i], pixelColour);
+    }
 }
 //interpolate top bottom, top right then rake start and end to find texture point
 
@@ -193,7 +227,7 @@ void RasterisedRenderer::drawTextureLine(DrawingWindow &window, const TextureMap
     }
 }
 
-void RasterisedRenderer::drawTextureMapTriangle (DrawingWindow &window, TextureMap texture, CanvasTriangle canvasTriangle){
+void RasterisedRenderer::drawTextureMapTriangle (DrawingWindow &window, const TextureMap &texture, CanvasTriangle canvasTriangle){
     SplitTriangle split = makeSplitTriangle(canvasTriangle);
 
     for (int i = 0; i<= split.rowsAB; i++){

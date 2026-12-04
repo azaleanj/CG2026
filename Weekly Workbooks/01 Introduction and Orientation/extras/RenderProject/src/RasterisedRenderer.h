@@ -37,7 +37,7 @@ public:
         CanvasPoint d;
     };
     SplitTriangle makeSplitTriangle(CanvasTriangle canvasTriangle);
-    void drawTextureMapTriangle (DrawingWindow &window, TextureMap texture, CanvasTriangle canvasTriangle);
+    void drawTextureMapTriangle (DrawingWindow &window, const TextureMap &texture, CanvasTriangle canvasTriangle);
     bool loadScene = false;
 
     std::size_t sphereFirstTriangle = 0;
@@ -45,4 +45,7 @@ public:
     std::vector<Colour> boxPalette;
     std::vector<Colour> spherePalette;
     std::vector<Colour> bunnyPalette;
+
+
+    void drawHorizontalSpan(DrawingWindow &window, CanvasPoint left, CanvasPoint right, uint32_t pixelColour);
 };
