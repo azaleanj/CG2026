@@ -204,6 +204,7 @@ uint32_t RayTracedRenderer::getSurfaceColour(const ModelTriangle& triangle, floa
 }
 
 uint32_t RayTracedRenderer::makeEnvironmentMap(glm::vec3 direction){
+    if (!environmentMapEnabled) return 0x000000u;
     direction = glm::normalize(direction);
     float pi = 3.14159265358979323846;
     float latitude = 0.5 - (asin(direction.y/ pi));
@@ -316,7 +317,7 @@ uint32_t RayTracedRenderer::drawRay(glm::vec3 rayOrigin, glm::vec3 rayDirection)
         return makeEnvironmentMap(rayDirection);
     }
 
-    bool glassBox = closestIntersection.intersectedTriangle.colour.name == "Red";
+    const bool glassBox = glassEnabled && closestIntersection.intersectedTriangle.colour.name == "Red";
     uint32_t glassReflectionColour = 0;
 
     if (glassBox){
@@ -418,8 +419,10 @@ uint32_t RayTracedRenderer::drawRay(glm::vec3 rayOrigin, glm::vec3 rayDirection)
     uint32_t baseColour = getSurfaceColour(triangle, u, v);
     float ambient = 0.2f;
 
+    const std::string& material = triangle.colour.name;
+    const bool usesReflection = validSphere && ((material == "Mirror" && mirrorReflections) || ((material == "Gold" || material == "Silver") && metallicEnabled));
 
-if (validSphere && (mirrorReflections || triangle.colour.name != "Mirror")) {
+    if (usesReflection) {
     glm::vec3 reflectionNormal = glm::normalize(w * normalv0 + u * normalv1 + v * normalv2);
     glm::vec3 reflectionDirection = glm::normalize(calculateReflectionVector(rayDirection, reflectionNormal));
 
@@ -488,8 +491,6 @@ if (validSphere && (mirrorReflections || triangle.colour.name != "Mirror")) {
     int baseBlue = (baseColour >> 0) & 0xFF;
 
     //sphere colour alrd reflected frm our helper
-    const bool usesReflection = validSphere && (mirrorReflections || triangle.colour.name != "Mirror");
-
     const float outputBrightness = usesReflection ? 1.0f : brightness;
 
     int red = glm::clamp(baseRed * outputBrightness, 0.0f, 255.0f);
@@ -733,4 +734,4 @@ void RayTracedRenderer::draw (DrawingWindow &window){
 //     }
 // }
 
-//METAL PERTUBRATION?? mirrors if else, average out colors.
+//METAL PERTURBATION mirrors if else, average out colors.

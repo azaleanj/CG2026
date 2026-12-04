@@ -138,10 +138,9 @@ RasterisedRenderer::SplitTriangle RasterisedRenderer::makeSplitTriangle(CanvasTr
 }
 
 void RasterisedRenderer::drawHorizontalSpan(DrawingWindow &window, CanvasPoint left, CanvasPoint right, uint32_t pixelColour) {//optimise
-
     if (!std::isfinite(left.x) || !std::isfinite(right.x) || !std::isfinite(left.y)) {
         return;
-        }
+    }
 
     if (left.x > right.x) std::swap(left, right);
     const float row = std::round(left.y);

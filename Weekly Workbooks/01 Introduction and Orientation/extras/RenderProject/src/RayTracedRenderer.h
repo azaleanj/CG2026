@@ -21,6 +21,9 @@ public:
     bool checkShadow(RayTriangleIntersection& surfacePoint);
     bool softShadows = false;
     bool mirrorReflections = true;
+    bool glassEnabled = true;
+    bool metallicEnabled = true;
+    bool environmentMapEnabled = true;
 
     std::vector<std::array<int,3>> triangleVertexIndices;
     std::vector<glm::vec3> vertexNormals;
