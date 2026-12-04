@@ -727,11 +727,4 @@ void RayTracedRenderer::draw (DrawingWindow &window){
 //bokeh: higher aperture, higher blurring effect. lower it is, lower blurring effect until none at all, which is
 //depth of field doesnt matter, will remain focused
 
-// glm::vec3 spherePosition(-4, -0.8, 3 );
-// for (ModelTriangle& triangle : sphereTriangles){
-//     for (glm::vec3& vertex : triangle.vertices){
-//         vertex += spherePosition;
-//     }
-// }
-
 //METAL PERTURBATION mirrors if else, average out colors.
