@@ -74,6 +74,11 @@ void RasterisedRenderer::drawTriangle(DrawingWindow &window, CanvasTriangle canv
 
 std::vector<CanvasPoint> RasterisedRenderer::interpolateCanvasPoints(CanvasPoint from, CanvasPoint to, int numberOfValues){
     std::vector<CanvasPoint> triangleEdge;
+    if (numberOfValues <= 0) return triangleEdge;
+    if (numberOfValues == 1) {
+        triangleEdge.push_back(from);
+        return triangleEdge;
+    }
     for (int i = 0; i < numberOfValues; i++){
 
         float spacingX = (to.x - from.x)/ static_cast<float>(numberOfValues - 1) ;
@@ -156,8 +161,10 @@ void RasterisedRenderer::drawTextureLine(DrawingWindow &window, const TextureMap
     int y = static_cast<int>(std::round(left.y));
 
     if (y<0 || y>=HEIGHT){return;}
+    const int firstColumn = std::max(0, static_cast<int>(std::ceil(left.x)));
+    const int lastColumn = std::min(WIDTH - 1, static_cast<int>(std::floor(right.x)));
 
-    for (int column = static_cast<int>(std::ceil(left.x)); column <= std::floor(right.x); column++)
+    for (int column = firstColumn; column <= lastColumn; column++)
     {
         float proportion = 0.0;
 
@@ -211,7 +218,8 @@ CanvasPoint RasterisedRenderer::projectVertexOntoCanvasPoint (float focalLength,
 }
 
 
-void RasterisedRenderer::drawRasterisedScene(DrawingWindow &window){
+void RasterisedRenderer::drawRasterisedScene(DrawingWindow &window)
+{
     std::vector<std::array<int, 3>> boxIds;
     std::vector<std::array<int, 3>> sphereIds;
     std::vector<std::array<int, 3>> bunnyIds;
@@ -297,16 +305,29 @@ void RasterisedRenderer::drawRasterisedScene(DrawingWindow &window){
     //makes each row (height) and keeps the depth of each pixel for that row as 0 for now
     depthBuffer.assign(HEIGHT, std::vector<float>(WIDTH, 0.0));
 
-
-    // float focalLength = 750.0;
-    // Colour white("white", 255, 255, 255);
     static TextureMap floorTexture(R"(models/texture.ppm)");
 
+    for (const ModelTriangle& triangle : triangles) {
+        bool tooClose = false;
+        for (const glm::vec3& vertex : triangle.vertices) {
+            const glm::vec3 view = (vertex - cameraPosition) * cameraOrientation;
+            if (!std::isfinite(view.z) || view.z >= -0.05f) {
+                tooClose = true;
+                break;
+            }
+        }
+        if (tooClose) continue;
+        CanvasPoint p0 = projectVertexOntoCanvasPoint(500.0f, triangle.vertices[0]);
+        CanvasPoint p1 = projectVertexOntoCanvasPoint(500.0f, triangle.vertices[1]);
+        CanvasPoint p2 = projectVertexOntoCanvasPoint(500.0f, triangle.vertices[2]);
 
-    for (ModelTriangle& triangle : triangles) {
-        CanvasPoint p0 = projectVertexOntoCanvasPoint(focalLength, triangle.vertices[0]);
-        CanvasPoint p1 = projectVertexOntoCanvasPoint(focalLength, triangle.vertices[1]);
-        CanvasPoint p2 = projectVertexOntoCanvasPoint(focalLength, triangle.vertices[2]);
+        //make sure finite
+        if (p0.depth <= 0.0f || p1.depth <= 0.0f || p2.depth <= 0.0f || !std::isfinite(p0.depth) || !std::isfinite(p1.depth) || !std::isfinite(p2.depth)) {
+            continue;
+            }
+        const float area2 = (p1.x - p0.x) * (p2.y - p0.y) - (p1.y - p0.y) * (p2.x - p0.x);
+        if (!std::isfinite(area2) || std::abs(area2) < 0.001f) continue;
+
 
         if (triangle.colour.name == "Cobbles") {
             p0.texturePoint.x = triangle.texturePoints[0].x * (floorTexture.width - 1);
@@ -328,25 +349,9 @@ void RasterisedRenderer::drawRasterisedScene(DrawingWindow &window){
         }
     }
 }
-
 void RasterisedRenderer::draw(DrawingWindow &window)
 {
     drawRasterisedScene(window);
 }
 
 
-// for (std::size_t i = 0; i < triangles.size(); i++){
-//     CanvasPoint p0 = projectVertexOntoCanvasPoint(focalLength, triangles[i].vertices[0]);
-//     CanvasPoint p1 = projectVertexOntoCanvasPoint(focalLength, triangles[i].vertices[1]);
-//     CanvasPoint p2 = projectVertexOntoCanvasPoint(focalLength, triangles[i].vertices[2]);
-//     int multiplier = 160;
-//
-//     p0.x = ((p0.x - WIDTH/2)*multiplier) + WIDTH/2;
-//     p0.y = ((p0.y - HEIGHT/2)*multiplier) + HEIGHT/2;
-//     p1.x = ((p1.x - WIDTH/2)*multiplier) + WIDTH/2;
-//     p1.y = ((p1.y - HEIGHT/2)*multiplier) + HEIGHT/2;
-//     p2.x = ((p2.x - WIDTH/2)*multiplier) + WIDTH/2;
-//     p2.y = ((p2.y - HEIGHT/2)*multiplier) + HEIGHT/2;
-//
-//     CanvasTriangle triangle(p0, p1, p2);
-//     drawFilledTriangle(window, triangle, triangles[i].colour);
