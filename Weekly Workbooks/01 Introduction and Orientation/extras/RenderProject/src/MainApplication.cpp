@@ -10,8 +10,8 @@
 #include "WireframeRenderer.h"
 
 // Define globals for WIDTH and HEIGHT of the window (can be accessed from any renderer)
-extern const int WIDTH = 1024;
-extern const int HEIGHT = 768;
+extern const int WIDTH = 640;
+extern const int HEIGHT = 480;
 
 DrawingWindow window = DrawingWindow(WIDTH, HEIGHT);
 RedNoiseRenderer redNoise = RedNoiseRenderer();
@@ -21,14 +21,17 @@ RasterisedRenderer rasterised = RasterisedRenderer();
 RayTracedRenderer raytraced = RayTracedRenderer();
 WireframeRenderer wireframe = WireframeRenderer();
 
-Renderer* currentRenderer = &raytraced;
-bool savingFrames = true;
+Renderer* currentRenderer = &rasterised;
+bool savingFrames = false;
 int frameCounter = 0;
 bool lookAtSphere = false;
+bool startingAnimation = true;
 
 glm::vec3 cameraPosition{0.0,0.0,4.0};
 glm::mat3 cameraOrientation{1, 0, 0, 0, 1, 0, 0, 0, 1};
 bool orbiting = false;
+bool lookAtActive = true;
+bool cameraPathActive = false;
 
 void lookAt(glm::vec3 target){
 	glm::vec3 forward = glm::normalize(target - cameraPosition);
@@ -46,57 +49,25 @@ float smooth01(float u) {
 	return u * u * (3.0f - 2.0f * u);
 }
 
-constexpr float identDuration = 25.0f;
+void updateStartingCamera(float elapsedSeconds) { //left to right in and out
+	const float phase = std::fmod(elapsedSeconds, 10.0f);
+	const float u = phase < 5.0f ? smooth01(phase / 5.0f) : 1.0f - smooth01((phase - 5.0f) / 5.0f);
+	const float height = glm::mix(0.55f, 0.95f, u);
+	const float angle = glm::mix(-0.42f, 0.42f, u);
+	const float radius = glm::mix(5.8f, 4.6f, u);
 
-void updateIdentCamera(float time) {
-    const float t = std::fmod(time, identDuration);
+	cameraPosition = glm::vec3(radius * std::sin(angle), height, radius * std::cos(angle));
 
-    const glm::vec3 boxTarget(0.0f, 0.0f, 0.0f);
-    const glm::vec3 boxWide(0.0f, 0.8f, 5.5f);
-    const glm::vec3 boxClose(0.0f, 0.8f, 3.8f);
-
-    const glm::vec3 sphereTarget(-3.8f, -0.8f, 2.5f);
-    const glm::vec3 sphereWide(-1.5f, 0.2f, 6.0f);
-    const glm::vec3 sphereClose = glm::mix(sphereWide, sphereTarget, 0.25f);
-
-    // Set the effects before draw() so they match the shot being rendered.
-    raytraced.setShadingMode(t < 3.0f || t >= 22.5f ? 4 : 5);
-	raytraced.softShadows = (t >= 23.0f);
-	raytraced.depthOfField = t >= 15.0f && t < 20.0f;
-
-    if (t < 3.0f) {
-        cameraPosition = glm::mix(boxWide, boxClose, smooth01(t / 3.0f));
-        lookAt(boxTarget);
-    } else if (t < 6.0f) {
-        cameraPosition = glm::mix(boxClose, boxWide, smooth01((t - 3.0f) / 3.0f));
-        lookAt(boxTarget);
-    } else if (t < 12.0f) {
-        const float angle = 6.2831853f * smooth01((t - 6.0f) / 6.0f);
-        cameraPosition = boxTarget + glm::vec3(
-            5.5f * std::sin(angle), 0.8f, 5.5f * std::cos(angle)
-        );
-        lookAt(boxTarget);
-    } else if (t < 15.0f) {
-        const float u = smooth01((t - 12.0f) / 3.0f);
-        cameraPosition = glm::mix(boxWide, sphereWide, u);
-        lookAt(glm::mix(boxTarget, sphereTarget, u));
-    } else if (t < 16.0f) {
-        cameraPosition = sphereWide;
-        lookAt(sphereTarget);
-    } else if (t < 18.0f) {
-        cameraPosition = glm::mix(sphereWide, sphereClose,
-                                  smooth01((t - 16.0f) / 2.0f));
-        lookAt(sphereTarget);
-    } else if (t < 20.0f) {
-        cameraPosition = glm::mix(sphereClose, sphereWide,
-                                  smooth01((t - 18.0f) / 2.0f));
-        lookAt(sphereTarget);
-    } else {
-        const float u = smooth01((t - 20.0f) / 3.0f);
-        cameraPosition = glm::mix(sphereWide, boxWide, u);
-        lookAt(glm::mix(sphereTarget, boxTarget, u));
-    }
+	const glm::vec3 target(glm::mix(-0.10f, 0.10f, u), -0.15f, 0.0f); //interpolates
+	lookAt(target);
 }
+
+constexpr float identDuration = 10.0f;
+
+float identSphereLift = 0.0f;//floor position
+
+glm::vec3 lightPosition(0.45, 0.65, 0.6);
+
 
 void orbitTurn() {
 	if (orbiting){
@@ -107,12 +78,12 @@ void orbitTurn() {
 		glm::vec3 cameraDistance = cameraPosition - middle;
 		cameraPosition = middle + (orbit * cameraDistance);
 		lookAt(middle);
-	}}
+	}
+}
 
 // Core 3D rendering data structures (for when we eventually get around to working in 3D ;o)
 std::vector<ModelTriangle> triangles;
 std::vector<Colour> palette;
-glm::vec3 lightPosition(0.45, 0.65, 0.6);
 
 //orientation rotation helpers
 void rotateOrientationY(float angle){
@@ -148,12 +119,10 @@ void rotateCameraY(float angle){
 
 
 void handleEvent(SDL_Event event, DrawingWindow &window) {
+	const float smallStep = 0.1;
 	if (event.type == SDL_KEYDOWN) {
-		if (event.key.keysym.sym == SDLK_LEFT) rotateCameraY(-turn);
-		else if (event.key.keysym.sym == SDLK_RIGHT) rotateCameraY(turn);
-		else if (event.key.keysym.sym == SDLK_UP) rotateCameraX(-turn);
-		else if (event.key.keysym.sym == SDLK_DOWN) rotateCameraX(turn);
-		else if (event.key.keysym.sym == SDLK_u)
+
+		if (event.key.keysym.sym == SDLK_u)
 		{
 			CanvasPoint p1(rand()%window.width, rand()%window.height);
 			CanvasPoint p2(rand()%window.width, rand()%window.height);
@@ -172,19 +141,35 @@ void handleEvent(SDL_Event event, DrawingWindow &window) {
 			Colour randomColour("randomColour", rand()%256, rand()%256, rand()%256);
 			rasterised.drawFilledTriangle(window, randomTriangle,randomColour);
 		}
-		else if (event.key.keysym.sym == SDLK_w) cameraPosition.z -= 0.1;
-		else if (event.key.keysym.sym == SDLK_s) cameraPosition.z += 0.1;
-		else if (event.key.keysym.sym == SDLK_a) cameraPosition.x -= 0.1;
-		else if (event.key.keysym.sym == SDLK_d) cameraPosition.x += 0.1;
-		else if (event.key.keysym.sym == SDLK_q) cameraPosition.y -= 0.1;
-		else if (event.key.keysym.sym == SDLK_e) cameraPosition.y += 0.1;
 
-		else if (event.key.keysym.sym == SDLK_k) rotateOrientationX(-turn);
-		else if (event.key.keysym.sym == SDLK_i) rotateOrientationX(turn);
-		else if (event.key.keysym.sym == SDLK_l) rotateOrientationY(-turn);
-		else if (event.key.keysym.sym == SDLK_j) rotateOrientationY(turn);
+		else if (event.key.keysym.sym == SDLK_MINUS) cameraPosition.z += smallStep;
+		else if (event.key.keysym.sym == SDLK_EQUALS) cameraPosition.z -= smallStep;
 
+		else if (event.key.keysym.sym == SDLK_UP) cameraPosition.y += smallStep;
+		else if (event.key.keysym.sym == SDLK_DOWN) cameraPosition.y -= smallStep;
+
+		else if (event.key.keysym.sym == SDLK_LEFT) cameraPosition.x -= smallStep;
+		else if (event.key.keysym.sym == SDLK_RIGHT) cameraPosition.x += smallStep;
+
+		else if (event.key.keysym.sym == SDLK_w) rotateOrientationX(turn);
+		else if (event.key.keysym.sym == SDLK_a) rotateOrientationY(turn);
+		else if (event.key.keysym.sym == SDLK_s) rotateOrientationX(-turn);
+		else if (event.key.keysym.sym == SDLK_d) rotateOrientationY(-turn);
+
+		else if (event.key.keysym.sym == SDLK_COMMA) rotateCameraY(-turn);
+		else if (event.key.keysym.sym == SDLK_PERIOD) rotateCameraY(turn);
+
+		else if (event.key.keysym.sym == SDLK_c) {
+			cameraPathActive = !cameraPathActive;
+		}
+		else if (event.key.keysym.sym == SDLK_l) {
+			lookAtActive = !lookAtActive;
+		}
 		else if (event.key.keysym.sym == SDLK_o) {orbiting = !orbiting;}
+
+		else if (event.key.keysym.sym == SDLK_v) {
+			startingAnimation = !startingAnimation;
+		}
 
 		else if (event.key.keysym.sym == SDLK_TAB) savingFrames = !savingFrames;
 		else if (event.key.keysym.sym == SDLK_RETURN) window.toggleFullscreen();
@@ -204,6 +189,13 @@ void handleEvent(SDL_Event event, DrawingWindow &window) {
 			currentRenderer = &raytraced;
 		}
 
+		else if (event.key.keysym.sym == SDLK_m) {
+			raytraced.metallicEnabled = !raytraced.metallicEnabled;
+		}
+		else if (event.key.keysym.sym == SDLK_e && event.key.repeat == 0) {
+			raytraced.environmentMapEnabled = !raytraced.environmentMapEnabled;
+		}
+
 		else if (event.key.keysym.sym == SDLK_7) lightPosition.x -= 0.3;
 		else if (event.key.keysym.sym == SDLK_8) lightPosition.x += 0.3;
 		else if (event.key.keysym.sym == SDLK_9) lightPosition.y -= 0.3;
@@ -212,45 +204,45 @@ void handleEvent(SDL_Event event, DrawingWindow &window) {
 		else if (event.key.keysym.sym == SDLK_p) lightPosition.z += 0.3;
 
 		else if (event.key.keysym.sym == SDLK_h) {raytraced.softShadows = !raytraced.softShadows;}
+
+		else if (event.key.keysym.sym == SDLK_r) {
+			raytraced.mirrorReflections = !raytraced.mirrorReflections;
+		}
+		else if (event.key.keysym.sym == SDLK_g && event.key.repeat == 0) {
+			raytraced.glassEnabled = !raytraced.glassEnabled;
+		}
 		else if (event.key.keysym.sym == SDLK_b) {
 			raytraced.depthOfField = !raytraced.depthOfField;
 			std::cout << "depth of field on"<<std::endl;
 		}
-		else if (event.key.keysym.sym == SDLK_n) {raytraced.apertureMask = (raytraced.apertureMask +1)% 2;}
+		else if (event.key.keysym.sym == SDLK_n) {raytraced.apertureMask = (raytraced.apertureMask +1)% 2;}//change to circle mask
 
-		else if (event.key.keysym.sym == SDLK_t) {
+		else if (event.key.keysym.sym == SDLK_t && event.key.repeat == 0) {
 			lookAtSphere = !lookAtSphere;
-			if (lookAtSphere){
-				lookAt(glm::vec3(-4.0, -0.8, 3.0));
-			} else{
-				lookAt(glm::vec3(0.0));
-			}
-			std::cout << "next scene"<<std::endl;
+			lookAtActive = true;
 		};
 	}
 }
 
 int main(int argc, char *argv[]) {
-	bool cameraPathEnabled = true;
 	SDL_Event event;
 	const Uint32 previewStart = SDL_GetTicks();
 	while (true) {
 		// We MUST poll for events - otherwise the window will freeze !
-		if (window.pollForInputEvents(event)) handleEvent(event, window);
-		// if (cameraPathEnabled) {
-		const float previewTime = (SDL_GetTicks() - previewStart)/1000.0f;
-		updateIdentCamera(savingFrames ? frameCounter / 30.0f : previewTime);
-			// updateIdentCamera(animationTime);
-		// } else {
-		// 	orbitTurn();
-		// }
+		if (window.pollForInputEvents(event)) handleEvent(event, window);const float previewTime = (SDL_GetTicks() - previewStart)/1000.0f;
+
+		 if (startingAnimation) {
+			updateStartingCamera(previewTime);
+		} else if (orbiting) {
+			orbitTurn();
+		} else if (lookAtActive) {
+			lookAt(lookAtSphere ? glm::vec3(-3.8f, -0.77f, 2.67f) : glm::vec3(0.0f));
+		}
 		// In C++ we can't use "." notation for dynamic dispatch, so we have to use -> instead :o(
 		currentRenderer->draw(window);
 		// Need to ask the SDL window to render the frame, otherwise nothing actually gets shown on the screen !
 		window.renderFrame();
-		if (frameCounter >= 690) { // 23 seconds × 30 fps
-			savingFrames = false;
-		}
+
 		if(savingFrames) {
 			std::cout<<"Saving frames"<<std::endl;
 			std::string paddedCounter = std::to_string(frameCounter);
@@ -262,11 +254,3 @@ int main(int argc, char *argv[]) {
 		}
 	}
 }
-// mkdir -p "$HOME/.local/bin"
-// cd "$(mktemp -d)"
-// wget https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz
-// tar -xf ffmpeg-release-amd64-static.tar.xz
-// install -m 755 ffmpeg-*-amd64-static/ffmpeg "$HOME/.local/bin/ffmpeg"
-// "$HOME/.local/bin/ffmpeg" -version
-
-// "$HOME/.local/bin/ffmpeg" -framerate 30 -i "saved-frames/%06d.ppm" -vf "scale=640:480" -c:v libx264 -crf 20 -pix_fmt yuv420p ident.mp4
